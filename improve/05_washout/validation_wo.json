@@ -1,0 +1,8 @@
+{
+ "points": 63,
+ "variants_per_point": 4,
+ "numbers_compared": 2147040,
+ "max_rel_diff": 0,
+ "worst_field": "",
+ "pass_1e12": true
+}

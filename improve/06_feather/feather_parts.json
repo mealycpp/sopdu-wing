@@ -1,0 +1,98 @@
+{
+ "feather_yoke": {
+  "volume_mm3": 4705.2,
+  "mass_g": 6.117,
+  "watertight": true,
+  "bodies": 1,
+  "bbox_min": [
+   -19.6,
+   -7.0,
+   -2.6
+  ],
+  "bbox_max": [
+   39.6,
+   7.0,
+   11.4
+  ]
+ },
+ "feather_horn": {
+  "volume_mm3": 831.3,
+  "mass_g": 1.081,
+  "watertight": true,
+  "bodies": 1,
+  "bbox_min": [
+   4.5,
+   -4.7,
+   -0.3
+  ],
+  "bbox_max": [
+   17.5,
+   18.4,
+   9.1
+  ]
+ },
+ "feather_eccentric": {
+  "volume_mm3": 777.3,
+  "mass_g": 1.011,
+  "watertight": true,
+  "bodies": 1,
+  "bbox_min": [
+   -8.0,
+   -7.998,
+   0.0
+  ],
+  "bbox_max": [
+   8.0,
+   7.998,
+   7.0
+  ],
+  "stud_radii_mm": {
+   "15": 3.285,
+   "20": 4.324,
+   "25": 5.328
+  },
+  "frame": "local: crank-shaft axis Z, shaft 3.0 D-flat (parameter)"
+ },
+ "yoke_horn_interference_mm3_vs_feather_deg": {
+  "-25": 0.0,
+  "-20": 0.0,
+  "0": 0.0,
+  "20": 0.0,
+  "25": 0.0
+ },
+ "ball_centre_target": [
+  0.0,
+  15.0,
+  4.4
+ ],
+ "sections": {
+  "tube between bearings": {
+   "area_mm2": 68.97,
+   "I_mm4": 1310.8,
+   "Z_mm3": 187.8
+  },
+  "tube at window": {
+   "area_mm2": 49.81,
+   "I_mm4": 1152.2,
+   "Z_mm3": 165.1
+  },
+  "block at pin (Y 10 x Z 12, pin bore)": {
+   "I_mm4": 1434.9,
+   "Z_mm3": 239.1
+  },
+  "block at slot (2 flanges 3.5)": {
+   "I_mm4": 1335.8,
+   "Z_mm3": 222.6
+  }
+ },
+ "mass_summary_g": {
+  "yoke": 6.117,
+  "horn": 1.081,
+  "bearings_2x_est": 1.76,
+  "ball_stud_and_link_est": 0.6,
+  "pushrod_2mm_carbon_60mm_est": 0.3,
+  "eccentric_body_side": 1.011,
+  "wing_side_total": 9.56,
+  "replaces_root_fitting_g": 6.194
+ }
+}

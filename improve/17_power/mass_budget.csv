@@ -1,0 +1,44 @@
+group,item,qty,unit_nominal_g,unit_conservative_g,line_nominal_g,line_conservative_g,basis,source
+wing,"Half-wing rev C.3 (TPU panels, spar, doubler, rods, fabric, collars, adhesive)",2,45.1,45.1,90.2,90.2,measured-from-CAD: validation_revC.json wing_excl_root 45.05 g,out/validation_revC.json
+wing,"Root fitting + root rib (PETG-CF, topopt)",2,10.6,10.6,21.2,21.2,measured-from-CAD,out/validation_revC.json root_fitting_rib
+drive,"Brushless motor, EMAX RS1306 class (2700 KV for 2S), + 0.6 g leads",1,10.2,18.0,10.2,18.0,"vendor 9.6 g excl. wire (4000KV listing, same can); high = 1806/2204 class if RS1306 overheats with no prop wash",https://www.getfpv.com/emax-rs1306b-v2-4000kv-brushless-motor.html
+drive,"Gearbox ~70:1, 3-stage spur (steel/brass final stage, POM others), 6 mini bearings, shafts, CF side plates",1,18.0,28.0,18.0,28.0,"estimate: gears 8, bearings 6x0.5, shafts 1.5, plates 2x1.5 mm CF lightened 5.5; final stage sized for ~1.4 N m crank peak. Cross-check: BirdKit gearbox+motor 88 g for 100 W / 0.5 kg bird, scaled to ~30 W -> ~26 g",https://nathan.ornithopter.org/models.gbx.html
+drive,"Crank, 2 pushrods (2 mm CF) + 4 ball links",1,4.0,6.0,4.0,6.0,estimate,
+fuselage,Keel / gearbox frame / wing-pivot clevis / battery tray (PETG-CF + CF plate),1,16.0,24.0,16.0,24.0,estimate: must react 2 x ~190 N pushrod loads (BUILD_NOTES root-fitting check),
+fuselage,Tail boom CF tube 6/4 x 250 mm,1,6.09,8.52,6.09,8.52,"computed, rho_CF 1.55 g/cc (high: 8/6)",
+fuselage,Wing pivot pins steel 3 x 20 mm,2,1.11,1.11,2.22,2.22,"computed, steel 7.85 g/cc",
+fuselage,Nose fairing / canopy (foam + film),1,4.0,8.0,4.0,8.0,estimate,
+tail,"Tail surfaces 0.035 m^2 (ripstop 31 g/m^2 on 1.0 mm CF rod frame, hinges, horns)",1,3.68,8.0,3.68,8.0,computed: fabric 1.09 + 0.9 m rod 1.10 + fittings 1.5,wingspec.FABRIC_GSM
+tail,Tail servo EMAX ES9051 (0.8 kg cm),2,4.1,4.1,8.2,8.2,vendor,https://alofthobbies.com/products/emax-es9051-servo-0-8kg-11-11-oz-in-09-sec-4-1-grams
+tail,Servo pushrods 0.8 mm CF + Z-bends,2,0.5,0.8,1.0,1.6,estimate,
+avionics,"Flight controller Matek F411-WSE (ArduPilot/INAV, 2-6S, 5V + servo BEC)",1,8.5,8.5,8.5,8.5,vendor (EOL; F411-WTE successor),https://www.mateksys.com/?portfolio=f411-wse
+avionics,ESC DYS XSD 12A BLHeli_S 2-3S,1,1.2,3.0,1.2,3.0,vendor (high: with leads/heatshrink),https://www.getfpv.com/dys-xsd-12a-2-3s-esc-blheli-s.html
+avionics,Receiver ExpressLRS EP2 + antenna,1,0.74,1.0,0.74,1.0,vendor 0.44 g,https://www.getfpv.com/happymodel-expresslrs-nano-2-4ghz-ep2-rx.html
+avionics,GPS + compass Matek M10Q-5883 (optional; needed for logged/autonomous ORBIT flights),1,7.5,7.5,7.5,7.5,vendor,https://www.racedayquads.com/products/matek-sam-m10q-5883-gnss-gps-module
+power,XT30 connector pair,1,1.0,1.0,1.0,1.0,vendor ~1 g/pair,https://www.progressiverc.com/xt30-connectors-2-pairs.html
+power,"Wiring: power leads, servo/signal leads, solar leads across the flap hinge",1,4.5,7.0,4.5,7.0,estimate,
+solar,"PowerFilm MPT6-75 flexible module, encapsulation stripped (7.3 x 11.4 cm, fits P1 frame 11.5 x 7.0)",2,1.7,1.7,3.4,3.4,"Robo Raven III paper: 1.7 g/module, 50 mA @ 6 V full sun",https://doi.org/10.1088/0964-1726/24/6/065042
+solar,Solar charge controller / MPPT board,1,2.0,3.0,2.0,3.0,estimate,
+misc,"Fasteners, glue, Velcro strap, heat-shrink",1,3.0,6.0,3.0,6.0,estimate,
+
+SUBTOTAL,"airframe + drive + avionics + solar, no battery, no feathering",,,,216.6,264.3
+  group,wing,,,,111.4,111.4
+  group,drive,,,,32.2,52.0
+  group,fuselage,,,,28.3,42.7
+  group,tail,,,,12.9,17.8
+  group,avionics,,,,17.9,20.0
+  group,power,,,,5.5,8.0
+  group,solar,,,,5.4,6.4
+  group,misc,,,,3.0,6.0
+OPTION,active root feathering (2 servos + pitch hardware),,,,28.0,30.0
+BATTERY,2S 450 mAh LiPo,1,29.0,29.0,29.0,29.0,vendor,https://www.gensace.de/tattu-450mah-2s-75c-7-4v-lipo-battery-pack-with-xt30-plug-long-size-1981.html
+BATTERY,2S 650 mAh LiPo,1,43.0,43.0,43.0,43.0,vendor,https://www.gensace.de/tattu-650mah-2s1p-75c-7-4v-lipo-battery-pack-with-xt30-plug.html
+BATTERY,2S 850 mAh LiPo,1,55.0,55.0,55.0,55.0,vendor,https://www.stefansliposhop.de/akkus/sls-quantum/sls-quantum-30c/sls-quantum-850mah-2s1p-7-4v-30c-60c::1647.html
+
+AUW,config,,,,nominal_g,conservative_g,margin_vs_350_nominal,margin_vs_350_conservative
+AUW,2S 450,,,,245.6,293.3,104.4,56.7
+AUW,2S 450 + feathering,,,,273.6,323.3,76.4,26.7
+AUW,2S 650,,,,259.6,307.3,90.4,42.7
+AUW,2S 650 + feathering,,,,287.6,337.3,62.4,12.7
+AUW,2S 850,,,,271.6,319.3,78.4,30.7
+AUW,2S 850 + feathering,,,,299.6,349.3,50.4,0.7

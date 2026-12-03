@@ -1,0 +1,90 @@
+{
+ "parts": {
+  "gear_final_A": {
+   "material": "PAHT-CF",
+   "mass_g": 7.63,
+   "volume_mm3": 7202.0,
+   "watertight": true,
+   "bodies": 1,
+   "bbox": [
+    [
+     -1.2,
+     2.5,
+     -76.25
+    ],
+    [
+     51.3,
+     14.5,
+     -23.75
+    ]
+   ]
+  },
+  "gear_final_B": {
+   "material": "PAHT-CF",
+   "mass_g": 5.8,
+   "volume_mm3": 5472.4,
+   "watertight": true,
+   "bodies": 1,
+   "bbox": [
+    [
+     -51.25,
+     2.5,
+     -76.2
+    ],
+    [
+     1.15,
+     14.5,
+     -23.8
+    ]
+   ]
+  },
+  "compound_2": {
+   "material": "PAHT-CF",
+   "mass_g": 8.4,
+   "volume_mm3": 7920.5,
+   "watertight": true,
+   "bodies": 1,
+   "bbox": [
+    [
+     -12.24,
+     -14.5,
+     -103.55
+    ],
+    [
+     31.35,
+     14.5,
+     -59.97
+    ]
+   ]
+  },
+  "compound_1": {
+   "material": "PAHT-CF",
+   "mass_g": 3.56,
+   "volume_mm3": 3357.0,
+   "watertight": true,
+   "bodies": 1,
+   "bbox": [
+    [
+     -40.11,
+     -21.0,
+     -103.58
+    ],
+    [
+     6.29,
+     -2.5,
+     -57.18
+    ]
+   ]
+  }
+ },
+ "hole_angles_A": {
+  "20": 90.0,
+  "25": 210.0,
+  "30": 330.0
+ },
+ "hole_angles_B": {
+  "20": 90.0,
+  "25": -30.0,
+  "30": -150.0
+ }
+}

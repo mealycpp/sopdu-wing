@@ -1,0 +1,15 @@
+stage,item,nominal,conservative,unit,basis
+efficiency,gearbox+linkage,0.82,0.75,-,stated assumption
+efficiency,motor,0.75,0.65,-,stated assumption
+efficiency,esc,0.93,0.9,-,stated assumption
+efficiency,drive chain product,0.572,0.439,-,product
+avionics,flight controller F411 (+BEC loss),0.6,0.8,W,estimate from typical draw
+avionics,ELRS receiver (telemetry on),0.15,0.3,W,estimate from typical draw
+avionics,GPS M10Q,0.15,0.25,W,estimate from typical draw
+avionics,"tail servos 2x ES9051 (average, active trim)",0.5,1.2,W,estimate from typical draw
+avionics,MPPT quiescent,0.05,0.1,W,estimate from typical draw
+feather,feather servo electrical per wing,3.0,6.0,W,estimate; model shaft load in power_model.json
+solar,2x MPT6-75 in flight,0.38,0.0,W,0.30 W/module full sun (Robo Raven III paper) x 0.9 x 0.7
+battery,2S 450 usable fraction,0.8,0.75,-,of nominal 7.4 V x mAh
+battery,2S 650 usable fraction,0.8,0.75,-,of nominal 7.4 V x mAh
+battery,2S 850 usable fraction,0.8,0.75,-,of nominal 7.4 V x mAh

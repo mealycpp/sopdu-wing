@@ -1,0 +1,283 @@
+{
+ "sweep": [
+  {
+   "flap": -25.0,
+   "fitR_x_body": 0.0,
+   "fitR_x_drive": 0.0,
+   "ribR_x_body": 0.0,
+   "P1R_x_body": 0.0,
+   "fitL_x_body": 0.0,
+   "fitL_x_drive": 0.0,
+   "ribL_x_body": 0.0,
+   "P1L_x_body": 0.0,
+   "fitR_min_gap_body_mm": 1.11,
+   "fitR_min_gap_drive_env_mm": 5.29,
+   "fitR_x_fitL": 0.0
+  },
+  {
+   "flap": -22.5,
+   "fitR_x_body": 0.0,
+   "fitR_x_drive": 0.0,
+   "ribR_x_body": 0.0,
+   "P1R_x_body": 0.0,
+   "fitL_x_body": 0.0,
+   "fitL_x_drive": 0.0,
+   "ribL_x_body": 0.0,
+   "P1L_x_body": 0.0,
+   "fitR_x_fitL": 0.0
+  },
+  {
+   "flap": -20.0,
+   "fitR_x_body": 0.0,
+   "fitR_x_drive": 0.0,
+   "ribR_x_body": 0.0,
+   "P1R_x_body": 0.0,
+   "fitL_x_body": 0.0,
+   "fitL_x_drive": 0.0,
+   "ribL_x_body": 0.0,
+   "P1L_x_body": 0.0,
+   "fitR_min_gap_body_mm": 1.6,
+   "fitR_min_gap_drive_env_mm": 5.51,
+   "fitR_x_fitL": 0.0
+  },
+  {
+   "flap": -17.5,
+   "fitR_x_body": 0.0,
+   "fitR_x_drive": 0.0,
+   "ribR_x_body": 0.0,
+   "P1R_x_body": 0.0,
+   "fitL_x_body": 0.0,
+   "fitL_x_drive": 0.0,
+   "ribL_x_body": 0.0,
+   "P1L_x_body": 0.0,
+   "fitR_x_fitL": 0.0
+  },
+  {
+   "flap": -15.0,
+   "fitR_x_body": 0.0,
+   "fitR_x_drive": 0.0,
+   "ribR_x_body": 0.0,
+   "P1R_x_body": 0.0,
+   "fitL_x_body": 0.0,
+   "fitL_x_drive": 0.0,
+   "ribL_x_body": 0.0,
+   "P1L_x_body": 0.0,
+   "fitR_x_fitL": 0.0
+  },
+  {
+   "flap": -12.5,
+   "fitR_x_body": 0.0,
+   "fitR_x_drive": 0.0,
+   "ribR_x_body": 0.0,
+   "P1R_x_body": 0.0,
+   "fitL_x_body": 0.0,
+   "fitL_x_drive": 0.0,
+   "ribL_x_body": 0.0,
+   "P1L_x_body": 0.0,
+   "fitR_x_fitL": 0.0
+  },
+  {
+   "flap": -10.0,
+   "fitR_x_body": 0.0,
+   "fitR_x_drive": 0.0,
+   "ribR_x_body": 0.0,
+   "P1R_x_body": 0.0,
+   "fitL_x_body": 0.0,
+   "fitL_x_drive": 0.0,
+   "ribL_x_body": 0.0,
+   "P1L_x_body": 0.0,
+   "fitR_x_fitL": 0.0
+  },
+  {
+   "flap": -7.5,
+   "fitR_x_body": 0.0,
+   "fitR_x_drive": 0.0,
+   "ribR_x_body": 0.0,
+   "P1R_x_body": 0.0,
+   "fitL_x_body": 0.0,
+   "fitL_x_drive": 0.0,
+   "ribL_x_body": 0.0,
+   "P1L_x_body": 0.0,
+   "fitR_x_fitL": 0.0
+  },
+  {
+   "flap": -5.0,
+   "fitR_x_body": 0.0,
+   "fitR_x_drive": 0.0,
+   "ribR_x_body": 0.0,
+   "P1R_x_body": 0.0,
+   "fitL_x_body": 0.0,
+   "fitL_x_drive": 0.0,
+   "ribL_x_body": 0.0,
+   "P1L_x_body": 0.0,
+   "fitR_x_fitL": 0.0
+  },
+  {
+   "flap": -2.5,
+   "fitR_x_body": 0.0,
+   "fitR_x_drive": 0.0,
+   "ribR_x_body": 0.0,
+   "P1R_x_body": 0.0,
+   "fitL_x_body": 0.0,
+   "fitL_x_drive": 0.0,
+   "ribL_x_body": 0.0,
+   "P1L_x_body": 0.0,
+   "fitR_x_fitL": 0.0
+  },
+  {
+   "flap": 0.0,
+   "fitR_x_body": 0.0,
+   "fitR_x_drive": 0.0,
+   "ribR_x_body": 0.0,
+   "P1R_x_body": 0.0,
+   "fitL_x_body": 0.0,
+   "fitL_x_drive": 0.0,
+   "ribL_x_body": 0.0,
+   "P1L_x_body": 0.0,
+   "fitR_min_gap_body_mm": 1.6,
+   "fitR_min_gap_drive_env_mm": 5.52,
+   "fitR_x_fitL": 0.0
+  },
+  {
+   "flap": 2.5,
+   "fitR_x_body": 0.0,
+   "fitR_x_drive": 0.0,
+   "ribR_x_body": 0.0,
+   "P1R_x_body": 0.0,
+   "fitL_x_body": 0.0,
+   "fitL_x_drive": 0.0,
+   "ribL_x_body": 0.0,
+   "P1L_x_body": 0.0,
+   "fitR_x_fitL": 0.0
+  },
+  {
+   "flap": 5.0,
+   "fitR_x_body": 0.0,
+   "fitR_x_drive": 0.0,
+   "ribR_x_body": 0.0,
+   "P1R_x_body": 0.0,
+   "fitL_x_body": 0.0,
+   "fitL_x_drive": 0.0,
+   "ribL_x_body": 0.0,
+   "P1L_x_body": 0.0,
+   "fitR_x_fitL": 0.0
+  },
+  {
+   "flap": 7.5,
+   "fitR_x_body": 0.0,
+   "fitR_x_drive": 0.0,
+   "ribR_x_body": 0.0,
+   "P1R_x_body": 0.0,
+   "fitL_x_body": 0.0,
+   "fitL_x_drive": 0.0,
+   "ribL_x_body": 0.0,
+   "P1L_x_body": 0.0,
+   "fitR_x_fitL": 0.0
+  },
+  {
+   "flap": 10.0,
+   "fitR_x_body": 0.0,
+   "fitR_x_drive": 0.0,
+   "ribR_x_body": 0.0,
+   "P1R_x_body": 0.0,
+   "fitL_x_body": 0.0,
+   "fitL_x_drive": 0.0,
+   "ribL_x_body": 0.0,
+   "P1L_x_body": 0.0,
+   "fitR_x_fitL": 0.0
+  },
+  {
+   "flap": 12.5,
+   "fitR_x_body": 0.0,
+   "fitR_x_drive": 0.0,
+   "ribR_x_body": 0.0,
+   "P1R_x_body": 0.0,
+   "fitL_x_body": 0.0,
+   "fitL_x_drive": 0.0,
+   "ribL_x_body": 0.0,
+   "P1L_x_body": 0.0,
+   "fitR_x_fitL": 0.0
+  },
+  {
+   "flap": 15.0,
+   "fitR_x_body": 0.0,
+   "fitR_x_drive": 0.0,
+   "ribR_x_body": 0.0,
+   "P1R_x_body": 0.0,
+   "fitL_x_body": 0.0,
+   "fitL_x_drive": 0.0,
+   "ribL_x_body": 0.0,
+   "P1L_x_body": 0.0,
+   "fitR_x_fitL": 0.0
+  },
+  {
+   "flap": 17.5,
+   "fitR_x_body": 0.0,
+   "fitR_x_drive": 0.0,
+   "ribR_x_body": 0.0,
+   "P1R_x_body": 0.0,
+   "fitL_x_body": 0.0,
+   "fitL_x_drive": 0.0,
+   "ribL_x_body": 0.0,
+   "P1L_x_body": 0.0,
+   "fitR_x_fitL": 0.0
+  },
+  {
+   "flap": 20.0,
+   "fitR_x_body": 0.0,
+   "fitR_x_drive": 0.0,
+   "ribR_x_body": 0.0,
+   "P1R_x_body": 0.0,
+   "fitL_x_body": 0.0,
+   "fitL_x_drive": 0.0,
+   "ribL_x_body": 0.0,
+   "P1L_x_body": 0.0,
+   "fitR_min_gap_body_mm": 1.6,
+   "fitR_min_gap_drive_env_mm": 3.25,
+   "fitR_x_fitL": 0.0
+  },
+  {
+   "flap": 22.5,
+   "fitR_x_body": 0.0,
+   "fitR_x_drive": 0.0,
+   "ribR_x_body": 0.0,
+   "P1R_x_body": 0.0,
+   "fitL_x_body": 0.0,
+   "fitL_x_drive": 0.0,
+   "ribL_x_body": 0.0,
+   "P1L_x_body": 0.0,
+   "fitR_x_fitL": 0.0
+  },
+  {
+   "flap": 25.0,
+   "fitR_x_body": 0.0,
+   "fitR_x_drive": 0.0,
+   "ribR_x_body": 0.0,
+   "P1R_x_body": 0.0,
+   "fitL_x_body": 0.0,
+   "fitL_x_drive": 0.0,
+   "ribL_x_body": 0.0,
+   "P1L_x_body": 0.0,
+   "fitR_min_gap_body_mm": 1.6,
+   "fitR_min_gap_drive_env_mm": 2.13,
+   "fitR_x_fitL": 0.0
+  }
+ ],
+ "eye_R": {
+  "-20": [
+   0.57,
+   6.96,
+   5.44
+  ],
+  "0": [
+   0.0,
+   6.0,
+   0.0
+  ],
+  "20": [
+   -0.57,
+   6.96,
+   -5.44
+  ]
+ }
+}

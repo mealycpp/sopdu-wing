@@ -1,0 +1,36 @@
+--- ../../parts/panel_lib.py	2026-12-02 21:59:11.279958778 -0800
++++ merge/panel_lib.py	2026-12-02 22:28:46.538258645 -0800
+@@ -140,7 +140,15 @@
+ 
+ def boss_solid(x0, x1, foot_h, front_h=None):
+     xm = 0.5 * (x0 + x1)
+-    return yz_extrude(d_profile(W.boss_r(xm), foot_h=foot_h, front_h=front_h), x0, x1)
++    R = W.boss_r(xm)
++    prof = d_profile(R, foot_h=foot_h, front_h=front_h)
++    g = W.boss_gusset(xm) if hasattr(W, 'boss_gusset') else 0.0
++    if g > 0:   # rev C.4 aft gusset: foot to R + g at full height + 45-deg ramp up to the spar axis
++        prof = unary_union([prof, Polygon([(0, 0), (R + g, 0), (R + g, foot_h), (R + g - (ZC - foot_h), ZC), (0, ZC)])])
++        prof = prof.difference(bore_profile(W.sleeve_bore(xm) / 2))
++    if getattr(W, 'BOSS_SADDLE', False):   # rev C.4 open-top saddle (snaps over the spar)
++        prof = prof.intersection(box(-20, -1, 20, ZC + W.boss_saddle_c(xm)))
++    return yz_extrude(prof, x0, x1)
+ 
+ 
+ def bore_profile(r, n=96):
+@@ -253,10 +261,14 @@
+     """Root boss of grid vein r on panel `name` (None if its root is off the panel spar)."""
+     a, b = W.PANEL_SPAR[name]
+     R = W.boss_r(r)
+-    xc = r + TAN * R * 0.5
++    if getattr(W, 'BOSS_CENTER_ON_CHANNEL', False):     # rev C.4: centre on the swept channel inside the boss
++        xc = r + TAN * 0.5 * (y_channel_start(R, W.pause2_z(W.ROD_D)) + R)
++    else:
++        xc = r + TAN * R * 0.5
+     if not (a <= xc <= b):
+         return None
+-    return (max(a, xc - W.BOSS_LEN / 2), min(b, xc + W.BOSS_LEN / 2))
++    BL = W.boss_len(r) if hasattr(W, 'boss_len') else W.BOSS_LEN
++    return (max(a, xc - BL / 2), min(b, xc + BL / 2))
+ 
+ 
+ def merge_iv(iv):

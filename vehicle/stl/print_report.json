@@ -1,0 +1,326 @@
+{
+ "drive/compound_1": {
+  "bed_extent_mm": [
+   46.4,
+   46.4,
+   18.5
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 56.2,
+  "watertight": true,
+  "note": "PAHT-CF dried, 100 % infill, 0.12-0.16 layer; big-gear web on the bed; ream bores"
+ },
+ "drive/compound_2": {
+  "bed_extent_mm": [
+   43.6,
+   43.6,
+   29.0
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 72.4,
+  "watertight": true,
+  "note": "PAHT-CF dried, 100 % infill, 0.12-0.16 layer; big-gear web on the bed; ream bores"
+ },
+ "drive/crank_web_A": {
+  "bed_extent_mm": [
+   22.4,
+   22.4,
+   12.0
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 319.5,
+  "watertight": true,
+  "note": "PAHT-CF, web on the bed, 100 %"
+ },
+ "drive/crank_web_B": {
+  "bed_extent_mm": [
+   22.4,
+   22.4,
+   12.0
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 319.5,
+  "watertight": true,
+  "note": "PAHT-CF, web on the bed, 100 %"
+ },
+ "drive/gear_final_A": {
+  "bed_extent_mm": [
+   52.5,
+   52.5,
+   12.0
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 979.9,
+  "watertight": true,
+  "note": "PAHT-CF dried 80 C 8-12 h, hardened 0.4 nozzle, 0.12-0.16 layer, 100 % infill; web on the bed; ream bores"
+ },
+ "drive/gear_final_B": {
+  "bed_extent_mm": [
+   52.4,
+   52.4,
+   12.0
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 979.9,
+  "watertight": true,
+  "note": "PAHT-CF dried 80 C 8-12 h, hardened 0.4 nozzle, 0.12-0.16 layer, 100 % infill; web on the bed; ream bores"
+ },
+ "drive/motor_plate": {
+  "bed_extent_mm": [
+   36.6,
+   32.7,
+   2.0
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 513.8,
+  "watertight": true,
+  "note": "PAHT-CF flat, 100 %"
+ },
+ "drive/plate_aft": {
+  "bed_extent_mm": [
+   106.0,
+   93.8,
+   13.4
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 2784.0,
+  "watertight": true,
+  "note": "PAHT-CF, outer face on the bed, 1.6 mm = 4 walls solid"
+ },
+ "drive/plate_front": {
+  "bed_extent_mm": [
+   106.0,
+   93.8,
+   17.4
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 2939.8,
+  "watertight": true,
+  "note": "PAHT-CF, outer face on the bed, 1.6 mm = 4 walls solid"
+ },
+ "drive/pushrod_A": {
+  "bed_extent_mm": [
+   60.5,
+   14.8,
+   13.0
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 115.0,
+  "watertight": true,
+  "note": "PAHT-CF on edge, 100 %; ream the 9.05 seat and 2.1 pin hole"
+ },
+ "drive/pushrod_B": {
+  "bed_extent_mm": [
+   60.5,
+   14.8,
+   13.0
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 115.0,
+  "watertight": true,
+  "note": "PAHT-CF on edge, 100 %; ream the 9.05 seat and 2.1 pin hole"
+ },
+ "body/body_canopy": {
+  "bed_extent_mm": [
+   46.0,
+   116.0,
+   87.7
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 65.3,
+  "watertight": true,
+  "note": "PETG 0.42 lattice, upright, aft edge on the bed"
+ },
+ "body/body_chassis": {
+  "bed_extent_mm": [
+   126.2,
+   117.0,
+   240.0
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 66.7,
+  "watertight": true,
+  "note": "PETG-CF 0.42 single-wall lattice, upright, aft coupler (x 70) on the bed; 3 mm brim; cover with Oralight after bonding the mounts"
+ },
+ "body/body_head": {
+  "bed_extent_mm": [
+   52.4,
+   43.6,
+   55.0
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 62.2,
+  "watertight": true,
+  "note": "PETG 0.42, upright, coupler end on the bed (beak up)"
+ },
+ "body/body_tailcone": {
+  "bed_extent_mm": [
+   64.0,
+   68.0,
+   130.0
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 90.4,
+  "watertight": true,
+  "note": "PETG 0.42 lattice, upright, coupler end (x 60) on the bed"
+ },
+ "body/drive_mount_aft_i07": {
+  "bed_extent_mm": [
+   112.6,
+   88.1,
+   2.0
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 1043.3,
+  "watertight": true,
+  "note": "PETG-CF, flat on its drive-Y face, 100 %; incidence built in"
+ },
+ "body/drive_mount_aft_i09": {
+  "bed_extent_mm": [
+   113.4,
+   89.9,
+   2.0
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 1059.1,
+  "watertight": true,
+  "note": "PETG-CF, flat on its drive-Y face, 100 %; incidence built in"
+ },
+ "body/drive_mount_aft_i11": {
+  "bed_extent_mm": [
+   114.2,
+   90.1,
+   2.0
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 1058.6,
+  "watertight": true,
+  "note": "PETG-CF, flat on its drive-Y face, 100 %; incidence built in"
+ },
+ "body/drive_mount_front_i07": {
+  "bed_extent_mm": [
+   116.1,
+   94.6,
+   2.0
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 1094.7,
+  "watertight": true,
+  "note": "PETG-CF, flat on its drive-Y face, 100 %; incidence built in"
+ },
+ "body/drive_mount_front_i09": {
+  "bed_extent_mm": [
+   116.1,
+   95.0,
+   2.0
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 1088.2,
+  "watertight": true,
+  "note": "PETG-CF, flat on its drive-Y face, 100 %; incidence built in"
+ },
+ "body/drive_mount_front_i11": {
+  "bed_extent_mm": [
+   116.0,
+   95.3,
+   2.0
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 1076.2,
+  "watertight": true,
+  "note": "PETG-CF, flat on its drive-Y face, 100 %; incidence built in"
+ },
+ "stand/bracket_lift_thrust": {
+  "bed_extent_mm": [
+   55.0,
+   69.7,
+   32.0
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 963.0,
+  "watertight": true,
+  "note": "improve/10_stand settings (PETG-CF), rev D YP 40.09"
+ },
+ "stand/cradle_saddle": {
+  "bed_extent_mm": [
+   90.0,
+   117.0,
+   76.0
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 720.0,
+  "watertight": true,
+  "note": "improve/10_stand settings (PETG-CF), rev D YP 40.09"
+ },
+ "stand/crank_disk": {
+  "bed_extent_mm": [
+   40.0,
+   40.0,
+   6.0
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 1017.0,
+  "watertight": true,
+  "note": "improve/10_stand settings (PETG-CF), rev D YP 40.09"
+ },
+ "stand/dummy_mass_clamp": {
+  "bed_extent_mm": [
+   25.0,
+   22.0,
+   24.0
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 222.4,
+  "watertight": true,
+  "note": "improve/10_stand settings (PETG-CF), rev D YP 40.09"
+ },
+ "stand/hinge_frame": {
+  "bed_extent_mm": [
+   72.0,
+   98.2,
+   131.0
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 1157.2,
+  "watertight": true,
+  "note": "improve/10_stand settings (PETG-CF), rev D YP 40.09"
+ },
+ "stand/mast_cap": {
+  "bed_extent_mm": [
+   100.0,
+   41.0,
+   42.0
+  ],
+  "fits_P1S_256": true,
+  "within_240": true,
+  "first_layer_mm2": 800.0,
+  "watertight": true,
+  "note": "improve/10_stand settings (PETG-CF), rev D YP 40.09"
+ }
+}

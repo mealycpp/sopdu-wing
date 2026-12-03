@@ -1,0 +1,13 @@
+lin0: 9009 points, 62.1 s
+lin2: 9009 points, 54.3 s
+lin4: 9009 points, 64.5 s
+lin6: 9009 points, 58.2 s
+lin8: 9009 points, 41.3 s
+lin10: 9009 points, 29.9 s
+lin12: 9009 points, 25.1 s
+ell4: 9009 points, 30.2 s
+out4: 9009 points, 33.1 s
+ell8: 9009 points, 37.1 s
+out8: 9009 points, 29.4 s
+ell12: 9009 points, 30.4 s
+out12: 9009 points, 18.6 s

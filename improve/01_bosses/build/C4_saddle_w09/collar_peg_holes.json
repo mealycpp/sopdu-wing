@@ -1,0 +1,135 @@
+{
+ "rev": "C",
+ "frame": "global wing frame (X span, Y chord aft, Z up); panels print flat with bed-side face at Z=0",
+ "peg_hole_d": 1.5,
+ "peg_d": 1.6,
+ "pad_r": 1.65,
+ "pad_top_z": 0.8,
+ "tab_top_z": 0.0,
+ "tab_bottom_z": -1.0,
+ "note": "Both pegs of each collar pass up through the 5 mm shingle overlap, which is skewed parallel to the veins: tab top (Z=0) -> outboard panel pad (its Z 0..0.8, bottom of stack) -> inboard panel pad (rides on top, Z 0.8..1.6 in the assembled stack; modelled at Z 0..0.8 because both panels are modelled on Z=0). Each panel has its own 1.5 hole + 1.65 R solid pad (2 lines round the hole) at each peg. Peg should reach Z>=1.6 above the tab top (1.6 dia, press fit, CA). Hole x positions follow the skewed overlap centre x = Xjoint + 0.2493*y + 6*(y/190)^2, so the tab must reach outboard of the 6 mm collar ring at y=9.5 on collars 1 and 3 (parallelogram tab).",
+ "collars": [
+  {
+   "collar": 1,
+   "collar_x": 177.5,
+   "collar_x_range": [
+    174.5,
+    180.5
+   ],
+   "inboard_panel": "P1",
+   "outboard_panel": "P2",
+   "holes": [
+    {
+     "x": 179.002,
+     "y": 6.0,
+     "d": 1.5,
+     "panels": [
+      "P2",
+      "P1"
+     ]
+    },
+    {
+     "x": 179.884,
+     "y": 9.5,
+     "d": 1.5,
+     "panels": [
+      "P2",
+      "P1"
+     ]
+    }
+   ],
+   "tab_must_cover_x": [
+    177.4,
+    181.48
+   ],
+   "tab_must_cover_y": [
+    4.4,
+    11.1
+   ]
+  },
+  {
+   "collar": 2,
+   "collar_x": 313.4,
+   "collar_x_range": [
+    310.4,
+    316.4
+   ],
+   "inboard_panel": "P2",
+   "outboard_panel": "P3",
+   "holes": [
+    {
+     "x": 314.002,
+     "y": 6.0,
+     "d": 1.5,
+     "panels": [
+      "P3",
+      "P2"
+     ]
+    },
+    {
+     "x": 314.884,
+     "y": 9.5,
+     "d": 1.5,
+     "panels": [
+      "P3",
+      "P2"
+     ]
+    }
+   ],
+   "tab_must_cover_x": [
+    312.4,
+    316.48
+   ],
+   "tab_must_cover_y": [
+    4.4,
+    11.1
+   ]
+  },
+  {
+   "collar": 3,
+   "collar_x": 447.5,
+   "collar_x_range": [
+    444.5,
+    450.5
+   ],
+   "inboard_panel": "P3",
+   "outboard_panel": "P4",
+   "holes": [
+    {
+     "x": 449.002,
+     "y": 6.0,
+     "d": 1.5,
+     "panels": [
+      "P4",
+      "P3"
+     ]
+    },
+    {
+     "x": 449.884,
+     "y": 9.5,
+     "d": 1.5,
+     "panels": [
+      "P4",
+      "P3"
+     ]
+    }
+   ],
+   "tab_must_cover_x": [
+    447.4,
+    451.48
+   ],
+   "tab_must_cover_y": [
+    4.4,
+    11.1
+   ]
+  }
+ ],
+ "pad": {
+  "shape": "per joint and per panel: one 0.8-tall TPU plate = convex hull of two R1.65 discs round the holes, extended to that panel's own skewed edge rim",
+  "top_z_each_panel": 0.8,
+  "hole_wall_min": 0.9,
+  "assembled_stack": "tab top Z 0 | outboard panel plate Z 0..0.8 | inboard panel plate Z 0.8..1.6 (assembled; both modelled at Z 0..0.8)",
+  "min_peg_length_above_tab": 1.6
+ },
+ "status": "final (rev C panels built with these holes)"
+}

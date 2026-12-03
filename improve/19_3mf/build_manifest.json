@@ -1,0 +1,58 @@
+{
+  "bambu_studio_tag": "v02.08.02.61",
+  "printer": "Bambu Lab P1S 0.4 nozzle",
+  "process": "0.20mm Standard @BBL X1C",
+  "filament": "Bambu TPU 95A HF @BBL P1S",
+  "variant": "Direct Drive Standard",
+  "profile_files_resolved": [
+    "filament/Bambu TPU 95A HF @BBL P1S.json",
+    "filament/Bambu TPU 95A HF @base.json",
+    "filament/fdm_filament_common.json",
+    "filament/fdm_filament_template_direct_dual.json",
+    "filament/fdm_filament_tpu.json",
+    "machine/Bambu Lab P1S 0.4 nozzle template change_filament_gcode.json",
+    "machine/Bambu Lab P1S 0.4 nozzle template layer_change_gcode.json",
+    "machine/Bambu Lab P1S 0.4 nozzle template machine_end_gcode.json",
+    "machine/Bambu Lab P1S 0.4 nozzle template machine_start_gcode.json",
+    "machine/Bambu Lab P1S 0.4 nozzle template time_lapse_gcode.json",
+    "machine/Bambu Lab P1S 0.4 nozzle.json",
+    "machine/fdm_bbl_3dp_001_common.json",
+    "machine/fdm_machine_common.json",
+    "process/0.20mm Standard @BBL X1C.json",
+    "process/fdm_process_common.json",
+    "process/fdm_process_single_0.20.json",
+    "process/fdm_process_single_common.json"
+  ],
+  "different_settings_print": [
+    "outer_wall_line_width",
+    "wall_generator",
+    "top_shell_layers",
+    "bottom_shell_layers",
+    "top_shell_thickness",
+    "sparse_infill_density",
+    "outer_wall_speed",
+    "inner_wall_speed",
+    "sparse_infill_speed",
+    "internal_solid_infill_speed",
+    "top_surface_speed",
+    "gap_infill_speed",
+    "initial_layer_speed",
+    "initial_layer_infill_speed",
+    "travel_speed",
+    "reduce_crossing_wall",
+    "brim_type"
+  ],
+  "different_settings_filament": [
+    "filament_max_volumetric_speed",
+    "filament_retraction_speed",
+    "close_fan_the_first_x_layers",
+    "fan_min_speed",
+    "fan_max_speed",
+    "textured_plate_temp",
+    "textured_plate_temp_initial_layer"
+  ],
+  "pauses_top_z": [
+    0.6,
+    1.8
+  ]
+}

@@ -1,0 +1,839 @@
+{
+ "C1_channels": {
+  "file": "stl/C1_channels.stl",
+  "material": "TPU 95A",
+  "watertight": true,
+  "bodies": 1,
+  "internal_voids": 0,
+  "all_bodies_watertight": true,
+  "winding_consistent": true,
+  "bbox_bed": [
+   [
+    94.0,
+    89.65,
+    0.0
+   ],
+   [
+    162.0,
+    159.5,
+    5.6
+   ]
+  ],
+  "z_min": 0.0,
+  "size_mm": [
+   68.0,
+   69.86,
+   5.6
+  ],
+  "volume_mm3": 950.7,
+  "mass_g": 1.15,
+  "first_layer_mm2": 696.4,
+  "max_area_below_one_line_mm2": 0.43,
+  "pauses_z": [
+   0.4,
+   1.6
+  ],
+  "est_print_min": 10.8,
+  "fabric_sheet_bed": [
+   84.0,
+   86.5,
+   172.0,
+   169.5
+  ],
+  "fabric_on_bed": true,
+  "fabric_area_mm2": 7129.0,
+  "on_bed": true,
+  "geometry": {
+   "veins": [
+    {
+     "vein": "A (6 mm doubler boss, P1/P2 type)",
+     "x": 0.0,
+     "boss_R": 4.325,
+     "bore": 6.25,
+     "channel_y": [
+      1.13,
+      61.63
+     ],
+     "channel_len": 60.5,
+     "rod_captured_under_boss_mm": 3.2,
+     "channel_end_to_rim_inner_mm": 3.0
+    },
+    {
+     "vein": "B (4 mm tube boss, P3/P4 type)",
+     "x": 22.0,
+     "boss_R": 3.325,
+     "bore": 4.25,
+     "channel_y": [
+      -2.725,
+      57.775
+     ],
+     "channel_len": 60.5,
+     "rod_captured_under_boss_mm": 6.05,
+     "channel_end_to_rim_inner_mm": 6.85
+    },
+    {
+     "vein": "C (4 mm tube boss, P3/P4 type)",
+     "x": 44.0,
+     "boss_R": 3.325,
+     "bore": 4.25,
+     "channel_y": [
+      -2.725,
+      57.775
+     ],
+     "channel_len": 60.5,
+     "rod_captured_under_boss_mm": 6.05,
+     "channel_end_to_rim_inner_mm": 6.85
+    }
+   ],
+   "sample_rod_mm": 60.0,
+   "channel": "1.20 wide x 1.20 deep, roof 0.4 (2 layers) except over the D2 bond window",
+   "vein_w": 2.1,
+   "vein_top": 2.0,
+   "windows": {
+    "doubler_y": [
+     1.13,
+     6.425
+    ],
+    "tube_y": [
+     -3.4250000000000003,
+     4.425
+    ]
+   }
+  },
+  "channel_sections": [
+   {
+    "vein": "A",
+    "cross_section_solid_runs_mm": {
+     "z0.5": [
+      0.45,
+      0.45
+     ],
+     "z1.0": [
+      0.45,
+      0.45
+     ],
+     "z1.5": [
+      0.45,
+      0.45
+     ],
+     "z1.7": [
+      2.1
+     ],
+     "z1.9": [
+      2.1
+     ]
+    }
+   },
+   {
+    "vein": "B",
+    "cross_section_solid_runs_mm": {
+     "z0.5": [
+      0.45,
+      0.45
+     ],
+     "z1.0": [
+      0.45,
+      0.45
+     ],
+     "z1.5": [
+      0.45,
+      0.45
+     ],
+     "z1.7": [
+      2.1
+     ],
+     "z1.9": [
+      2.1
+     ]
+    }
+   },
+   {
+    "vein": "C",
+    "cross_section_solid_runs_mm": {
+     "z0.5": [
+      0.45,
+      0.45
+     ],
+     "z1.0": [
+      0.45,
+      0.45
+     ],
+     "z1.5": [
+      0.45,
+      0.45
+     ],
+     "z1.7": [
+      2.1
+     ],
+     "z1.9": [
+      2.1
+     ]
+    }
+   }
+  ]
+ },
+ "C2_peel": {
+  "file": "stl/C2_peel.stl",
+  "material": "TPU 95A",
+  "watertight": true,
+  "bodies": 2,
+  "internal_voids": 0,
+  "all_bodies_watertight": true,
+  "winding_consistent": true,
+  "bbox_bed": [
+   [
+    73.0,
+    100.0,
+    0.0
+   ],
+   [
+    123.0,
+    156.0,
+    1.19
+   ]
+  ],
+  "z_min": 0.0,
+  "size_mm": [
+   50.0,
+   56.0,
+   1.19
+  ],
+  "volume_mm3": 2002.3,
+  "mass_g": 2.42,
+  "first_layer_mm2": 2500.0,
+  "max_area_below_one_line_mm2": 0.08,
+  "pauses_z": [
+   0.4
+  ],
+  "est_print_min": 16.3,
+  "fabric_sheet_bed": [
+   63.0,
+   90.0,
+   193.0,
+   166.0
+  ],
+  "fabric_on_bed": true,
+  "fabric_area_mm2": 9880.0,
+  "on_bed": true,
+  "geometry": {
+   "strip_w": 25.0,
+   "tab": 10.0,
+   "test_len": 40.0,
+   "tail": 70.0,
+   "section": "0..0.4 TPU | fabric | 0.4..0.8 TPU (= rim / LE strip)"
+  }
+ },
+ "C3_boss_bore_4mm": {
+  "file": "stl/C3_boss_bore_4mm.stl",
+  "material": "TPU 95A",
+  "watertight": true,
+  "bodies": 3,
+  "internal_voids": 0,
+  "all_bodies_watertight": true,
+  "winding_consistent": true,
+  "bbox_bed": [
+   [
+    101.5,
+    102.34,
+    0.0
+   ],
+   [
+    154.5,
+    153.66,
+    5.4
+   ]
+  ],
+  "z_min": 0.0,
+  "size_mm": [
+   53.0,
+   51.33,
+   5.4
+  ],
+  "volume_mm3": 942.0,
+  "mass_g": 1.14,
+  "first_layer_mm2": 490.4,
+  "max_area_below_one_line_mm2": 0.39,
+  "pauses_z": [],
+  "est_print_min": 10.2,
+  "on_bed": true,
+  "geometry": {
+   "tube": 4.0,
+   "spec_bore": 4.25,
+   "boss_R": 3.325,
+   "row": "3 spec bosses coaxial, 22 mm pitch, joined by LE strip + vein stubs + back bar",
+   "ladder": [
+    {
+     "x": 0.0,
+     "tube": 4.0,
+     "bore": 4.15,
+     "boss_R": 3.275,
+     "dots": 1
+    },
+    {
+     "x": 22.0,
+     "tube": 4.0,
+     "bore": 4.35,
+     "boss_R": 3.375,
+     "dots": 3
+    }
+   ],
+   "note": "no fabric, no pause: the bore is 0.9-3.0 mm above the fabric level"
+  }
+ },
+ "C3_boss_bore_6mm": {
+  "file": "stl/C3_boss_bore_6mm.stl",
+  "material": "TPU 95A",
+  "watertight": true,
+  "bodies": 3,
+  "internal_voids": 0,
+  "all_bodies_watertight": true,
+  "winding_consistent": true,
+  "bbox_bed": [
+   [
+    101.5,
+    101.84,
+    0.0
+   ],
+   [
+    154.5,
+    154.16,
+    5.6
+   ]
+  ],
+  "z_min": 0.0,
+  "size_mm": [
+   53.0,
+   52.33,
+   5.6
+  ],
+  "volume_mm3": 894.2,
+  "mass_g": 1.08,
+  "first_layer_mm2": 504.1,
+  "max_area_below_one_line_mm2": 0.48,
+  "pauses_z": [],
+  "est_print_min": 10.3,
+  "on_bed": true,
+  "geometry": {
+   "tube": 6.0,
+   "spec_bore": 6.25,
+   "boss_R": 4.325,
+   "row": "3 spec bosses coaxial, 22 mm pitch, joined by LE strip + vein stubs + back bar",
+   "ladder": [
+    {
+     "x": 0.0,
+     "tube": 6.0,
+     "bore": 6.15,
+     "boss_R": 4.275,
+     "dots": 1
+    },
+    {
+     "x": 22.0,
+     "tube": 6.0,
+     "bore": 6.35,
+     "boss_R": 4.375,
+     "dots": 3
+    }
+   ],
+   "note": "no fabric, no pause: the bore is 0.9-3.0 mm above the fabric level"
+  }
+ },
+ "C4_wrap_4mm": {
+  "file": "stl/C4_wrap_4mm.stl",
+  "material": "TPU 95A",
+  "watertight": true,
+  "bodies": 1,
+  "internal_voids": 0,
+  "all_bodies_watertight": true,
+  "winding_consistent": true,
+  "bbox_bed": [
+   [
+    92.0,
+    113.6,
+    0.0
+   ],
+   [
+    164.0,
+    148.92,
+    5.4
+   ]
+  ],
+  "z_min": 0.0,
+  "size_mm": [
+   72.0,
+   35.33,
+   5.4
+  ],
+  "volume_mm3": 576.8,
+  "mass_g": 0.7,
+  "first_layer_mm2": 345.9,
+  "max_area_below_one_line_mm2": 0.15,
+  "pauses_z": [
+   0.4
+  ],
+  "est_print_min": 6.6,
+  "fabric_sheet_bed": [
+   82.0,
+   97.1,
+   174.0,
+   158.9
+  ],
+  "fabric_on_bed": true,
+  "fabric_area_mm2": 4795.0,
+  "on_bed": true,
+  "geometry": {
+   "spar_od": 4.0,
+   "boss_R": 3.325,
+   "bore": 4.25,
+   "fold_y": 2.525,
+   "flap_w": 22.37,
+   "loop_len": 16.37,
+   "bond_land": 6.0,
+   "notches": [
+    [
+     -3.0,
+     3.0,
+     "boss"
+    ],
+    [
+     41.0,
+     47.0,
+     "boss"
+    ],
+    [
+     54.0,
+     62.0,
+     "collar"
+    ]
+   ],
+   "tongues_x": [
+    [
+     -10.0,
+     -3.0
+    ],
+    [
+     3.0,
+     41.0
+    ],
+    [
+     47.0,
+     54.0
+    ]
+   ],
+   "bosses_x": [
+    0.0,
+    44.0
+   ],
+   "collar_x": 58.0
+  }
+ },
+ "C4_wrap_6mm": {
+  "file": "stl/C4_wrap_6mm.stl",
+  "material": "TPU 95A",
+  "watertight": true,
+  "bodies": 1,
+  "internal_voids": 0,
+  "all_bodies_watertight": true,
+  "winding_consistent": true,
+  "bbox_bed": [
+   [
+    92.0,
+    114.71,
+    0.0
+   ],
+   [
+    164.0,
+    151.04,
+    5.6
+   ]
+  ],
+  "z_min": 0.0,
+  "size_mm": [
+   72.0,
+   36.32,
+   5.6
+  ],
+  "volume_mm3": 556.5,
+  "mass_g": 0.67,
+  "first_layer_mm2": 349.9,
+  "max_area_below_one_line_mm2": 0.19,
+  "pauses_z": [
+   0.4
+  ],
+  "est_print_min": 6.7,
+  "fabric_sheet_bed": [
+   82.0,
+   95.0,
+   174.0,
+   161.0
+  ],
+  "fabric_on_bed": true,
+  "fabric_area_mm2": 5003.0,
+  "on_bed": true,
+  "geometry": {
+   "spar_od": 6.0,
+   "boss_R": 4.325,
+   "bore": 6.25,
+   "fold_y": 3.525,
+   "flap_w": 27.6,
+   "loop_len": 21.6,
+   "bond_land": 6.0,
+   "notches": [
+    [
+     -2.75,
+     2.75,
+     "boss"
+    ],
+    [
+     41.25,
+     46.75,
+     "boss"
+    ],
+    [
+     54.0,
+     62.0,
+     "collar"
+    ]
+   ],
+   "tongues_x": [
+    [
+     -10.0,
+     -2.75
+    ],
+    [
+     2.75,
+     41.25
+    ],
+    [
+     46.75,
+     54.0
+    ]
+   ],
+   "bosses_x": [
+    0.0,
+    44.0
+   ],
+   "collar_x": 58.0
+  }
+ },
+ "C5b_peg_pads_TPU": {
+  "file": "stl/C5b_peg_pads_TPU.stl",
+  "material": "TPU 95A",
+  "watertight": true,
+  "bodies": 8,
+  "internal_voids": 0,
+  "all_bodies_watertight": true,
+  "winding_consistent": true,
+  "bbox_bed": [
+   [
+    63.83,
+    117.89,
+    0.0
+   ],
+   [
+    192.17,
+    138.11,
+    1.19
+   ]
+  ],
+  "z_min": 0.0,
+  "size_mm": [
+   128.34,
+   20.22,
+   1.19
+  ],
+  "volume_mm3": 528.4,
+  "mass_g": 0.64,
+  "first_layer_mm2": 649.5,
+  "max_area_below_one_line_mm2": 0.57,
+  "pauses_z": [
+   0.4
+  ],
+  "est_print_min": 5.3,
+  "fabric_sheet_bed": [
+   53.8,
+   107.9,
+   202.2,
+   148.1
+  ],
+  "fabric_on_bed": true,
+  "fabric_area_mm2": 5966.0,
+  "on_bed": true,
+  "geometry": {
+   "pieces": [
+    {
+     "piece": "O1",
+     "hole_d": 1.4,
+     "dots": 1,
+     "side": "O",
+     "use": "4 mm collars (collar_2/3 type)"
+    },
+    {
+     "piece": "I1",
+     "hole_d": 1.4,
+     "dots": 1,
+     "side": "I",
+     "use": "4 mm collars (collar_2/3 type)"
+    },
+    {
+     "piece": "O2",
+     "hole_d": 1.5,
+     "dots": 2,
+     "side": "O",
+     "use": "4 mm collars (collar_2/3 type)"
+    },
+    {
+     "piece": "I2",
+     "hole_d": 1.5,
+     "dots": 2,
+     "side": "I",
+     "use": "4 mm collars (collar_2/3 type)"
+    },
+    {
+     "piece": "O3",
+     "hole_d": 1.6,
+     "dots": 3,
+     "side": "O",
+     "use": "4 mm collars (collar_2/3 type)"
+    },
+    {
+     "piece": "I3",
+     "hole_d": 1.6,
+     "dots": 3,
+     "side": "I",
+     "use": "4 mm collars (collar_2/3 type)"
+    },
+    {
+     "piece": "O4",
+     "hole_d": 1.5,
+     "dots": 4,
+     "side": "O",
+     "use": "6 mm collar (collar_1 type)"
+    },
+    {
+     "piece": "I4",
+     "hole_d": 1.5,
+     "dots": 4,
+     "side": "I",
+     "use": "6 mm collar (collar_1 type)"
+    }
+   ],
+   "hole_offsets": [
+    [
+     0.0,
+     6.0
+    ],
+    [
+     0.882000000000005,
+     9.5
+    ]
+   ]
+  }
+ },
+ "C5a_collars_PETGCF": {
+  "file": "stl/C5a_collars_PETGCF.stl",
+  "material": "PETG-CF",
+  "watertight": true,
+  "bodies": 4,
+  "internal_voids": 0,
+  "all_bodies_watertight": true,
+  "winding_consistent": true,
+  "bbox_bed": [
+   [
+    103.72,
+    119.92,
+    0.0
+   ],
+   [
+    152.28,
+    136.08,
+    7.38
+   ]
+  ],
+  "z_min": 0.0,
+  "size_mm": [
+   48.57,
+   16.17,
+   7.38
+  ],
+  "volume_mm3": 867.5,
+  "mass_g": 1.13,
+  "first_layer_mm2": 136.1,
+  "max_area_below_one_line_mm2": 0.73,
+  "pauses_z": [],
+  "est_print_min": 6.0,
+  "on_bed": true,
+  "geometry": {
+   "collars": [
+    {
+     "slot": 1,
+     "label": "C2-loose",
+     "tube": 4.0,
+     "clamp_radial": 0.0,
+     "bore": 4.0,
+     "od": 6.4
+    },
+    {
+     "slot": 2,
+     "label": "C2-spec",
+     "tube": 4.0,
+     "clamp_radial": 0.03,
+     "bore": 3.94,
+     "od": 6.34
+    },
+    {
+     "slot": 3,
+     "label": "C2-tight (rev C spec)",
+     "tube": 4.0,
+     "clamp_radial": 0.075,
+     "bore": 3.85,
+     "od": 6.25
+    },
+    {
+     "slot": 4,
+     "label": "C1-spec",
+     "tube": 6.0,
+     "clamp_radial": 0.03,
+     "bore": 5.94,
+     "od": 8.34
+    }
+   ],
+   "order": "left to right on the plate (bed +X) = slot 1..4"
+  }
+ },
+ "C6_G1_root_6mm": {
+  "file": "stl/C6_G1_root_6mm.stl",
+  "material": "TPU 95A",
+  "watertight": true,
+  "bodies": 1,
+  "internal_voids": 0,
+  "all_bodies_watertight": true,
+  "winding_consistent": true,
+  "bbox_bed": [
+   [
+    119.0,
+    63.14,
+    0.0
+   ],
+   [
+    149.0,
+    182.86,
+    5.6
+   ]
+  ],
+  "z_min": 0.0,
+  "size_mm": [
+   30.0,
+   119.73,
+   5.6
+  ],
+  "volume_mm3": 555.6,
+  "mass_g": 0.67,
+  "first_layer_mm2": 341.4,
+  "max_area_below_one_line_mm2": 0.27,
+  "pauses_z": [
+   0.4,
+   1.6
+  ],
+  "est_print_min": 7.0,
+  "fabric_sheet_bed": [
+   107.0,
+   71.0,
+   139.0,
+   192.9
+  ],
+  "fabric_on_bed": true,
+  "fabric_area_mm2": 3900.0,
+  "on_bed": true,
+  "geometry": {
+   "tube": 6.0,
+   "boss_R": 4.325,
+   "bore": 6.25,
+   "channel_y": [
+    1.13,
+    111.5
+   ],
+   "rod_cut_mm": 109.9,
+   "window_y": [
+    1.13,
+    6.425
+   ],
+   "load_point_y": 103.5,
+   "load_g": 10.0,
+   "pass_defl_mm": 7.0,
+   "predicted_defl_mm": {
+    "bonded_window": 5.58,
+    "tpu_only_dry_window": 8.41,
+    "ideal_clamp": 5.55
+   },
+   "stub": "tube stub >= 40 mm (6/4 for the 6 mm coupon, 4/2.5 for the 4 mm one), clamped in a vice"
+  }
+ },
+ "C6_G1_root_4mm": {
+  "file": "stl/C6_G1_root_4mm.stl",
+  "material": "TPU 95A",
+  "watertight": true,
+  "bodies": 1,
+  "internal_voids": 0,
+  "all_bodies_watertight": true,
+  "winding_consistent": true,
+  "bbox_bed": [
+   [
+    119.0,
+    63.3,
+    0.0
+   ],
+   [
+    149.0,
+    182.7,
+    5.4
+   ]
+  ],
+  "z_min": 0.0,
+  "size_mm": [
+   30.0,
+   119.4,
+   5.4
+  ],
+  "volume_mm3": 565.1,
+  "mass_g": 0.68,
+  "first_layer_mm2": 338.4,
+  "max_area_below_one_line_mm2": 0.31,
+  "pauses_z": [
+   0.4,
+   1.6
+  ],
+  "est_print_min": 6.8,
+  "fabric_sheet_bed": [
+   107.0,
+   69.8,
+   139.0,
+   192.7
+  ],
+  "fabric_on_bed": true,
+  "fabric_area_mm2": 3932.0,
+  "on_bed": true,
+  "geometry": {
+   "tube": 4.0,
+   "boss_R": 3.325,
+   "bore": 4.25,
+   "channel_y": [
+    -2.725,
+    111.5
+   ],
+   "rod_cut_mm": 113.7,
+   "window_y": [
+    -3.4250000000000003,
+    4.425
+   ],
+   "load_point_y": 103.5,
+   "load_g": 10.0,
+   "pass_defl_mm": 7.0,
+   "predicted_defl_mm": {
+    "bonded_window": 5.76,
+    "tpu_only_dry_window": 6.81,
+    "ideal_clamp": 5.55
+   },
+   "stub": "tube stub >= 40 mm (6/4 for the 6 mm coupon, 4/2.5 for the 4 mm one), clamped in a vice"
+  }
+ }
+}

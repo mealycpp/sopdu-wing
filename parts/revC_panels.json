@@ -1,0 +1,600 @@
+{
+ "rev": "D",
+ "units": "mm, g",
+ "frame": "global wing frame",
+ "panels": {
+  "P1": {
+   "pause1_z": 0.4,
+   "pause2_z": 1.6,
+   "vein_top_z": 2.0,
+   "watertight": true,
+   "solid_bodies": 1,
+   "channel_cavities": 2,
+   "mass_g": 7.54,
+   "mass_before_g": 8.92,
+   "bbox": [
+    [
+     41.6,
+     -4.32,
+     0.0
+    ],
+    [
+     237.63,
+     211.93,
+     5.6
+    ]
+   ],
+   "footprint": [
+    196.0,
+    216.3
+   ],
+   "fits_240": true,
+   "rods": [
+    {
+     "id": "P1-v18",
+     "d": 1.0,
+     "channel_length": 107.4,
+     "cut_length": 106.9,
+     "root": "rib"
+    },
+    {
+     "id": "P1-v40",
+     "d": 1.0,
+     "channel_length": 192.3,
+     "cut_length": 191.8,
+     "root": "rib"
+    },
+    {
+     "id": "P1-v62",
+     "d": 1.0,
+     "channel_length": 214.5,
+     "cut_length": 214.0,
+     "root": "boss"
+    },
+    {
+     "id": "P1-v84",
+     "d": 1.0,
+     "channel_length": 213.8,
+     "cut_length": 213.3,
+     "root": "boss"
+    },
+    {
+     "id": "P1-v106",
+     "d": 1.0,
+     "channel_length": 213.0,
+     "cut_length": 212.5,
+     "root": "boss"
+    },
+    {
+     "id": "P1-v128",
+     "d": 1.0,
+     "channel_length": 212.0,
+     "cut_length": 211.5,
+     "root": "boss"
+    },
+    {
+     "id": "P1-v150",
+     "d": 1.0,
+     "channel_length": 210.0,
+     "cut_length": 209.5,
+     "root": "boss"
+    },
+    {
+     "id": "P1-v172",
+     "d": 1.0,
+     "channel_length": 208.1,
+     "cut_length": 207.6,
+     "root": "boss"
+    }
+   ],
+   "rods_by_d": {
+    "1.0": {
+     "count": 8,
+     "total_cut_mm": 1567.0,
+     "cut_lengths": [
+      106.9,
+      191.8,
+      214.0,
+      213.3,
+      212.5,
+      211.5,
+      209.5,
+      207.6
+     ]
+    }
+   },
+   "bosses": [
+    [
+     60.930042127754774,
+     64.43004212775477
+    ],
+    [
+     82.93004212775477,
+     86.43004212775477
+    ],
+    [
+     104.93004212775477,
+     108.43004212775477
+    ],
+    [
+     126.93004212775477,
+     130.43004212775477
+    ],
+    [
+     148.93004212775477,
+     152.43004212775477
+    ],
+    [
+     170.93004212775477,
+     174.3
+    ]
+   ],
+   "peg_holes": [
+    [
+     179.002,
+     6.0,
+     1.5
+    ],
+    [
+     179.884,
+     9.5,
+     1.5
+    ]
+   ],
+   "checks": {
+    "floor_solid_under_channels": 0.0,
+    "channel_void_at_p1_plus": 0.0,
+    "channel_open_below_p2": 0.0,
+    "wall_present_below_p2_frac": 0.998,
+    "roof_gap_p2_plus_0_1": 0.0,
+    "roof_gap_p2_plus_0_3": 0.0,
+    "windows": 6,
+    "window_open_frac_p2_plus_0_1": 1.0,
+    "horiz_face_z_below_3": [
+     0.0,
+     0.4,
+     0.8,
+     1.0,
+     1.277,
+     1.28,
+     1.6,
+     2.0,
+     2.4
+    ],
+    "off_layer_z": [
+     1.277,
+     1.28
+    ]
+   }
+  },
+  "P2": {
+   "pause1_z": 0.4,
+   "pause2_z": 1.6,
+   "vein_top_z": 2.0,
+   "watertight": true,
+   "solid_bodies": 1,
+   "channel_cavities": 0,
+   "mass_g": 4.29,
+   "mass_before_g": 5.27,
+   "bbox": [
+    [
+     175.88,
+     -4.32,
+     0.0
+    ],
+    [
+     365.43,
+     205.12,
+     5.6
+    ]
+   ],
+   "footprint": [
+    189.6,
+    209.4
+   ],
+   "fits_240": true,
+   "rods": [
+    {
+     "id": "P2-v194",
+     "d": 1.0,
+     "channel_length": 206.2,
+     "cut_length": 205.7,
+     "root": "boss"
+    },
+    {
+     "id": "P2-v216",
+     "d": 1.0,
+     "channel_length": 202.8,
+     "cut_length": 202.3,
+     "root": "boss"
+    },
+    {
+     "id": "P2-v238",
+     "d": 1.0,
+     "channel_length": 199.5,
+     "cut_length": 199.0,
+     "root": "boss"
+    },
+    {
+     "id": "P2-v260",
+     "d": 1.0,
+     "channel_length": 196.1,
+     "cut_length": 195.6,
+     "root": "boss"
+    },
+    {
+     "id": "P2-v282",
+     "d": 1.0,
+     "channel_length": 191.0,
+     "cut_length": 190.5,
+     "root": "boss"
+    }
+   ],
+   "rods_by_d": {
+    "1.0": {
+     "count": 5,
+     "total_cut_mm": 993.0,
+     "cut_lengths": [
+      205.7,
+      202.3,
+      199.0,
+      195.6,
+      190.5
+     ]
+    }
+   },
+   "bosses": [
+    [
+     192.93004212775477,
+     196.43004212775477
+    ],
+    [
+     214.93004212775477,
+     218.43004212775477
+    ],
+    [
+     236.93004212775477,
+     240.43004212775477
+    ],
+    [
+     258.9300421277548,
+     262.4300421277548
+    ],
+    [
+     280.9300421277548,
+     284.4300421277548
+    ]
+   ],
+   "peg_holes": [
+    [
+     179.002,
+     6.0,
+     1.5
+    ],
+    [
+     179.884,
+     9.5,
+     1.5
+    ],
+    [
+     314.002,
+     6.0,
+     1.5
+    ],
+    [
+     314.884,
+     9.5,
+     1.5
+    ]
+   ],
+   "checks": {
+    "floor_solid_under_channels": 0.0,
+    "channel_void_at_p1_plus": 0.0,
+    "channel_open_below_p2": 0.0,
+    "wall_present_below_p2_frac": 0.9974,
+    "roof_gap_p2_plus_0_1": 0.0,
+    "roof_gap_p2_plus_0_3": 0.0,
+    "windows": 5,
+    "window_open_frac_p2_plus_0_1": 1.0,
+    "horiz_face_z_below_3": [
+     0.0,
+     0.4,
+     0.8,
+     1.277,
+     1.28,
+     1.6,
+     2.0
+    ],
+    "off_layer_z": [
+     1.277,
+     1.28
+    ]
+   }
+  },
+  "P3": {
+   "pause1_z": 0.4,
+   "pause2_z": 1.6,
+   "vein_top_z": 2.0,
+   "watertight": true,
+   "solid_bodies": 1,
+   "channel_cavities": 0,
+   "mass_g": 2.41,
+   "mass_before_g": 3.02,
+   "bbox": [
+    [
+     310.63,
+     -3.33,
+     0.0
+    ],
+    [
+     488.2,
+     181.07,
+     5.4
+    ]
+   ],
+   "footprint": [
+    177.6,
+    184.4
+   ],
+   "fits_240": true,
+   "rods": [
+    {
+     "id": "P3-v326",
+     "d": 1.0,
+     "channel_length": 184.5,
+     "cut_length": 184.0,
+     "root": "boss"
+    },
+    {
+     "id": "P3-v370",
+     "d": 1.0,
+     "channel_length": 171.6,
+     "cut_length": 171.1,
+     "root": "boss"
+    },
+    {
+     "id": "P3-v414",
+     "d": 1.0,
+     "channel_length": 157.8,
+     "cut_length": 157.3,
+     "root": "boss"
+    }
+   ],
+   "rods_by_d": {
+    "1.0": {
+     "count": 3,
+     "total_cut_mm": 512.0,
+     "cut_lengths": [
+      184.0,
+      171.1,
+      157.3
+     ]
+    }
+   },
+   "bosses": [
+    [
+     324.07479840085296,
+     328.07479840085296
+    ],
+    [
+     368.07479840085296,
+     372.07479840085296
+    ],
+    [
+     412.07479840085296,
+     416.07479840085296
+    ]
+   ],
+   "peg_holes": [
+    [
+     314.002,
+     6.0,
+     1.5
+    ],
+    [
+     314.884,
+     9.5,
+     1.5
+    ],
+    [
+     449.002,
+     6.0,
+     1.5
+    ],
+    [
+     449.884,
+     9.5,
+     1.5
+    ]
+   ],
+   "checks": {
+    "floor_solid_under_channels": 0.0,
+    "channel_void_at_p1_plus": 0.0,
+    "channel_open_below_p2": 0.0,
+    "wall_present_below_p2_frac": 1.0,
+    "roof_gap_p2_plus_0_1": 0.0,
+    "roof_gap_p2_plus_0_3": 0.0,
+    "windows": 3,
+    "window_open_frac_p2_plus_0_1": 1.0,
+    "horiz_face_z_below_3": [
+     0.0,
+     0.4,
+     0.8,
+     1.6,
+     2.0,
+     2.275,
+     2.276,
+     2.277,
+     2.278,
+     2.279,
+     2.28
+    ],
+    "off_layer_z": [
+     2.275,
+     2.276,
+     2.277,
+     2.278,
+     2.279,
+     2.28
+    ]
+   }
+  },
+  "P4": {
+   "pause1_z": 0.4,
+   "pause2_z": 1.6,
+   "vein_top_z": 2.0,
+   "watertight": true,
+   "solid_bodies": 1,
+   "channel_cavities": 0,
+   "mass_g": 2.65,
+   "mass_before_g": 4.19,
+   "bbox": [
+    [
+     445.63,
+     -3.33,
+     0.0
+    ],
+    [
+     588.8,
+     142.45,
+     5.4
+    ]
+   ],
+   "footprint": [
+    143.2,
+    145.8
+   ],
+   "fits_240": true,
+   "rods": [
+    {
+     "id": "P4-v458",
+     "d": 1.0,
+     "channel_length": 141.4,
+     "cut_length": 140.9,
+     "root": "boss"
+    },
+    {
+     "id": "P4-g1",
+     "d": 1.0,
+     "channel_length": 127.0,
+     "cut_length": 126.5,
+     "root": "boss"
+    },
+    {
+     "id": "P4-g2",
+     "d": 1.0,
+     "channel_length": 103.2,
+     "cut_length": 102.7,
+     "root": "boss"
+    },
+    {
+     "id": "P4-g3",
+     "d": 1.0,
+     "channel_length": 77.1,
+     "cut_length": 76.6,
+     "root": "boss"
+    },
+    {
+     "id": "P4-lead",
+     "d": 1.0,
+     "channel_length": 44.3,
+     "cut_length": 43.8,
+     "root": "boss"
+    }
+   ],
+   "rods_by_d": {
+    "1.0": {
+     "count": 5,
+     "total_cut_mm": 490.0,
+     "cut_lengths": [
+      140.9,
+      126.5,
+      102.7,
+      76.6,
+      43.8
+     ]
+    }
+   },
+   "bosses": [
+    [
+     456.07484739274554,
+     460.07484739274554
+    ],
+    [
+     478.7307619810201,
+     482.7307619810201
+    ],
+    [
+     501.00050652403786,
+     505.3005065240378
+    ],
+    [
+     523.0365177837313,
+     528.2365177837313
+    ],
+    [
+     544.8824999999999,
+     551.7825
+    ]
+   ],
+   "peg_holes": [
+    [
+     449.002,
+     6.0,
+     1.5
+    ],
+    [
+     449.884,
+     9.5,
+     1.5
+    ]
+   ],
+   "checks": {
+    "floor_solid_under_channels": 0.0,
+    "channel_void_at_p1_plus": 0.0,
+    "channel_open_below_p2": 0.0,
+    "wall_present_below_p2_frac": 1.0,
+    "roof_gap_p2_plus_0_1": 0.0,
+    "roof_gap_p2_plus_0_3": 0.0,
+    "windows": 5,
+    "window_open_frac_p2_plus_0_1": 1.0,
+    "horiz_face_z_below_3": [
+     0.0,
+     0.4,
+     0.8,
+     1.6,
+     2.0,
+     2.275,
+     2.276,
+     2.277,
+     2.278,
+     2.279,
+     2.28
+    ],
+    "off_layer_z": [
+     2.275,
+     2.276,
+     2.277,
+     2.278,
+     2.279,
+     2.28
+    ]
+   }
+  }
+ },
+ "neighbour_overlap": {
+  "P1xP2": {
+   "vol_mm3": 18.9,
+   "zmax": 0.8
+  },
+  "P2xP3": {
+   "vol_mm3": 17.4,
+   "zmax": 0.8
+  },
+  "P3xP4": {
+   "vol_mm3": 16.2,
+   "zmax": 0.8
+  }
+ },
+ "note": "solid_bodies counts positive-volume shells; channel_cavities are the enclosed rod channels (closed voids)"
+}

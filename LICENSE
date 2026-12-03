@@ -1,0 +1,135 @@
+RSCL PROPRIETARY SOURCE-AVAILABLE LICENSE
+Version 1.0, December 2026
+
+Copyright (c) 2026 Mohamed El-Hadedy and the Reconfigurable Space Computing
+Lab (RSCL), California State Polytechnic University, Pomona.
+All rights reserved.
+
+Project: SOPDU ("the bionic bird"), including the SOPDU wing, vehicle,
+simulator and all associated files (the "Work").
+
+0. SUMMARY (NOT A SUBSTITUTE FOR THE TERMS BELOW)
+   You may look, learn, run the simulator, and build one for personal,
+   non-commercial education or research, with credit. You may not sell it,
+   redistribute it, re-host it, use it in a product, file patents on it, or
+   train AI models on it without written permission from RSCL.
+
+1. DEFINITIONS
+   "Work" means everything in this repository: source code, scripts, CAD
+   and mesh files (STL, 3MF, GLB), print profiles, G-code, drawings,
+   templates, renders, videos, animations, data, documentation, the
+   simulator, and the names "SOPDU" and "RSCL" and the RSCL seal.
+   "Licensor" means Mohamed El-Hadedy and RSCL.
+   "You" means any person or entity exercising rights under this License.
+   "Commercial Use" means any use intended for or directed toward
+   commercial advantage or monetary compensation, including selling,
+   leasing, or offering for sale physical parts, kits, assembled vehicles,
+   print files, services, courses, or derived designs, and any use inside a
+   for-profit organization beyond internal evaluation.
+
+2. WHAT YOU MAY DO (LIMITED GRANT)
+   Subject to full compliance with this License, the Licensor grants You a
+   personal, worldwide, royalty-free, non-exclusive, non-transferable,
+   non-sublicensable, revocable license to:
+   (a) view and study the Work;
+   (b) run the simulator for viewing, teaching, and non-commercial research;
+   (c) fabricate and assemble the Work in quantities sufficient for Your own
+       personal, non-commercial education or academic research, and modify
+       it for that purpose only;
+   (d) quote small excerpts or show screenshots and short video clips of the
+       Work in academic publications, classroom teaching, news reporting, or
+       social-media posts, with the attribution required in Section 4.
+
+3. WHAT YOU MAY NOT DO
+   Without the Licensor's prior written permission, You may not:
+   (a) make any Commercial Use of the Work or of anything derived from it;
+   (b) copy, redistribute, publish, re-host, mirror, or upload the Work or
+       any substantial part of it (including STL/3MF files, generators,
+       or the simulator) to any website, file-sharing service, model
+       repository, or marketplace; linking to this repository is allowed;
+   (c) distribute modified versions, derivative designs, or fabricated
+       parts or vehicles to others, whether or not for a fee;
+   (d) file, prosecute, or assert any patent, design registration, or other
+       intellectual-property claim on any invention, method, or design
+       disclosed in the Work, including the print-on-fabric method with
+       rod channels sealed during printing, or on any improvement that
+       depends on it;
+   (e) use the Work, in whole or in part, to train, fine-tune, evaluate,
+       or build datasets for machine-learning or artificial-intelligence
+       models, or to generate designs that substitute for the Work;
+   (f) use the Work for military, weapons, surveillance, or law-enforcement
+       applications, or integrate it into any system carrying a payload
+       intended to cause harm;
+   (g) remove, alter, or obscure any copyright notice, this License, the
+       attribution line, or the RSCL seal;
+   (h) use the names "SOPDU", "RSCL", "Reconfigurable Space Computing Lab",
+       "Cal Poly Pomona", "RecoIoT", or the name of any team member or
+       sponsor, or the RSCL seal, to endorse or promote any product,
+       service, or derived work.
+
+4. ATTRIBUTION
+   Every permitted use, publication, presentation, or post that shows or
+   uses the Work must carry this credit, clearly visible:
+       "SOPDU, designed by Dr. Mohamed El-Hadedy, Director of RSCL,
+        Cal Poly Pomona. https://github.com/mealycpp/sopdu-wing"
+   Academic publications must also cite the repository.
+
+5. INTELLECTUAL PROPERTY RESERVED
+   No right, title, or license is granted except as expressly stated in
+   Section 2. No patent license is granted, expressly or by implication or
+   estoppel. Inventions and methods disclosed in the Work may be the
+   subject of present or future patent applications by the Licensor.
+   Disclosure in this repository is not a dedication to the public.
+
+6. CONTRIBUTIONS
+   By submitting an issue, pull request, or other contribution, You assign
+   to the Licensor all right, title, and interest in that contribution and
+   confirm that You have the right to make the assignment, unless a
+   separate written agreement says otherwise.
+
+7. EXPORT CONTROL
+   You are responsible for complying with all applicable export-control
+   and sanctions laws, including the U.S. Export Administration Regulations
+   and the International Traffic in Arms Regulations, when You access,
+   transfer, or use the Work.
+
+8. SAFETY
+   The Work describes an experimental flying vehicle that is NOT
+   flight-cleared. Flapping mechanisms, spinning gears, lithium batteries,
+   carbon-fiber parts, and heated printers can cause injury, fire, and
+   property damage. You build, test, and fly anything derived from the Work
+   entirely at Your own risk and must follow all applicable aviation rules
+   (including FAA rules for small unmanned aircraft) and local laws.
+
+9. NO WARRANTY
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+   PARTICULAR PURPOSE, AIRWORTHINESS, ACCURACY OF SIMULATION RESULTS, AND
+   NON-INFRINGEMENT.
+
+10. LIMITATION OF LIABILITY
+   TO THE MAXIMUM EXTENT PERMITTED BY LAW, IN NO EVENT SHALL THE LICENSOR,
+   RSCL, CAL POLY POMONA, THE TEAM MEMBERS, OR THE SPONSORS BE LIABLE FOR
+   ANY CLAIM, DAMAGES, INJURY, OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT,
+   OR OTHERWISE, ARISING FROM OR IN CONNECTION WITH THE WORK OR ITS USE.
+
+11. TERMINATION
+   Any breach of this License terminates all rights granted to You,
+   automatically and without notice. On termination You must stop all use
+   and destroy all copies and fabricated parts in Your possession. Sections
+   3 to 11 survive termination. The Licensor may also revoke this License
+   for any party by written notice.
+
+12. GENERAL
+   This License is governed by the laws of the State of California, USA,
+   without regard to conflict-of-law rules. If any provision is held
+   unenforceable, the rest remains in effect. Failure to enforce a
+   provision is not a waiver. The Licensor may publish revised versions of
+   this License; the version in this repository at the time of Your use
+   applies.
+
+13. PERMISSIONS
+   For commercial licensing, collaboration, redistribution, or any use not
+   granted above, contact:
+       Dr. Mohamed El-Hadedy, Director, RSCL, Cal Poly Pomona
+       mealy@cpp.edu

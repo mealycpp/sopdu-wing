@@ -1,0 +1,75 @@
+{
+  "bambu_studio_tag": "v02.08.02.61",
+  "printer": "Bambu Lab P1S 0.4 nozzle",
+  "process": "0.20mm Standard @BBL X1C",
+  "filament": "Bambu TPU 95A HF @BBL P1S",
+  "variant": "Direct Drive Standard",
+  "profile_files_resolved": [
+    "filament/Bambu TPU 95A HF @BBL P1S.json",
+    "filament/Bambu TPU 95A HF @base.json",
+    "filament/fdm_filament_common.json",
+    "filament/fdm_filament_template_direct_dual.json",
+    "filament/fdm_filament_tpu.json",
+    "machine/Bambu Lab P1S 0.4 nozzle template change_filament_gcode.json",
+    "machine/Bambu Lab P1S 0.4 nozzle template layer_change_gcode.json",
+    "machine/Bambu Lab P1S 0.4 nozzle template machine_end_gcode.json",
+    "machine/Bambu Lab P1S 0.4 nozzle template machine_start_gcode.json",
+    "machine/Bambu Lab P1S 0.4 nozzle template time_lapse_gcode.json",
+    "machine/Bambu Lab P1S 0.4 nozzle.json",
+    "machine/fdm_bbl_3dp_001_common.json",
+    "machine/fdm_machine_common.json",
+    "process/0.20mm Standard @BBL X1C.json",
+    "process/fdm_process_common.json",
+    "process/fdm_process_single_0.20.json",
+    "process/fdm_process_single_common.json"
+  ],
+  "different_settings_print": [
+    "outer_wall_line_width",
+    "wall_generator",
+    "top_shell_layers",
+    "bottom_shell_layers",
+    "top_shell_thickness",
+    "sparse_infill_density",
+    "outer_wall_speed",
+    "inner_wall_speed",
+    "sparse_infill_speed",
+    "internal_solid_infill_speed",
+    "top_surface_speed",
+    "gap_infill_speed",
+    "initial_layer_speed",
+    "initial_layer_infill_speed",
+    "travel_speed",
+    "reduce_crossing_wall",
+    "brim_type"
+  ],
+  "different_settings_filament": [
+    "filament_max_volumetric_speed",
+    "filament_retraction_speed",
+    "close_fan_the_first_x_layers",
+    "fan_min_speed",
+    "fan_max_speed",
+    "textured_plate_temp",
+    "textured_plate_temp_initial_layer"
+  ],
+  "pauses_top_z": [
+    0.6,
+    1.8
+  ],
+  "custom_gcode_items": [
+    {
+      "top_z": 0.6,
+      "type": 4,
+      "gcode": "; ===== SOPDU pause 1: lay fabric (Z 0.4) (SOPDU rev D custom pause) =====\nM400\nM83\nG1 E-1.2 F1800 ; retract\nG91\nG1 Z30 F900 ; lift 30 mm\nG90\nG1 X60 Y265 F12000 ; park over the purge chute, off the bed and the fabric\nM106 P2 S0 ; aux fan off (do not lift the fabric)\nM106 P1 S0\nM104 S170 ; standby while the bed is open\nM400 U1 ; PAUSE -> do the step, then Resume\nM109 S240 ; reheat\nG1 E3.0 F200 ; prime into the chute\nG1 E-1.8 F1800\nG1 X100 F12000 ; wipe\nG1 X65 F12000\nG1 X100 F12000\nM400\nG91\nG1 Z-30 F900\nG90\n; ===== end SOPDU pause 1: lay fabric (Z 0.4) =====\nM106 S0 ; part fan off for the first layers over the fabric"
+    },
+    {
+      "top_z": 1.0,
+      "type": 4,
+      "gcode": "M104 S228 ; 15_fabric: back to the normal TPU temperature from Z 1.0"
+    },
+    {
+      "top_z": 1.8,
+      "type": 4,
+      "gcode": "; ===== SOPDU pause 2: drop rods (Z 1.6) (SOPDU rev D custom pause) =====\nM400\nM83\nG1 E-1.2 F1800 ; retract\nG91\nG1 Z30 F900 ; lift 30 mm\nG90\nG1 X60 Y265 F12000 ; park over the purge chute, off the bed and the fabric\nM106 P2 S0 ; aux fan off (do not lift the fabric)\nM106 P1 S0\nM104 S170 ; standby while the bed is open\nM400 U1 ; PAUSE -> do the step, then Resume\nM109 S228 ; reheat\nG1 E3.0 F200 ; prime into the chute\nG1 E-1.8 F1800\nG1 X100 F12000 ; wipe\nG1 X65 F12000\nG1 X100 F12000\nM400\nG91\nG1 Z-30 F900\nG90\n; ===== end SOPDU pause 2: drop rods (Z 1.6) ====="
+    }
+  ]
+}

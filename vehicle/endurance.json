@@ -1,0 +1,86 @@
+{
+ "battery_3S450_Wh_usable": 3.9960000000000004,
+ "battery_2S650_Wh_usable": 3.8480000000000008,
+ "avionics_W": 1.2,
+ "points": {
+  "ff": {
+   "P_batt_W": 17.0,
+   "total_W": 18.2,
+   "endurance_min_3S450": 13.2,
+   "reached_3S": true,
+   "reached_2S": false,
+   "f_2S": 3.63,
+   "I_pk_A": 4.28,
+   "ripple_pct": 13.7,
+   "crank_T_pk_Nm": 0.539,
+   "rod_F_pk_N": 121.1,
+   "min_gear_SF": 2.45
+  },
+  "cruise": {
+   "P_batt_W": 19.1,
+   "total_W": 20.3,
+   "endurance_min_3S450": 11.8,
+   "reached_3S": true,
+   "reached_2S": false,
+   "f_2S": 3.57,
+   "I_pk_A": 4.72,
+   "ripple_pct": 15.0,
+   "crank_T_pk_Nm": 0.598,
+   "rod_F_pk_N": 126.5,
+   "min_gear_SF": 2.21
+  },
+  "ff25": {
+   "P_batt_W": 15.9,
+   "total_W": 17.1,
+   "endurance_min_3S450": 14.0,
+   "reached_3S": true,
+   "reached_2S": true,
+   "f_2S": 3.0,
+   "I_pk_A": 5.09,
+   "ripple_pct": 22.0,
+   "crank_T_pk_Nm": 0.637,
+   "rod_F_pk_N": 114.8,
+   "min_gear_SF": 2.13
+  },
+  "fast25": {
+   "P_batt_W": 24.6,
+   "total_W": 25.8,
+   "endurance_min_3S450": 9.3,
+   "reached_3S": true,
+   "reached_2S": false,
+   "f_2S": 3.47,
+   "I_pk_A": 6.45,
+   "ripple_pct": 23.4,
+   "crank_T_pk_Nm": 0.824,
+   "rod_F_pk_N": 137.5,
+   "min_gear_SF": 1.62
+  },
+  "feather": {
+   "P_batt_W": 16.7,
+   "total_W": 17.9,
+   "endurance_min_3S450": 13.4,
+   "reached_3S": true,
+   "reached_2S": false,
+   "f_2S": 3.73,
+   "I_pk_A": 4.69,
+   "ripple_pct": 14.9,
+   "crank_T_pk_Nm": 0.602,
+   "rod_F_pk_N": 115.6,
+   "min_gear_SF": 2.17
+  },
+  "x30": {
+   "P_batt_W": 34.3,
+   "total_W": 35.5,
+   "endurance_min_3S450": 6.8,
+   "reached_3S": true,
+   "reached_2S": false,
+   "f_2S": 3.32,
+   "I_pk_A": 8.13,
+   "ripple_pct": 26.5,
+   "crank_T_pk_Nm": 1.063,
+   "rod_F_pk_N": 173.0,
+   "min_gear_SF": 1.24
+  }
+ },
+ "ff25_2S650_min": 13.5
+}

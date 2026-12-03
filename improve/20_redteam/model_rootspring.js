@@ -1,0 +1,267 @@
+/* SOPDU wing simulator -- quasi-steady flapping strip model with self-consistent passive twist.
+ * Faithful port of analysis/sanity.py (CN, beam_tip_defl, twist_strip, run) and of the
+ * rev C vein section in analysis/revC_twist.py (EI_C, areal mass). Same constants, same
+ * discretisation (27 stations x 72 phases, 60 beam nodes), same root solver (scipy brentq,
+ * xtol 2e-12, rtol 4*eps, 100 iter).
+ * Extensions beyond the Python model (used only when the inputs leave the Python envelope):
+ *   - per-station vein pitch (tributary load width) instead of one global pitch,
+ *   - rod coverage fraction: rod EI over the inboard cov*L of each vein, TPU-only beyond,
+ *   - thrust, power, rod and spar stress, membrane sag, effective AoA (post-processing only;
+ *     they do not feed back into twist or lift).
+ * Works in the browser (window.SOPDU) and in node (module.exports). */
+(function (G) {
+  'use strict';
+  const RHO_AIR = 1.225, g = 9.81, RHO_CF = 1.55e-3, E_CF = 120e3, LAYER = 0.2, FABRIC_Z = 0.4;
+  const NB = 60;                                   // beam nodes (sanity.py xi)
+  const XS = linspace(60, 580, 27, true);          // strip stations (sanity.py run)
+
+  function linspace(a, b, n, endpoint) {
+    const o = new Float64Array(n), d = endpoint ? (b - a) / (n - 1) : (b - a) / n;
+    for (let i = 0; i < n; i++) o[i] = a + i * d;
+    if (endpoint && n > 1) o[n - 1] = b;
+    return o;
+  }
+  function trapz(y, x) { let s = 0; for (let i = 0; i < y.length - 1; i++) s += (x[i + 1] - x[i]) * (y[i] + y[i + 1]) / 2; return s; }
+  function interp(x, xp, fp) {
+    if (x <= xp[0]) return fp[0];
+    const n = xp.length; if (x >= xp[n - 1]) return fp[n - 1];
+    let k = 0; while (xp[k + 1] < x) k++;
+    return fp[k] + (fp[k + 1] - fp[k]) * (x - xp[k]) / (xp[k + 1] - xp[k]);
+  }
+
+  // scipy.optimize.brentq (Zeros/brentq.c), same defaults
+  function brentq(f, xa, xb, xtol = 2e-12, rtol = 4 * 2.220446049250313e-16, iter = 100) {
+    let xpre = xa, xcur = xb, xblk = 0, fblk = 0, spre = 0, scur = 0;
+    let fpre = f(xpre), fcur = f(xcur);
+    if (fpre === 0) return xpre; if (fcur === 0) return xcur;
+    if (Math.sign(fpre) === Math.sign(fcur)) return Math.abs(fpre) < Math.abs(fcur) ? xpre : xcur; // no bracket: clamp
+    for (let i = 0; i < iter; i++) {
+      if (fpre !== 0 && fcur !== 0 && Math.sign(fpre) !== Math.sign(fcur)) { xblk = xpre; fblk = fpre; spre = scur = xcur - xpre; }
+      if (Math.abs(fblk) < Math.abs(fcur)) { xpre = xcur; xcur = xblk; xblk = xpre; fpre = fcur; fcur = fblk; fblk = fpre; }
+      const delta = (xtol + rtol * Math.abs(xcur)) / 2, sbis = (xblk - xcur) / 2;
+      if (fcur === 0 || Math.abs(sbis) < delta) return xcur;
+      if (Math.abs(spre) > delta && Math.abs(fcur) < Math.abs(fpre)) {
+        let stry;
+        if (xpre === xblk) stry = -fcur * (xcur - xpre) / (fcur - fpre);
+        else {
+          const dpre = (fpre - fcur) / (xpre - xcur), dblk = (fblk - fcur) / (xblk - xcur);
+          stry = -fcur * (fblk * dblk - fpre * dpre) / (dblk * dpre * (fblk - fpre));
+        }
+        if (2 * Math.abs(stry) < Math.min(Math.abs(spre), 3 * Math.abs(sbis) - delta)) { spre = scur; scur = stry; }
+        else { spre = sbis; scur = sbis; }
+      } else { spre = sbis; scur = sbis; }
+      xpre = xcur; fpre = fcur;
+      if (Math.abs(scur) > delta) xcur += scur; else xcur += (sbis > 0 ? delta : -delta);
+      fcur = f(xcur);
+    }
+    return xcur;
+  }
+
+  // sanity.py beam_tip_defl, generalised to EI per node (scalar EI gives the identical result)
+  function beam(EI, L, w) {
+    const n = w.length, ds = L / (n - 1), V = new Float64Array(n), M = new Float64Array(n);
+    let a = 0; for (let i = n - 1; i >= 0; i--) { a += w[i]; V[i] = a * ds; }
+    a = 0; for (let i = n - 1; i >= 0; i--) { a += V[i]; M[i] = a * ds; }
+    let th = 0, s = 0;
+    for (let i = 0; i < n; i++) { th += M[i] / (typeof EI === 'number' ? EI : EI[i]); s += th * ds; }
+    return { tip: s * ds, M0: M[0] };
+  }
+
+  function makeGeom(geo) {
+    const X = linspace(40, 590, 111, true);
+    const chord = x => interp(x, geo.planX, geo.planC);
+    const C = X.map(chord), LM = C.map(c => c - geo.membraneY0);
+    let A_mem = trapz(LM, X); A_mem -= 4 * 4 * 120;
+    const m_fab = A_mem * 1e-6 * geo.fabricGsm;
+    const S_half = trapz(C, X) * 1e-6 + 0.040 * 0.210, S = 2 * S_half;
+    const cs = Math.cos(geo.sweepDeg * Math.PI / 180);
+    const xi = linspace(0.005, 1, NB, true);
+    const shape = xi.map(v => Math.sqrt((1 - v + 1e-3) / v));
+    const nrm = trapz(shape, xi); for (let i = 0; i < NB; i++) shape[i] /= nrm;
+    const AR = geo.AR || 6.7, CLA = 2 * Math.PI * AR / (AR + 2);
+    const CN = a => CLA * Math.sin(a) * Math.cos(a) ** 2 + 2.0 * Math.sin(a) * Math.abs(Math.sin(a));
+    return { geo, chord, A_mem, m_fab, S, cs, shape, CN, CLA };
+  }
+
+  // TPU box section about its own centroid (revC_twist.tpu_EI), E in MPa -> N mm^2
+  function tpuEI(E, b_out, h_out, b_in, z0, z1) {
+    const A1 = b_out * h_out, c1 = h_out / 2, A2 = b_in * (z1 - z0), c2 = 0.5 * (z0 + z1);
+    const A = A1 - A2, c = (A1 * c1 - A2 * c2) / A;
+    const I = b_out * h_out ** 3 / 12 + A1 * (c1 - c) ** 2 - (b_in * (z1 - z0) ** 3 / 12 + A2 * (c2 - c) ** 2);
+    return E * I;
+  }
+  const rodEI = d => E_CF * Math.PI * d ** 4 / 64;
+  const channelDepth = (d, cl = 0.10) => Math.ceil(Math.round((d + cl) / LAYER * 1e6) / 1e6) * LAYER;
+  const pause2 = (dmax, cl = 0.10) => FABRIC_Z + channelDepth(dmax, cl);
+  // closed-channel vein section (wingspec REV C/C.2): width d + clear + 2 wall, channel (d + clear) x (pause2 - 0.4), 2 roof layers
+  function section(d, cl = 0.10, wall = 0.45) { const p2 = +pause2(d, cl).toFixed(3), top = +(p2 + 2 * LAYER).toFixed(3), b = d + cl + 2 * wall, bi = d + cl;
+    return { p2, top, b, bi, Ibox: (b * top ** 3 - bi * (p2 - FABRIC_Z) ** 3) / 12, Isolid: b * top ** 3 / 12 }; }
+  const panelOf = x => x < 177.5 ? 0 : x < 312.5 ? 1 : x < 447.5 ? 2 : 3;   // revC_twist.EI_C boundaries
+
+  /* Station inputs from the UI state.
+   * st: {d[27], pitch[27], cov[27], Etpu, tpuInEI (bool)}
+   * returns {EIa, EIb, d, pitch, cov, p2, top} per station */
+  function stationInputs(st) {
+    const n = XS.length, pmax = [0, 0, 0, 0];
+    for (let j = 0; j < n; j++) { const p = panelOf(XS[j]); pmax[p] = Math.max(pmax[p], st.d[j]); }
+    const o = { EIa: new Float64Array(n), EIb: new Float64Array(n), p2: new Float64Array(n), top: new Float64Array(n),
+      d: Float64Array.from(st.d), pitch: Float64Array.from(st.pitch), cov: Float64Array.from(st.cov),
+      gap: st.gap ? Array.from(st.gap) : Array.from(st.pitch), finger: st.finger ? Array.from(st.finger) : new Array(n).fill(false) };
+    for (let j = 0; j < n; j++) {
+      const cl = st.clear != null ? st.clear : 0.10, wl = st.wall != null ? st.wall : 0.45;
+      const d = st.d[j], dm = pmax[panelOf(XS[j])], p2 = +pause2(dm, cl).toFixed(3), top = +(p2 + 2 * LAYER).toFixed(3);
+      const tE = st.tpuInEI === false ? 0 : tpuEI(st.Etpu, d + cl + 2 * wl, top, d + cl, 0.4, p2);
+      o.EIa[j] = rodEI(d) + tE;
+      // beyond the rod: solid TPU vein (the channel is assumed to stop with the rod)
+      o.EIb[j] = st.Etpu * (d + cl + 2 * wl) * top ** 3 / 12;
+      o.p2[j] = p2; o.top[j] = top;
+    }
+    // fingers (rev C.1): strip keeps the 1.0-rod reference EI, the finger design enters through
+    // the equivalent pitch (schedule 0.7 -> 91.5 mm, 0.6 -> 169.8 mm) x the finger compliance ratio
+    if (st.finger && st.fingers) {
+      const cl = st.clear != null ? st.clear : 0.10, wl = st.wall != null ? st.wall : 0.45, sc = section(1.0, cl, wl);
+      const fr = fingerRatio(st.fingers, st.Etpu, st.fingerFrac, st.fingerD, cl, wl);
+      o.fingerRatio = fr;
+      for (let j = 0; j < n; j++) if (st.finger[j]) {
+        o.EIa[j] = o.EIb[j] = rodEI(1.0) + st.Etpu * sc.Ibox;
+        o.pitch[j] = (XS[j] >= 540 ? 169.8 : 91.5) * fr.mean; o.cov[j] = 1; o.gap[j] = null;
+      }
+    }
+    return o;
+  }
+
+  // rev C.1 finger check (analysis/revC_twist.py finger_ratio): tip compliance of each spanwise
+  // finger (rod d over the inboard frac of the rachis + solid TPU tail) / the analysis-schedule
+  // finger (0.8 / 0.7 / 0.6 rod by X, TPU box), mean over the fingers. 200 nodes, uniform load.
+  // I_BOX / I_SOLID from the actual channel section of the finger rod (revC_twist.py: rev C.1 1.17 / 1.333, C.2 from CHANNEL_CLEAR)
+  function deflVar(EI, L, n) {
+    const ds = L / (n - 1), V = new Float64Array(n), M = new Float64Array(n);
+    let a = 0; for (let i = n - 1; i >= 0; i--) { a += 1; V[i] = a * ds; }
+    a = 0; for (let i = n - 1; i >= 0; i--) { a += V[i]; M[i] = a * ds; }
+    let th = 0, s = 0; for (let i = 0; i < n; i++) { th += M[i] / EI[i] * ds; s += th; }
+    return s * ds;
+  }
+  function fingerRatio(F, E, frac, d, cl = 0.10, wall = 0.45) {
+    const n = 200, rs = [], sc = section(1.0, cl, wall), I_BOX = sc.Ibox, I_SOLID = sc.Isolid;
+    for (let k = 0; k < F.len.length; k++) {
+      const Lf = F.len[k], x0 = F.rootX[k], x1 = F.tipX[k], ref = new Float64Array(n), act = new Float64Array(n);
+      for (let i = 0; i < n; i++) {
+        const s = i / (n - 1), x = x0 + (x1 - x0) * s, dr = x < 480 ? 0.8 : x < 540 ? 0.7 : 0.6;
+        ref[i] = rodEI(dr) + E * I_BOX;
+        act[i] = s <= frac ? rodEI(d) + E * I_BOX : E * I_SOLID;
+      }
+      rs.push(deflVar(act, Lf, n) / deflVar(ref, Lf, n));
+    }
+    return { mean: rs.reduce((a, b) => a + b, 0) / rs.length, each: rs };
+  }
+
+  /* Station layout from the rodded vein roots (analysis/revC_twist.py lay_C1):
+   *   pitch = mean rod spacing in a 66 mm window, d = rod of the vein rooted at or inboard of x,
+   *   gap = actual membrane span between neighbouring rods (for sag).
+   * tip: 'fingers' -> X >= 480 handled by fingerRatio (pitch placeholder 22, flagged);
+   *      'strips'  -> X >= 450 chordwise strips at the 22 mm grid with the P4 rod (sanity.py / rev C). */
+  function layout(roots, dOfRoot, tipModel, tipD) {
+    const n = XS.length, d = new Array(n), pitch = new Array(n), gap = new Array(n), finger = new Array(n).fill(false);
+    for (let j = 0; j < n; j++) {
+      const x = XS[j];
+      if (tipModel === 'fingers' && x >= 480) { d[j] = tipD; pitch[j] = 22; gap[j] = 22; finger[j] = true; continue; }
+      if (tipModel === 'strips' && x >= 450) { d[j] = tipD; pitch[j] = 22; gap[j] = 22; continue; }
+      let c = 0; for (const r of roots) if (r >= x - 33 && r < x + 33) c++;
+      pitch[j] = 66 / Math.max(c, 1);
+      let k = 0; for (let i = 0; i < roots.length; i++) if (roots[i] <= x) k = i;
+      d[j] = dOfRoot[k];
+      let i = 0; while (i < roots.length && roots[i] < x) i++;
+      gap[j] = Math.max(roots[Math.min(i, roots.length - 1)] - roots[Math.max(i - 1, 0)], 22);
+    }
+    return { d, pitch, gap, finger };
+  }
+
+  /* p: {f, V, alpha0 (rad), phiAmp (rad), weight (N), mA (kg/m^2), si: stationInputs(), nt,
+   *     lineMass (kg/m per station, optional, for spar/inertia), Et (membrane E*t, N/m)} */
+  function run(GM, p) {
+    const nt = p.nt || 72, f = p.f, om = 2 * Math.PI * f, n = XS.length, si = p.si;
+    const { chord, cs, shape, CN } = GM, Y0 = GM.geo.membraneY0;
+    const dx = (XS[1] - XS[0]) * 1e-3;
+    const unit = [];
+    for (let j = 0; j < n; j++) {
+      const x = XS[j], c = chord(x), L = (c - Y0) / cs, b = si.pitch[j] * cs;
+      let EI = si.EIa[j];
+      if (si.cov[j] < 0.999999) { EI = new Float64Array(NB); for (let k = 0; k < NB; k++) EI[k] = (k / (NB - 1)) <= si.cov[j] + 1e-12 ? si.EIa[j] : si.EIb[j]; }
+      const wa = new Float64Array(NB), wi = new Float64Array(NB);
+      for (let k = 0; k < NB; k++) { wa[k] = shape[k] * 1e-6 * b; wi[k] = 1e-6 * b; }
+      const A = beam(EI, L, wa), I = beam(EI, L, wi);
+      const kr = (p.kRoot && (typeof p.kRoot === 'function' ? p.kRoot(x) : p.kRoot)) || 0;   // N mm / rad, 0 = clamped
+      const extra = kr ? L / kr : 0;
+      unit.push({ c, L, da: A.tip + A.M0 * extra, di: I.tip + I.M0 * extra, Ma: A.M0, Mi: I.M0 });
+    }
+    const t = linspace(0, 1 / f, nt, false);
+    const TH = [], AE = [], NN = [], WP = [], A0 = [], PHI = [], Lz = new Float64Array(nt), Fx = new Float64Array(nt), Fs = new Float64Array(nt), Pa = new Float64Array(nt), Pi = new Float64Array(nt), Mroot = new Float64Array(nt);
+    const lm = p.lineMass, r0 = 0.040, rD = 0.310;
+    let Iflap = 0; if (lm) for (let j = 0; j < n; j++) Iflap += lm[j] * (XS[j] * 1e-3) ** 2 * dx;
+    let rodMax = 0, rodMaxX = 0, MspRoot = 0, MspD = 0, qcnPk = new Float64Array(n), dpPk = new Float64Array(n);
+    for (let i = 0; i < nt; i++) {
+      const tt = t[i];
+      const phi = p.phiAmp * Math.cos(om * tt), phid = -p.phiAmp * om * Math.sin(om * tt), phidd = -p.phiAmp * om * om * Math.cos(om * tt);
+      // optional active root feathering: rigid whole-wing pitch about the spar axis added to the
+      // incidence, theta_f(t) = featherAmp cos(om t + featherPhase); flap phi = A cos(om t), so
+      // phase +90 deg = nose-down at mid-downstroke. Servo torque / power are not modelled.
+      const a0 = p.alpha0 + (p.featherAmp ? p.featherAmp * Math.cos(om * tt + (p.featherPhase || 0)) : 0);
+      const th_i = new Float64Array(n), ae_i = new Float64Array(n), nn_i = new Float64Array(n), w_i = new Float64Array(n);
+      let lift = 0, fx = 0, fs = 0, pa = 0, mr = 0, m0 = 0, mD = 0;
+      for (let j = 0; j < n; j++) {
+        const r = XS[j] * 1e-3, u = unit[j], c = u.c;
+        const w = -r * phid, q = 0.5 * RHO_AIR * (p.V * p.V + w * w), ag = a0 + Math.atan2(w, p.V);
+        const aDown = -r * phidd, dpIn = p.mA * aDown;
+        const fth = th => th - Math.atan2(u.da * q * CN(ag - th) + u.di * dpIn, c);
+        const th = brentq(fth, p.lo != null ? p.lo : -Math.PI / 2 + 1e-3, p.hi != null ? p.hi : Math.PI / 2 - 1e-3);
+        const cn = CN(ag - th);
+        th_i[j] = th; ae_i[j] = ag - th; w_i[j] = w; nn_i[j] = q * cn * c * 1e-3;   // N per m of span
+        const Nn = q * cn * c * 1e-3, pit = a0 - th;
+        lift += Nn * Math.cos(pit) * Math.cos(phi) * dx;
+        fx += -Nn * Math.sin(pit) * dx;
+        // leading-edge suction estimate (Polhamus attached-flow suction Kp sin^2(a) cos(a), Kp = CLa),
+        // along the chord towards the LE; only where |a_eff| <= suctionStall (lost once separated)
+        const ae = ag - th;
+        if (Math.abs(ae) <= (p.suctionStall != null ? p.suctionStall : 18) * Math.PI / 180)
+          fs += q * c * 1e-3 * GM.CLA * Math.sin(ae) ** 2 * Math.cos(ae) * Math.cos(pit) * dx;
+        pa += Nn * Math.cos(pit) * w * dx;
+        mr += Nn * dx * r;
+        // rod root stress: root moment (N mm) / EI * E_CF * d/2
+        const Mrod = u.Ma * q * cn + u.Mi * dpIn, sig = Math.abs(Mrod) / si.EIa[j] * E_CF * si.d[j] / 2;
+        if (!(si.finger && si.finger[j]) && sig > rodMax) { rodMax = sig; rodMaxX = XS[j]; }
+        qcnPk[j] = Math.max(qcnPk[j], Math.abs(q * cn)); dpPk[j] = Math.max(dpPk[j], Math.abs(dpIn));
+        if (lm) { const ql = Nn + lm[j] * aDown; m0 += ql * (r - r0) * dx; if (r > rD) mD += ql * (r - rD) * dx; }
+      }
+      TH.push(th_i); AE.push(ae_i); NN.push(nn_i); WP.push(w_i); A0.push(a0); PHI.push(phi); Lz[i] = lift; Fx[i] = fx; Fs[i] = fs; Pa[i] = pa; Mroot[i] = mr;
+      Pi[i] = Iflap * phidd * phid;
+      MspRoot = Math.max(MspRoot, Math.abs(m0)); MspD = Math.max(MspD, Math.abs(mD));
+    }
+    const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+    const Lmean = 2 * mean(Lz);
+    const res = { t, xs: XS, TH, AE, NN, WP, A0, PHI, Lz, Fx, Pa, Pi, Mroot, Lmean, LW: p.weight ? Lmean / p.weight : NaN,
+      thrust: 2 * mean(Fx), suction: 2 * mean(Fs), Fs, Paero: 2 * mean(Pa), PinNoRecovery: 2 * mean(Pi.map(v => Math.max(0, v))), Iflap,
+      rodMax, rodMaxX, MspRoot, MspD, qcnPk, dpPk };
+    // membrane sag between rodded veins (revC_twist.py formula), local peak aero + peak inertia
+    const Et = p.Et || 20000; let sag = 0, sagX = 0, sagSpan = 0, sagP = 0;
+    for (let j = 0; j < n; j++) {
+      if (si.gap && si.gap[j] == null) continue;
+      const Lmm = (si.gap ? si.gap[j] : si.pitch[j]) * cs, pp = qcnPk[j] + dpPk[j];
+      const dl = Math.cbrt(3 * pp * Lmm * 1e-3 / (64 * Et)), s = dl * Lmm;
+      if (s > sag) { sag = s; sagX = XS[j]; sagSpan = Lmm; sagP = pp; }
+    }
+    Object.assign(res, { sag, sagX, sagSpan, sagP });
+    return res;
+  }
+
+  // spar + sleeve + membrane line mass per station (kg/m), as analysis/spar_env.py (+ 6/4 doubler)
+  function lineMass(GM, mA, opt = {}) {
+    const tube = (od, id) => RHO_CF * Math.PI / 4 * (od * od - id * id);   // g/mm == kg/m
+    const sl = opt.sleeveLM != null ? opt.sleeveLM : 0;
+    return XS.map(x => tube(4, 2.5) + (x <= (opt.doublerX1 || 310) ? tube(6, 4) : 0) + sl + (GM.chord(x) - GM.geo.membraneY0) * 1e-3 * mA);
+  }
+  const Zsec = (od, id) => Math.PI * (od ** 4 - id ** 4) / (32 * od);       // mm^3
+
+  const api = { XS, linspace, trapz, interp, brentq, beam, makeGeom, tpuEI, rodEI, pause2, panelOf, section, stationInputs, fingerRatio, layout, run, lineMass, Zsec,
+    consts: { RHO_AIR, g, RHO_CF, E_CF } };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else G.SOPDU = api;
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,779 @@
+{
+ "rev": "D",
+ "written": "2026-12-03 00:09",
+ "status": "final (rev D wing integrator, end of run)",
+ "frame": "right wing; X span from the flap pivot, Y chord aft from the spar line, Z up (panel bed face Z=0); left wing = mirror in X",
+ "half_wing_mass_g": 46.98,
+ "half_wing_excl_root_fitting_rib_g": 38.09,
+ "target_excl_root_g": 40.0,
+ "both_wings_g": 93.96,
+ "cg_mm": [
+  211.3,
+  52.6,
+  2.3
+ ],
+ "I_flap_about_pivot_kgm2": 0.003192,
+ "I_about_spar_axis_kgm2": 0.0002251,
+ "groups_g": {
+  "printed": 16.883,
+  "root": 8.895,
+  "hardware": 0.94,
+  "carbon": 10.54,
+  "rods": 4.336,
+  "fabric": 3.906,
+  "adhesive": 1.48
+ },
+ "parts": [
+  {
+   "group": "printed",
+   "name": "P1",
+   "mass_g": 7.537,
+   "cg": [
+    119.5,
+    98.0,
+    1.0
+   ],
+   "material": "TPU 95A"
+  },
+  {
+   "group": "printed",
+   "name": "P2",
+   "mass_g": 4.29,
+   "cg": [
+    261.7,
+    87.3,
+    1.1
+   ],
+   "material": "TPU 95A"
+  },
+  {
+   "group": "printed",
+   "name": "P3",
+   "mass_g": 2.409,
+   "cg": [
+    389.1,
+    72.4,
+    1.0
+   ],
+   "material": "TPU 95A"
+  },
+  {
+   "group": "printed",
+   "name": "P4",
+   "mass_g": 2.647,
+   "cg": [
+    513.4,
+    40.2,
+    1.2
+   ],
+   "material": "TPU 95A"
+  },
+  {
+   "group": "root",
+   "name": "root_fitting",
+   "mass_g": 5.194,
+   "cg": [
+    9.9,
+    -0.0,
+    4.4
+   ],
+   "material": "PA6-CF"
+  },
+  {
+   "group": "root",
+   "name": "root_rib",
+   "mass_g": 3.701,
+   "cg": [
+    41.7,
+    90.2,
+    2.1
+   ],
+   "material": "PA6-CF"
+  },
+  {
+   "group": "hardware",
+   "name": "collar_1",
+   "mass_g": 0.308,
+   "cg": [
+    177.8,
+    1.9,
+    2.2
+   ],
+   "material": "PETG-CF"
+  },
+  {
+   "group": "hardware",
+   "name": "collar_2",
+   "mass_g": 0.273,
+   "cg": [
+    315.0,
+    1.9,
+    1.9
+   ],
+   "material": "PETG-CF"
+  },
+  {
+   "group": "hardware",
+   "name": "collar_3",
+   "mass_g": 0.295,
+   "cg": [
+    447.8,
+    2.2,
+    1.7
+   ],
+   "material": "PETG-CF"
+  },
+  {
+   "group": "hardware",
+   "name": "spar_tip_plug",
+   "mass_g": 0.064,
+   "cg": [
+    551.2,
+    0.0,
+    4.4
+   ],
+   "material": "PETG-CF"
+  },
+  {
+   "group": "carbon",
+   "name": "spar 6/4 pultruded X 8-310 (scarfed 295-310)",
+   "mass_g": 7.193,
+   "cg": [
+    155.8,
+    0.0,
+    4.4
+   ],
+   "material": "CF pultruded 6x4"
+  },
+  {
+   "group": "carbon",
+   "name": "spar 4/2.5 pultruded X 270-552.0",
+   "mass_g": 3.347,
+   "cg": [
+    411.0,
+    0.0,
+    4.4
+   ],
+   "material": "CF pultruded 4x2.5"
+  },
+  {
+   "group": "rods",
+   "name": "P1-v18",
+   "mass_g": 0.13,
+   "cg": [
+    60.8,
+    155.2,
+    0.9
+   ],
+   "material": "CF rod 1.0 (uxcell)"
+  },
+  {
+   "group": "rods",
+   "name": "P1-v40",
+   "mass_g": 0.233,
+   "cg": [
+    71.3,
+    114.9,
+    0.9
+   ],
+   "material": "CF rod 1.0 (uxcell)"
+  },
+  {
+   "group": "rods",
+   "name": "P1-v62",
+   "mass_g": 0.261,
+   "cg": [
+    90.5,
+    104.8,
+    0.9
+   ],
+   "material": "CF rod 1.0 (uxcell)"
+  },
+  {
+   "group": "rods",
+   "name": "P1-v84",
+   "mass_g": 0.26,
+   "cg": [
+    112.4,
+    104.5,
+    0.9
+   ],
+   "material": "CF rod 1.0 (uxcell)"
+  },
+  {
+   "group": "rods",
+   "name": "P1-v106",
+   "mass_g": 0.259,
+   "cg": [
+    134.3,
+    104.1,
+    0.9
+   ],
+   "material": "CF rod 1.0 (uxcell)"
+  },
+  {
+   "group": "rods",
+   "name": "P1-v128",
+   "mass_g": 0.257,
+   "cg": [
+    156.2,
+    103.6,
+    0.9
+   ],
+   "material": "CF rod 1.0 (uxcell)"
+  },
+  {
+   "group": "rods",
+   "name": "P1-v150",
+   "mass_g": 0.255,
+   "cg": [
+    177.9,
+    102.6,
+    0.9
+   ],
+   "material": "CF rod 1.0 (uxcell)"
+  },
+  {
+   "group": "rods",
+   "name": "P1-v172",
+   "mass_g": 0.253,
+   "cg": [
+    199.6,
+    101.7,
+    0.9
+   ],
+   "material": "CF rod 1.0 (uxcell)"
+  },
+  {
+   "group": "fabric",
+   "name": "P1 fabric sheet",
+   "mass_g": 1.272,
+   "cg": [
+    125.7,
+    111.7,
+    0.4
+   ],
+   "material": "Icarex PC31 37 g/m2"
+  },
+  {
+   "group": "fabric",
+   "name": "P1 LE wrap flap",
+   "mass_g": 0.1,
+   "cg": [
+    112.7,
+    0.0,
+    4.4
+   ],
+   "material": "Icarex PC31"
+  },
+  {
+   "group": "adhesive",
+   "name": "P1 bond-window epoxy @X63",
+   "mass_g": 0.02,
+   "cg": [
+    62.7,
+    2.0,
+    2.5
+   ],
+   "material": "laminating epoxy (wicked)"
+  },
+  {
+   "group": "adhesive",
+   "name": "P1 bond-window epoxy @X85",
+   "mass_g": 0.02,
+   "cg": [
+    84.7,
+    2.0,
+    2.5
+   ],
+   "material": "laminating epoxy (wicked)"
+  },
+  {
+   "group": "adhesive",
+   "name": "P1 bond-window epoxy @X107",
+   "mass_g": 0.02,
+   "cg": [
+    106.7,
+    2.0,
+    2.5
+   ],
+   "material": "laminating epoxy (wicked)"
+  },
+  {
+   "group": "adhesive",
+   "name": "P1 bond-window epoxy @X129",
+   "mass_g": 0.02,
+   "cg": [
+    128.7,
+    2.0,
+    2.5
+   ],
+   "material": "laminating epoxy (wicked)"
+  },
+  {
+   "group": "adhesive",
+   "name": "P1 bond-window epoxy @X151",
+   "mass_g": 0.02,
+   "cg": [
+    150.7,
+    2.0,
+    2.5
+   ],
+   "material": "laminating epoxy (wicked)"
+  },
+  {
+   "group": "adhesive",
+   "name": "P1 bond-window epoxy @X173",
+   "mass_g": 0.02,
+   "cg": [
+    172.6,
+    2.0,
+    2.5
+   ],
+   "material": "laminating epoxy (wicked)"
+  },
+  {
+   "group": "rods",
+   "name": "P2-v194",
+   "mass_g": 0.25,
+   "cg": [
+    221.4,
+    100.8,
+    0.9
+   ],
+   "material": "CF rod 1.0 (uxcell)"
+  },
+  {
+   "group": "rods",
+   "name": "P2-v216",
+   "mass_g": 0.246,
+   "cg": [
+    242.9,
+    99.2,
+    0.9
+   ],
+   "material": "CF rod 1.0 (uxcell)"
+  },
+  {
+   "group": "rods",
+   "name": "P2-v238",
+   "mass_g": 0.242,
+   "cg": [
+    264.4,
+    97.6,
+    0.9
+   ],
+   "material": "CF rod 1.0 (uxcell)"
+  },
+  {
+   "group": "rods",
+   "name": "P2-v260",
+   "mass_g": 0.238,
+   "cg": [
+    286.0,
+    96.0,
+    0.9
+   ],
+   "material": "CF rod 1.0 (uxcell)"
+  },
+  {
+   "group": "rods",
+   "name": "P2-v282",
+   "mass_g": 0.232,
+   "cg": [
+    307.2,
+    93.5,
+    0.9
+   ],
+   "material": "CF rod 1.0 (uxcell)"
+  },
+  {
+   "group": "fabric",
+   "name": "P2 fabric sheet",
+   "mass_g": 0.988,
+   "cg": [
+    270.2,
+    98.5,
+    0.4
+   ],
+   "material": "Icarex PC31 37 g/m2"
+  },
+  {
+   "group": "fabric",
+   "name": "P2 LE wrap flap",
+   "mass_g": 0.104,
+   "cg": [
+    245.9,
+    0.0,
+    4.4
+   ],
+   "material": "Icarex PC31"
+  },
+  {
+   "group": "adhesive",
+   "name": "P2 bond-window epoxy @X195",
+   "mass_g": 0.02,
+   "cg": [
+    194.7,
+    2.0,
+    2.5
+   ],
+   "material": "laminating epoxy (wicked)"
+  },
+  {
+   "group": "adhesive",
+   "name": "P2 bond-window epoxy @X217",
+   "mass_g": 0.02,
+   "cg": [
+    216.7,
+    2.0,
+    2.5
+   ],
+   "material": "laminating epoxy (wicked)"
+  },
+  {
+   "group": "adhesive",
+   "name": "P2 bond-window epoxy @X239",
+   "mass_g": 0.02,
+   "cg": [
+    238.7,
+    2.0,
+    2.5
+   ],
+   "material": "laminating epoxy (wicked)"
+  },
+  {
+   "group": "adhesive",
+   "name": "P2 bond-window epoxy @X261",
+   "mass_g": 0.02,
+   "cg": [
+    260.7,
+    2.0,
+    2.5
+   ],
+   "material": "laminating epoxy (wicked)"
+  },
+  {
+   "group": "adhesive",
+   "name": "P2 bond-window epoxy @X283",
+   "mass_g": 0.02,
+   "cg": [
+    282.7,
+    2.0,
+    2.5
+   ],
+   "material": "laminating epoxy (wicked)"
+  },
+  {
+   "group": "rods",
+   "name": "P3-v326",
+   "mass_g": 0.224,
+   "cg": [
+    349.3,
+    86.5,
+    0.9
+   ],
+   "material": "CF rod 1.0 (uxcell)"
+  },
+  {
+   "group": "rods",
+   "name": "P3-v370",
+   "mass_g": 0.208,
+   "cg": [
+    391.5,
+    80.3,
+    0.9
+   ],
+   "material": "CF rod 1.0 (uxcell)"
+  },
+  {
+   "group": "rods",
+   "name": "P3-v414",
+   "mass_g": 0.191,
+   "cg": [
+    433.6,
+    73.7,
+    0.9
+   ],
+   "material": "CF rod 1.0 (uxcell)"
+  },
+  {
+   "group": "fabric",
+   "name": "P3 fabric sheet",
+   "mass_g": 0.828,
+   "cg": [
+    399.0,
+    82.6,
+    0.4
+   ],
+   "material": "Icarex PC31 37 g/m2"
+  },
+  {
+   "group": "fabric",
+   "name": "P3 LE wrap flap",
+   "mass_g": 0.088,
+   "cg": [
+    380.6,
+    0.0,
+    4.4
+   ],
+   "material": "Icarex PC31"
+  },
+  {
+   "group": "adhesive",
+   "name": "P3 bond-window epoxy @X326",
+   "mass_g": 0.02,
+   "cg": [
+    326.1,
+    2.0,
+    2.5
+   ],
+   "material": "laminating epoxy (wicked)"
+  },
+  {
+   "group": "adhesive",
+   "name": "P3 bond-window epoxy @X370",
+   "mass_g": 0.02,
+   "cg": [
+    370.1,
+    2.0,
+    2.5
+   ],
+   "material": "laminating epoxy (wicked)"
+  },
+  {
+   "group": "adhesive",
+   "name": "P3 bond-window epoxy @X414",
+   "mass_g": 0.02,
+   "cg": [
+    414.1,
+    2.0,
+    2.5
+   ],
+   "material": "laminating epoxy (wicked)"
+  },
+  {
+   "group": "rods",
+   "name": "P4-v458",
+   "mass_g": 0.172,
+   "cg": [
+    475.4,
+    65.8,
+    0.9
+   ],
+   "material": "CF rod 1.0 (uxcell)"
+  },
+  {
+   "group": "rods",
+   "name": "P4-g1",
+   "mass_g": 0.154,
+   "cg": [
+    502.4,
+    58.7,
+    0.9
+   ],
+   "material": "CF rod 1.0 (uxcell)"
+  },
+  {
+   "group": "rods",
+   "name": "P4-g2",
+   "mass_g": 0.125,
+   "cg": [
+    524.8,
+    45.7,
+    0.9
+   ],
+   "material": "CF rod 1.0 (uxcell)"
+  },
+  {
+   "group": "rods",
+   "name": "P4-g3",
+   "mass_g": 0.093,
+   "cg": [
+    545.5,
+    31.6,
+    0.9
+   ],
+   "material": "CF rod 1.0 (uxcell)"
+  },
+  {
+   "group": "rods",
+   "name": "P4-lead",
+   "mass_g": 0.053,
+   "cg": [
+    562.3,
+    15.1,
+    0.9
+   ],
+   "material": "CF rod 1.0 (uxcell)"
+  },
+  {
+   "group": "fabric",
+   "name": "P4 fabric sheet",
+   "mass_g": 0.471,
+   "cg": [
+    512.5,
+    57.8,
+    0.4
+   ],
+   "material": "Icarex PC31 37 g/m2"
+  },
+  {
+   "group": "fabric",
+   "name": "P4 LE wrap flap",
+   "mass_g": 0.055,
+   "cg": [
+    498.8,
+    0.0,
+    4.4
+   ],
+   "material": "Icarex PC31"
+  },
+  {
+   "group": "adhesive",
+   "name": "P4 bond-window epoxy @X458",
+   "mass_g": 0.02,
+   "cg": [
+    458.1,
+    2.0,
+    2.5
+   ],
+   "material": "laminating epoxy (wicked)"
+  },
+  {
+   "group": "adhesive",
+   "name": "P4 bond-window epoxy @X481",
+   "mass_g": 0.02,
+   "cg": [
+    480.7,
+    2.0,
+    2.5
+   ],
+   "material": "laminating epoxy (wicked)"
+  },
+  {
+   "group": "adhesive",
+   "name": "P4 bond-window epoxy @X503",
+   "mass_g": 0.02,
+   "cg": [
+    503.2,
+    2.0,
+    2.5
+   ],
+   "material": "laminating epoxy (wicked)"
+  },
+  {
+   "group": "adhesive",
+   "name": "P4 bond-window epoxy @X526",
+   "mass_g": 0.02,
+   "cg": [
+    525.6,
+    2.0,
+    2.5
+   ],
+   "material": "laminating epoxy (wicked)"
+  },
+  {
+   "group": "adhesive",
+   "name": "P4 bond-window epoxy @X548",
+   "mass_g": 0.02,
+   "cg": [
+    548.3,
+    2.0,
+    2.5
+   ],
+   "material": "laminating epoxy (wicked)"
+  },
+  {
+   "group": "adhesive",
+   "name": "CA / epoxy (collars, bosses, scarf fillet, rod-root gel CA)",
+   "mass_g": 1.1,
+   "cg": [
+    250.0,
+    2.0,
+    4.4
+   ],
+   "material": "CA + epoxy"
+  }
+ ],
+ "root_interface": {
+  "pivot": {
+   "axis": "Y",
+   "x": 0.0,
+   "z": 4.4,
+   "pin": "hardened steel dowel 3 mm h6 (60 HRC), fitting bore 3.2 (+ bronze/PTFE bushing option, 14/20 #5)"
+  },
+  "pushrod_eye": {
+   "x": -16.0,
+   "z": 4.4,
+   "hole_d": 2.0,
+   "horn_arm_mm": 16.0,
+   "note": "3x6 bearing / bushing at the eye recommended (20 #5); crank throws 5.5/6.8/8.0 mm -> +-20/25/30 deg on the 16 mm arm"
+  },
+  "root_fitting": {
+   "stl": "parts/root_fitting.stl",
+   "material": "PA6-CF (dry 12 h 80 C, store sealed)",
+   "mass_g": 5.19,
+   "envelope_mm": {
+    "x": [
+     -18.6,
+     40.0
+    ],
+    "y": [
+     -5.0,
+     5.0
+    ],
+    "z": [
+     -1.6,
+     10.4
+    ]
+   },
+   "thickness_y": 10.0,
+   "stroke_limit_deg": 20,
+   "note": "04: sized for +-20 deg at the gust load; rerun the fitting check before running +-25/30 deg strokes; replace every 25 flights (14), inspect every 5"
+  },
+  "spar_socket": {
+   "x": [
+    8.0,
+    40.0
+   ],
+   "bore": 6.1,
+   "spar": "6/4 pultruded"
+  },
+  "incidence_note": "wing incidence is set by the body clevis (vehicle); wing frame Y axis = chord line at the root"
+ },
+ "loads_for_vehicle": {
+  "note": "per wing, from improve/04_root (rev C.3 loads; rev D wing is 8.6 g lighter -> inertial part lower)",
+  "root_moment_cruise_Nm": [
+   2.32,
+   -0.9
+  ],
+  "root_moment_gust_Nm": [
+   4.13,
+   -2.59
+  ],
+  "pushrod_force_N": [
+   145,
+   258
+  ]
+ },
+ "wing_changes_for_vehicle": {
+  "D2_rod_roots": "bond windows: every boss-rooted rod root bonded to the spar with wicked epoxy; root springs k = 32000 (6/4) / 4800 (4/2.5) N mm/rad; G1 10 g @ 100 mm: 5.58 / 5.76 mm (limit 7.0)",
+  "D3_gull_tip": "P4 pointed swept gull tip, spar ends X 552.0; first mode 32.9 Hz (29.9 with air) vs >= 12; FE twist at cruise 4.3-5.0 deg on P4 (strip model 8.2 -> 1.8)",
+  "planform": "chord(x) unchanged to X 512, then gull TE/LE (wingspec.trailing_edge_y / leading_edge_y); strip-model area (both wings) 0.2139 -> 0.2087 m2 (-2.4 %, the C.3 model used the full envelope incl. the finger slots); real membrane area per wing 93702 -> 96185 mm2 (+2.7 %, no slots)",
+  "washout": "0 deg baseline; jig shims for 5/10 deg linear (collar 1 -> tip) in BUILD_NOTES step 11; sim option washout/washoutShape",
+  "stroke_limit": "root fitting sized for +-20 deg at the gust load (04): re-check before +-25/30"
+ },
+ "sim": {
+  "sim_ready": true,
+  "model": "sim/model.js (rev D: v2 aero flag, washout, kRoot, gull strips, telescoped lineMass)",
+  "helper": "sim/revd_eval.js: setup({aero, roots, washout, washoutShape, massKg, bodySCD, wingSCD, kT}) + evalPoint(ctx, {V, amp, f, alpha, fa, fp}); defaults v2 / bond-window roots / no washout",
+  "build_data": "sim/build_data.json (python3 sim/build.py after any wing geometry change)",
+  "validation": "python3 sim/validate.py -> all ok (v1 path bit-identical to the rev C port; rev D page derivation = analysis/revD_twist.py to 1e-4)",
+  "caveats": [
+   "gull-tip P4: strip model twist at X 460-520 is ~35 % above the FE (analysis/revD/p4_fea.json), at X 560-580 below it; P4 FE twist 4-5 deg at cruise",
+   "outer-wing stall at the old 12/20/3.5/6 cruise is worse than rev C.3 (v1 amax 24.5 vs 17.8 deg) because the gull tip twists less than the (unbuildable) fingers did -> re-sweep with washout 0/10 deg (linear to the tip)",
+   "unsteady: thrust x0.75-0.95, aero power x0.86-0.95 (12); v2 has no LEV overshoot"
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+wing 55.66 [212.2, 48.1, 2.5] aero {'S_m2': np.float64(0.1992), 'span_m': 1.224, 'AR': np.float64(7.52), 'MAC': np.float64(188.4), 'X_mac': np.float64(287.1), 'Y_ac_wing': np.float64(44.0), 'ac_body': [43.4, 309.1, -8.6], 'le_mac_body_x': np.float64(-3.5)}
+film area m2 0.044 film g 1.89 boom g 7.71
+650 mAh, pack forward {'AUW': np.float64(312.0), 'cg': [37.9, 0.0, -17.8], 'cg_pct_mac': np.float64(22.1), 'cg_minus_ac_mm': np.float64(-5.5)}
+650 mAh, pack aft {'AUW': np.float64(312.0), 'cg': [38.9, 0.0, -17.8], 'cg_pct_mac': np.float64(22.6), 'cg_minus_ac_mm': np.float64(-4.5)}
+450 mAh long, forward {'AUW': np.float64(298.0), 'cg': [43.1, 0.0, -17.2], 'cg_pct_mac': np.float64(24.9), 'cg_minus_ac_mm': np.float64(-0.3)}
+NP {'x': np.float64(60.2), 'pct_mac': np.float64(34.0), 'a_w': np.float64(4.831), 'a_t': 2.603, 'deps': np.float64(0.409), 'Vh': np.float64(0.314), 'dNP_mac': np.float64(0.09)}
+1.06 {10: {'cg_x': np.float64(26.9), 'pct_mac': np.float64(16.2)}, 15: {'cg_x': np.float64(32.5), 'pct_mac': np.float64(19.2)}, 20: {'cg_x': np.float64(37.9), 'pct_mac': np.float64(22.1)}, 25: {'cg_x': np.float64(43.1), 'pct_mac': np.float64(24.9)}, 30: {'cg_x': np.float64(48.2), 'pct_mac': np.float64(27.6)}}
+body printed 38.83 with film 40.72
+Wing R (incl. root fitting + rib)                  55.66  [47.6, 234.2, -6.9]
+Wing L (incl. root fitting + rib)                  55.66  [47.6, -234.2, -6.9]
+body_chassis                                       25.43  [1.9, -0.0, -21.9]
+body_head                                           3.88  [-136.3, 0.0, -13.5]
+body_tailcone                                       2.68  [124.6, -0.0, -12.9]
+body_hatch                                          1.48  [16.1, 0.0, 9.6]
+clevis_R                                            2.46  [-0.7, 22.0, -8.7]
+clevis_L                                            2.46  [-0.7, -22.0, -8.7]
+shims 4 x 2 mm                                      0.44  [0.0, 0.0, 0.0]
+body covering film (Oralight 43 g/m2)               1.89  [0.5, -0.0, -17.8]
+pivot pins 2 x d3x20 steel                          2.22  [0.0, 0.0, 0.0]
+M2 screws (4 clevis, 8 drive, 2 retain) steel       3.08  [-12.0, 0.0, -25.0]
+pushrods 2                                          2.00  [0.0, 0.0, -12.0]
+flapping drive (motor+gearbox)                     60.00  [0.0, 0.0, -27.0]
+LiPo 2S (43 g)                                     43.00  [-67.5, 0.0, -31.6]
+flight controller 20x20 F4                          7.00  [56.0, 0.0, -27.0]
+receiver                                            2.00  [56.0, 0.0, -22.0]
+ESC (if not in drive)                               6.00  [25.0, 0.0, -38.0]
+wiring + XT30 + CA                                  7.00  [-25.0, 0.0, -30.0]
+tail boom 6/4 carbon x 316 mm                       7.71  [221.8, 0.0, -12.0]
+tail surfaces + 2 servos + linkage                 20.00  [370.0, 0.0, -12.0]

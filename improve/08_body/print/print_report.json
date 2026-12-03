@@ -1,0 +1,154 @@
+{
+ "body_chassis": {
+  "note": "tail end (x=+98) down; aft coupler + boom socket on the bed",
+  "extent": [
+   58.5,
+   64.0,
+   203.0
+  ],
+  "fits_240": true,
+  "bed_contact_mm2": 102.3,
+  "overhang_gt50_mm2": 300.1,
+  "overhang_max_span_note": "",
+  "overhang_by_height": [
+   [
+    6.0,
+    63.9
+   ],
+   [
+    22.0,
+    44.4
+   ],
+   [
+    39.0,
+    26.6
+   ],
+   [
+    71.0,
+    26.4
+   ],
+   [
+    104.0,
+    20.0
+   ],
+   [
+    120.0,
+    8.7
+   ],
+   [
+    153.0,
+    10.7
+   ],
+   [
+    169.0,
+    3.5
+   ],
+   [
+    185.0,
+    95.9
+   ]
+  ]
+ },
+ "body_head": {
+  "note": "neck joint (x=-100) down, beak up",
+  "extent": [
+   54.6,
+   50.4,
+   97.0
+  ],
+  "fits_240": true,
+  "bed_contact_mm2": 63.4,
+  "overhang_gt50_mm2": 21.8,
+  "overhang_max_span_note": "",
+  "overhang_by_height": [
+   [
+    57.0,
+    12.4
+   ],
+   [
+    65.0,
+    7.4
+   ],
+   [
+    88.0,
+    1.5
+   ]
+  ]
+ },
+ "body_tailcone": {
+  "note": "big end (x=+90) down, boom hole up",
+  "extent": [
+   35.5,
+   39.0,
+   90.0
+  ],
+  "fits_240": true,
+  "bed_contact_mm2": 50.7,
+  "overhang_gt50_mm2": 35.7,
+  "overhang_max_span_note": "",
+  "overhang_by_height": [
+   [
+    74.0,
+    3.5
+   ],
+   [
+    81.0,
+    31.7
+   ]
+  ]
+ },
+ "body_hatch": {
+  "note": "standing on its aft edge (x=+44)",
+  "extent": [
+   9.3,
+   56.4,
+   81.8
+  ],
+  "fits_240": true,
+  "bed_contact_mm2": 20.0,
+  "overhang_gt50_mm2": 11.9,
+  "overhang_max_span_note": "",
+  "overhang_by_height": [
+   [
+    3.0,
+    11.9
+   ]
+  ]
+ },
+ "clevis_R": {
+  "note": "profile on the bed, extrusion (y) vertical",
+  "extent": [
+   32.4,
+   21.1,
+   10.0
+  ],
+  "fits_240": true,
+  "bed_contact_mm2": 196.3,
+  "overhang_gt50_mm2": 0.0,
+  "overhang_max_span_note": ""
+ },
+ "clevis_L": {
+  "note": "profile on the bed, extrusion (y) vertical",
+  "extent": [
+   32.4,
+   21.1,
+   10.0
+  ],
+  "fits_240": true,
+  "bed_contact_mm2": 196.3,
+  "overhang_gt50_mm2": 0.0,
+  "overhang_max_span_note": ""
+ },
+ "shim": {
+  "note": "flat",
+  "extent": [
+   8.0,
+   8.0,
+   2.0
+  ],
+  "fits_240": true,
+  "bed_contact_mm2": 41.6,
+  "overhang_gt50_mm2": 0.0,
+  "overhang_max_span_note": ""
+ }
+}

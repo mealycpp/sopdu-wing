@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOPDU wing simulator</title>
+<link rel="icon" id="fav" href="data:,">
+<style>
+/* engineering datasheet: cobalt strip, white field, TPU orange, carbon black */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0f1a,#e8ecf8);--muted:light-dark(#4a5470,#9aa6c4);
+--zone:light-dark(#f1f4fd,#121a33);--zone2:light-dark(#e6ebfa,#18213f);--line:light-dark(#d5dcf2,#26315a);
+--cobalt:#1240e0;--cobalt-ink:light-dark(#1240e0,#7d9bff);--tpu:#d85a30;--carbon:light-dark(#16171a,#cfd3dc);
+--ok:light-dark(#16803c,#3fcf72);--warn:light-dark(#a86200,#f0a53a);--bad:light-dark(#c0261b,#ff6b5e);
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;overflow-x:clip}
+.strip{background:var(--cobalt);color:#fff;padding:14px max(3vw,14px);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.strip h1{font:650 clamp(22px,3vw,32px)/1.1 system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+.strip p{margin:2px 0 0;opacity:.9;font-size:14px}
+.strip .grow{flex:1 1 280px}
+.strip button{min-height:44px;min-width:44px;padding:0 14px;border-radius:8px;border:1px solid #ffffff66;background:#ffffff1a;color:#fff;font:500 14px system-ui,sans-serif;cursor:pointer}
+.strip{flex-wrap:nowrap!important}.strip .hr{display:flex;gap:12px;align-items:center;flex:none}
+.strip .seal{width:60px;height:60px;border-radius:50%;flex:none;display:block}
+.credit{background:#0b1a4a;color:#dfe6ff;padding:10px max(3vw,14px);font-size:13.5px;display:flex;gap:4px 18px;flex-wrap:wrap;align-items:center}
+.credit img{width:34px;height:34px;border-radius:50%}
+.credit a{color:#ffd77a;text-decoration:underline;text-underline-offset:2px;min-height:44px;display:inline-flex;align-items:center}
+.credit .who{flex:1 1 320px}
+.aero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin:0 0 16px}
+.inset .insv{height:300px;width:100%}
+.inset .insv svg{display:block}
+.inset .insv text{font:12px var(--mono);fill:var(--ink)}
+.insr{font:12.5px/1.55 var(--mono);color:var(--muted);margin:6px 0 4px}
+.insr b{color:var(--ink);font-weight:600}
+.how{background:var(--zone);border-radius:10px;padding:12px 16px}
+.how h3{margin:0 0 6px;font:650 16px system-ui,sans-serif}
+.how p{margin:0 0 8px;font-size:14px}
+.how .note{font-size:12.5px;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 390px;grid-template-rows:auto 1fr;grid-template-areas:"stage ctrl" "out ctrl";align-items:start}
+.stage{grid-area:stage;position:relative;height:min(62vh,600px);min-height:340px;background:var(--zone);border-bottom:1px solid var(--line)}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px;text-align:center;padding:20px}
+.badge{position:absolute;left:12px;top:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;pointer-events:none;box-shadow:0 2px 10px #0002}
+.badge b{display:block;font:700 30px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.badge span{font-size:12px;color:var(--muted)}
+.ph{position:absolute;right:12px;top:12px;font:12px var(--mono);color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 9px;pointer-events:none;text-align:right}
+.ctl{position:absolute;left:10px;bottom:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none;align-items:flex-end}
+.ctl button{pointer-events:auto}
+button.b{min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px system-ui,sans-serif;cursor:pointer}
+button.b[aria-pressed=true]{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--tpu);outline-offset:2px}
+.legend{pointer-events:none;margin-left:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12px;color:var(--muted)}
+.legend .ramp{display:block;width:150px;height:10px;border-radius:3px;margin:3px 0 2px;background:linear-gradient(90deg,#efeadf,#d85a30 50%,#5a1608)}
+.legend .r{display:flex;justify-content:space-between;font:11px var(--mono)}
+.legend .k i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 8px;vertical-align:-1px}
+.legend .k i:first-child{margin-left:0}
+/* controls */
+.ctrl{grid-area:ctrl;border-left:1px solid var(--line);padding:6px 16px 24px;background:var(--bg)}
+.ctrl h2{font:650 13px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--cobalt-ink);margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+.ctrl h2:first-child{border-top:0;padding-top:4px}
+.presets{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.presets button{font-size:13px;line-height:1.2;padding:4px 6px}
+.row{margin:4px 0 8px}
+.row .top{display:flex;align-items:center;gap:8px}
+.row label{flex:1;font-size:14px}
+.row .val{display:flex;align-items:center;gap:4px}
+.row input[type=number]{width:76px;height:44px;border:1px solid var(--line);border-radius:7px;background:var(--zone);color:var(--ink);font:500 15px var(--mono);padding:0 6px;text-align:right}
+.row .u{font-size:13px;color:var(--muted);width:34px}
+.row input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--cobalt);cursor:pointer}
+.row .mix{font:12px var(--mono);color:var(--warn)}
+.row.dis{opacity:.45}
+.subnote{font-size:12.5px;color:var(--muted);margin:-2px 0 8px}
+.inline{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 8px}
+.inline label{font-size:14px;display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.inline input[type=checkbox]{width:22px;height:22px;accent-color:var(--cobalt)}
+select{min-height:44px;border:1px solid var(--line);border-radius:7px;background:var(--zone);color:var(--ink);font:14px system-ui,sans-serif;padding:0 8px;max-width:100%}
+/* outputs */
+.out{grid-area:out;padding:16px max(2vw,14px) 30px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.tile{background:var(--zone);border-radius:10px;padding:11px 13px;border-left:4px solid transparent}
+.tile.big{grid-column:span 2;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.tile .n{font:650 22px/1.15 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile.big .n{font-size:50px;font-weight:750;white-space:nowrap}
+.tile .l{font-size:13px;color:var(--muted)}
+.tile .s{font:12px/1.4 var(--mono);color:var(--muted);margin-top:3px}
+.tile.ok{border-left-color:var(--ok)}.tile.warn{border-left-color:var(--warn)}.tile.bad{border-left-color:var(--bad)}
+.ok-t{color:var(--ok)}.warn-t{color:var(--warn)}.bad-t{color:var(--bad)}
+.bar{height:8px;background:var(--zone2);border-radius:4px;margin-top:6px;position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.bar em{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.6}
+.plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px;margin-top:16px}
+figure{margin:0;background:var(--zone);border-radius:10px;padding:10px 12px 6px}
+figcaption{font-size:13.5px;font-weight:600;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+figcaption .k{font-weight:400;color:var(--muted);font-size:12.5px}
+figcaption .k i{display:inline-block;width:14px;height:3px;vertical-align:3px;margin-right:4px;border-radius:2px}
+.pl{height:220px;width:100%}
+.pl svg{display:block}
+.pl text{font:11px var(--mono);fill:var(--muted)}
+.sweep{margin-top:16px;background:var(--zone);border-radius:10px;padding:12px 14px}
+.sweep h3{margin:0 0 6px;font:650 15px system-ui,sans-serif}.sweep h3 span{font-weight:400;font-size:12.5px;color:var(--muted);margin-left:6px}
+.sweep p{margin:0 0 10px;font-size:13.5px;max-width:110ch}
+.tw{overflow-x:auto}.sweep table{border-collapse:collapse;font:12.5px var(--mono);width:100%;min-width:640px}
+.sweep th{text-align:right;font-weight:600;color:var(--muted);padding:4px 6px;border-bottom:1px solid var(--line);font-family:system-ui,sans-serif}
+.sweep td{text-align:right;padding:4px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.sweep tr.sp td{text-align:left;font:600 12.5px system-ui,sans-serif;color:var(--cobalt-ink);padding-top:9px}
+.modes{display:flex;gap:0;border-bottom:1px solid var(--line);padding:0 max(3vw,14px);background:var(--bg)}
+.modes button{min-height:46px;padding:0 16px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font:600 14.5px system-ui,sans-serif;cursor:pointer}
+.modes button[aria-selected=true]{color:var(--cobalt-ink);border-bottom-color:var(--cobalt)}
+.vs{padding:0 0 24px}
+.vssplit{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px max(1.5vw,10px) 0}
+.vspane{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.vspane.b{border-top:4px solid #0e7c86}.vspane.s{border-top:4px solid #d85a30}
+.vsview{position:relative;height:min(48vh,460px);min-height:260px;background:linear-gradient(var(--sky1),var(--sky2) 62%,var(--sky3))}
+.vsview canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vshead{position:absolute;left:10px;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;pointer-events:none}
+.vshead b{font:700 17px system-ui,sans-serif;background:var(--bg);border-radius:7px;padding:4px 9px}
+.vspane.b .vshead b{color:#0e7c86}.vspane.s .vshead b{color:#d85a30}
+.vshead span{font-size:12px;color:var(--ink);background:color-mix(in srgb,var(--bg) 80%,transparent);border-radius:6px;padding:2px 6px}
+.vsstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line)}
+.vsstrip div{padding:6px 6px 7px;border-right:1px solid var(--line);text-align:center}
+.vsstrip div:last-child{border-right:0}
+.vsstrip b{display:block;font:650 17px/1.15 var(--mono);font-variant-numeric:tabular-nums}
+.vsstrip span{font-size:11px;color:var(--muted)}
+.vsstrip .ok{color:var(--ok)}.vsstrip .warn{color:var(--warn)}.vsstrip .bad{color:var(--bad)}
+.vsbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(2vw,14px) 0}
+.vsbar .note{font-size:12.5px;color:var(--muted);flex:1 1 300px}
+.vsbar .sel{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:0 8px;font-size:13px;min-height:44px}
+.hero{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px max(3vw,14px);background:var(--zone);border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.hero .big{background:var(--cobalt);color:#fff;border-color:var(--cobalt);font-size:16px;font-weight:650;padding:0 18px}
+:root{--sky1:light-dark(#bcd3f7,#0a1230);--sky2:light-dark(#e6eefc,#16214a);--sky3:light-dark(#eef1e6,#1d2742)}
+.vslab{position:absolute;top:12px;font:700 16px system-ui,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.vslab.l{left:12px;color:#0e7c86;border-left:4px solid #0e7c86}.vslab.r{right:12px;color:#d85a30;border-right:4px solid #d85a30}
+.vsclock{font:12.5px var(--mono);color:var(--muted);white-space:nowrap}
+
+.vsgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:12px max(2vw,14px) 0}
+.vspanel{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px 14px 10px}
+.vspanel h2{font:650 13px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--cobalt-ink);margin:12px 0 8px}
+.vspanel.bird{border-top:4px solid #0e7c86}.vspanel.sop{border-top:4px solid #d85a30}
+.vspanel .inline .lbl{font-size:13px;color:var(--muted)}
+.vspanel .inline button{font-size:13px}
+.vsread{padding:14px max(2vw,14px) 0}
+.vsread table{border-collapse:collapse;width:100%;max-width:760px;font-variant-numeric:tabular-nums}
+.vsread th,.vsread td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;font-size:14px}
+.vsread tbody th{text-align:left;font-weight:500}.vsread tbody th span{color:var(--muted);font-size:12px;margin-left:4px}
+.vsread td{font:600 15px var(--mono)}
+.vsread .cb{color:#0e7c86}.vsread .cs{color:#d85a30}
+.vs .plots,.vs .foot{margin-left:max(2vw,14px);margin-right:max(2vw,14px)}
+@media (max-width:960px){.vsgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.vssplit{grid-template-columns:minmax(0,1fr)}.vsview{height:270px;min-height:0}}
+@media (max-width:520px){.vsstrip b{font-size:14px}.vsstrip span{font-size:10px}.vsstrip div{padding:5px 2px}.vshead b{font-size:15px}}
+.foot{max-width:92ch;color:var(--muted);font-size:13.5px;margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
+.foot b{color:var(--ink)}
+.foot p{margin:6px 0}
+.mini{display:none}
+@media (max-width:960px){
+ .app{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "ctrl" "out"}
+ .ctrl{border-left:0;border-bottom:1px solid var(--line)}
+ .stage{height:min(56vh,460px);min-height:300px}
+ .mini{display:flex;position:sticky;bottom:0;z-index:5;gap:14px;align-items:center;justify-content:space-between;background:var(--bg);border-top:1px solid var(--line);padding:8px 14px;font-size:13px}
+ .mini b{font:700 20px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+}
+@media (max-width:900px){.aero{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){
+ .strip .seal{width:40px;height:40px}.strip .hr{flex-direction:column-reverse;gap:6px}.strip button{min-width:44px;padding:0 8px;font-size:13px}.strip h1{font-size:21px}.strip p{font-size:12.5px}
+ .inset .insv{height:260px}
+ .tile.big{grid-column:auto}.tile.big .n{font-size:42px}
+ .badge b{font-size:24px}.legend{display:none}
+ .presets{grid-template-columns:1fr}
+}
+</style></head><body>
+<header class="strip">
+ <div class="grow"><h1>SOPDU wing simulator</h1><p id="sub">Quasi-steady flapping strip model with self-consistent passive twist</p></div>
+ <div class="hr"><button id="theme" aria-label="Toggle light or dark theme">Theme</button>
+ <img class="seal" id="seal" src="__SEAL__" alt="RSCL, Reconfigurable Space Computing Lab seal" width="60" height="60"></div>
+</header>
+<nav class="modes" role="tablist" aria-label="Simulator mode"><button role="tab" data-mode="wing" aria-selected="true">Wing simulator</button><button role="tab" data-mode="vs" aria-selected="false">Bird vs SOPDU</button></nav>
+<div class="hero" id="hero"><button class="b big" data-mode="vs">Real bird vs SOPDU ▶</button><span>Watch a gull and SOPDU fly side by side under the same air, same model.</span></div>
+<main class="app">
+<section class="stage" aria-label="3D view">
+ <canvas id="c" aria-label="Both SOPDU wings flapping with the computed passive twist"></canvas>
+ <div class="load" id="load">Loading 3D model…</div>
+ <div class="badge"><span>Lift / weight, cycle mean</span><b id="bLW">–</b></div>
+ <div class="ph" id="ph">phase –</div>
+ <div class="ctl">
+  <button class="b" id="play" aria-pressed="true">Pause</button>
+  <button class="b" id="aer" aria-pressed="false">Aero view</button>
+  <button class="b" id="split" aria-pressed="false" hidden>Split lift / thrust</button>
+  <button class="b" id="col" aria-pressed="false">Colour: material</button>
+  <button class="b" data-v="iso">3/4</button><button class="b" data-v="front">Front</button><button class="b" data-v="tip">Tip</button><button class="b" data-v="top">Top</button><button class="b" data-v="side">Side</button>
+  <div class="legend" id="leg"></div>
+ </div>
+</section>
+
+<aside class="ctrl" id="ctrl" aria-label="Simulation inputs">
+ <h2>Presets</h2>
+ <div class="presets">
+  <button class="b" data-p="cruise" id="pcruise">Recommended cruise</button>
+  <button class="b" data-p="cruiseF" id="pcruiseF">Cruise + feathering servo</button>
+  <button class="b" data-p="revC">rev C (current)</button>
+  <button class="b" data-p="all1">all 1.0 mm</button>
+  <button class="b" data-p="anal">rev B analysis optimum</button>
+ </div>
+ <p class="subnote" id="pnote"></p>
+ <h2>Flight</h2>
+ <div id="g-flight"></div>
+ <h2>Model options (rev D)</h2>
+ <div class="inline"><label for="aerosel">Aerodynamics</label><select id="aerosel"><option value="v2">v2: post-stall CN + fading LE suction (default)</option><option value="v1">v1: validated quasi-steady port (no stall)</option></select></div>
+ <div class="inline"><label for="rootsel">Rod roots</label><select id="rootsel"><option value="window">bond window, epoxied to spar (rev D)</option><option value="tpu">TPU only (dry window / rev C.4)</option><option value="clamped">ideally clamped (rev C model)</option></select></div>
+ <div id="g-opt"></div>
+ <div class="inline"><label for="wosel">Washout shape</label><select id="wosel"><option value="linear">linear, 0 at collar 1 to full at tip</option><option value="outer">outer: 0 at collar 2 to full at tip</option><option value="hand">hand: full at X 458, constant outboard (05, rev C)</option><option value="elliptic">elliptic (outboard-weighted)</option></select></div>
+ <div class="inline"><span class="lbl">Thrust correction</span><button class="b" data-wkt="1">1.0 QS</button><button class="b" data-wkt="0.95">0.95 Jones</button><button class="b" data-wkt="0.75">0.75 2D Theodorsen</button></div>
+ <p class="subnote" id="optnote">Unsteady caveat (improve/12_unsteady): thrust ×0.75–0.95, aero power ×0.86–0.95, L/W ±1 %. Measure thrust (gate G2) before committing an operating point. v2 has no LEV overshoot and may be pessimistic in deep stall.</p>
+ <h2>Vein rods</h2>
+ <p class="subnote">Zones: root X&lt;250, mid 250–480, tip X≥480 mm.</p>
+ <div id="g-rod"></div>
+ <div class="inline"><button class="b" id="ux">uxcell 1.0 mm everywhere</button></div>
+ <div id="g-cov"></div>
+ <div class="inline" id="tipm"><label for="tipsel">P4 model</label><select id="tipsel"><option value="fingers">spanwise fingers (rev C.1 analysis)</option><option value="strips">chordwise strips (sanity.py)</option></select></div>
+ <h2>Vein pitch (load width per rod)</h2>
+ <div id="g-pitch"></div>
+ <h2>Materials and mass</h2>
+ <div id="g-mat"></div>
+ <div class="inline"><label><input type="checkbox" id="mauto" checked> membrane areal mass from parts</label></div>
+ <div id="g-ma"></div>
+ <h2>Animation</h2>
+ <div id="g-anim"></div>
+</aside>
+
+<section class="out" aria-label="Results">
+ <section class="aero" aria-label="How flapping makes thrust">
+  <figure class="inset"><figcaption>Chord section at X <span id="insX">440</span> mm, current phase <span class="k">side view, flight to the left</span></figcaption>
+   <div class="insv" id="ins"></div>
+   <div class="insr" id="insr"></div>
+   <div class="row"><div class="top"><label for="stan">Span station</label><span class="val"><input type="number" id="stan" min="60" max="580" step="20"><span class="u">mm</span></span></div><input type="range" id="sta" min="0" max="26" step="1" value="19" aria-label="Span station"></div>
+   <div class="row"><div class="top"><label for="phsn">Phase t/T (scrub when paused)</label><span class="val"><input type="number" id="phsn" min="0" max="1" step="0.01"><span class="u"></span></span></div><input type="range" id="phs" min="0" max="0.995" step="0.005" aria-label="Phase"></div>
+  </figure>
+  <div class="how"><h3>How flapping makes thrust</h3>
+   <p>On the downstroke the wing plunges down at w = φ̇·r, so the air arrives from <b>below and ahead</b>: in the inset, the freestream V and the plunge w add to a resultant wind tilted up by atan(w/V).</p>
+   <p>Because the air comes from below, the chord can sit <b>nose-down relative to the flight path</b> (root incidence + feathering − passive twist) and still meet that wind at a positive α<sub>eff</sub>. The aerodynamic force acts normal to the chord, so it leans forward. Its forward part is thrust (blue) and its vertical part is lift (green).</p>
+   <p>The outer wing plunges fastest, so it makes most of the thrust and also sees the largest α<sub>eff</sub>. Passive twist and feathering exist to keep that angle down.</p>
+   <p>On the upstroke the wind comes from above. The force shrinks or reverses and gives a little thrust or drag (red) depending on pitch. What keeps the bird flying is the <b>cycle-mean</b> resultant drawn at the body.</p>
+   <p class="note">All arrows, angles and numbers come from the model at each station and phase (quasi-steady normal force, no leading-edge suction). Where the outer wing turns amber or red (α<sub>eff</sub> above 15 to 18°), real flow would separate while the model keeps its force, so read those phases as optimistic.</p>
+  </div>
+ </section>
+ <div class="tiles" id="tiles"></div>
+ <section class="sweep" id="sweep"></section>
+ <div class="plots">
+  <figure><figcaption>Passive twist vs span <span class="k"><i style="background:#d85a30"></i>mid-downstroke</span><span class="k"><i style="background:#1240e0"></i>mid-upstroke</span></figcaption><div class="pl" id="p1"></div></figure>
+  <figure><figcaption>Forces over one cycle, both wings <span class="k"><i style="background:#1240e0"></i>lift</span><span class="k"><i style="background:#d85a30"></i>thrust</span><span class="k"><i style="background:repeating-linear-gradient(90deg,#d85a30 0 2px,transparent 2px 5px)"></i>thrust + LE suction (est.)</span><span class="k">dashed lines: weight, drag est.</span></figcaption><div class="pl" id="p2"></div></figure>
+  <figure><figcaption>Effective angle of attack, outer wing <span class="k"><i style="background:#d85a30"></i>X 440 (75 %)</span><span class="k"><i style="background:#7a2a10"></i>X 580 (tip)</span><span class="k"><i style="background:currentColor;opacity:.5"></i>±15 / ±18°</span></figcaption><div class="pl" id="p3"></div></figure>
+ </div>
+ <div class="foot">
+  <p><b>What this is.</b> The quasi-steady flapping strip model of <code>analysis/sanity.py</code> / <code>revC_twist.py</code>, ported line for line (27 spanwise strips × 72 phases; AR-corrected normal-force coefficient C<sub>N</sub> = C<sub>Lα</sub> sin α cos²α + 2 sin α |sin α|; every rodded vein a 14°-swept cantilever from the spar loaded by its strip of aero + membrane inertial pressure; twist solved self-consistently with Brent's method). The port matches the Python to 1e-15 on the rev C cases, and the rev D page derivation matches <code>analysis/revD_twist.py</code> to 1e-4 (<code>sim/validate.py</code>). <b>Rev D options</b> (each off = the validated v1 path): <b>v2 aerodynamics</b> (<code>improve/11_aero_model</code>: Leishman–Beddoes separation point, C<sub>N</sub> = f·C<sub>N,att</sub> + (1−f)·1.2 sin α, LE-suction efficiency fading with separation) is the default for decisions, with a v1 toggle; <b>rod-root springs</b> (D2: bond window k ≈ 3.2·10⁴ / 4.8·10³ N·mm/rad on the 6/4 / 4/2.5, TPU-only 343 / 782); <b>built-in washout</b> (<code>improve/05_washout</code>); a <b>thrust correction</b> for unsteady effects (<code>improve/12_unsteady</code>). The gull-tip strips beyond the spar end are cantilevers from the spar loaded on their chord [LE, TE], twist from the TE−LE deflection.</p>
+  <p><b>What it leaves out.</b> No leading-edge vortex, no added mass, no wake or unsteady circulation, no stall model (C<sub>N</sub> keeps rising with α, so the outer-wing effective AoA routinely exceeds any static stall angle; the warning flags this, the lift does not drop). Linear small-deflection beams, rigid spar (no bend–twist coupling), no vein–vein coupling through the fabric. The model's thrust is the horizontal component of the normal force. A separately labelled estimate adds leading-edge suction (Polhamus attached-flow C<sub>Lα</sub> sin²α cosα along the chord, only where |α<sub>eff</sub>| ≤ 18°); it is not validated and does not feed back into lift or twist. Drag estimate: ½ρV²(0.006 m² × 0.4 body and tail + 0.214 m² × 0.03 wing profile). Power: aerodynamic = normal force × plunge velocity; inertial = I<sub>flap</sub>·φ̈·φ̇, positive part only (no elastic energy recovery, worst case). Spar stress uses aero normal force + inertia of spar, doubler, 30 % of a continuous sleeve and the membrane, about X 40 (rev D: pultruded 6/4 alone, Z(6,4)) and X 310 (4/2.5 alone). Membrane sag: tensioned strip, E·t = 20 kN/m, local peak aero + inertial pressure, span = rod gap. Rev C.1 P4 fingers enter as an equivalent strip pitch scaled by the finger compliance ratio, exactly as <code>revC_twist.py</code>; rod stress is not reported for the fingers.</p>
+  <p><b>Good for</b> trends and sizing: which rod, pitch, trim or speed moves twist and L/W, and by roughly how much. <b>Not good for</b> absolute performance: real L/W, thrust and power need a bench or flight test (or an unsteady model). Stall threshold used: |α<sub>eff</sub>| &gt; 15° amber, &gt; 18° red, on stations X ≥ 400 mm.</p>
+  <p id="buildinfo"></p>
+ </div>
+</section>
+</main>
+<section class="vs" id="vs" hidden aria-label="Bird versus SOPDU">
+ <div class="vssplit">
+  <div class="vspane b"><div class="vsview"><canvas id="cB" aria-label="Real gull, chase view"></canvas>
+   <div class="vshead"><b id="vlB">Herring gull</b><span>real bird · same strip model, active twist (idealised)</span></div></div>
+   <div class="vsstrip" id="stripB"></div></div>
+  <div class="vspane s"><div class="vsview"><canvas id="cS" aria-label="SOPDU rev D, chase view"></canvas>
+   <div class="vshead"><b id="vlS">SOPDU rev D</b><span>passive twist + washout shown on the wing</span></div></div>
+   <div class="vsstrip" id="stripS"></div></div>
+ </div>
+ <div class="vsbar"><button class="b" id="vrun" aria-pressed="false">Start</button><button class="b" id="vreset">Reset</button>
+  <label class="sel">Sim speed <select id="vspd"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+  <span class="vsclock" id="vsclk">t 0.0 s</span>
+  <span class="note">Each view follows its own vehicle. Grid = ground, 10 m cells; blue dashed line = start altitude; grey pole = height above ground (positions drawn 1:10).</span></div>
+ <div class="vsgrid">
+  <div class="vspanel"><h2>Shared conditions</h2><div id="vg-shared"></div>
+   <div class="inline"><span class="lbl">Thrust correction</span><button class="b" data-kt="1">1.0 QS</button><button class="b" data-kt="0.95">0.95 Jones</button><button class="b" data-kt="0.75">0.75 2D Theodorsen</button></div>
+   <div class="inline"><label><input type="checkbox" id="vles" checked> add leading-edge-suction estimate to both (SOPDU rev D operating point depends on it)</label></div>
+  </div>
+  <div class="vspanel bird"><h2>Gull (left view)</h2>
+   <div class="inline"><label for="vsp">Species</label><select id="vsp"></select></div>
+   <p class="subnote" id="vspn"></p>
+   <div id="vg-bird"></div>
+   <div class="inline"><button class="b" id="vfref">f = Pennycuick f<sub>ref</sub></button><label><input type="checkbox" id="vapB" checked> hold altitude (autopilot on f)</label></div>
+  </div>
+  <div class="vspanel sop"><h2>SOPDU rev D (right view)</h2>
+   <p class="subnote">Rev D operating point (vehicle/OPERATING_POINT.md, cruise): 11 m/s, ±20°, 4.0 Hz, root incidence 10° to the flight path (9° wing-to-boom + 1° body), 10° linear washout, v2 aerodynamics, bond-window rod roots, AUW 338 g, drag area 0.0109 m². Wing structure from build rev <span id="vrev"></span> (TPU modulus from the wing tab).</p>
+   <div id="vg-sop"></div>
+   <div class="inline"><label><input type="checkbox" id="vapS" checked> hold altitude (autopilot on f)</label></div>
+  </div>
+ </div>
+ <div class="vsread"><table><thead><tr><th></th><th class="cb">Gull</th><th class="cs">SOPDU</th></tr></thead><tbody id="vrows"></tbody></table></div>
+ <div class="plots">
+  <figure><figcaption>Altitude <span class="k"><i style="background:#0e7c86"></i>gull</span><span class="k"><i style="background:#d85a30"></i>SOPDU</span></figcaption><div class="pl" id="q1"></div></figure>
+  <figure><figcaption>Airspeed <span class="k"><i style="background:#0e7c86"></i>gull</span><span class="k"><i style="background:#d85a30"></i>SOPDU</span></figcaption><div class="pl" id="q2"></div></figure>
+  <figure><figcaption>Mechanical power (aero + inertial) <span class="k"><i style="background:#0e7c86"></i>gull</span><span class="k"><i style="background:#d85a30"></i>SOPDU</span></figcaption><div class="pl" id="q3"></div></figure>
+ </div>
+ <div class="foot">
+  <p><b>Same model, same air.</b> Both vehicles run through the same quasi-steady strip model (<code>model.js</code>) with identical air density, start state, headwind and gusts, and the same thrust correction and leading-edge-suction setting. Flight dynamics: 2D point mass with cycle-averaged forces, dV/dt = (T − D − W sinγ)/m, dγ/dt = (L − W cosγ)/(mV), integrated at 20 ms. A horizontal gust changes airspeed directly. Forces are re-evaluated every step (72-phase cycle mean, cached).</p>
+  <p><b>Gull data.</b> Mass, span, wing area (including the body strip) and measured cruise airspeed: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3730693" target="_blank" rel="noopener">Pennycuick, Åkesson &amp; Hedenström 2013, J R Soc Interface 10:20130419, table 1</a>. Wingbeat frequency benchmark f<sub>ref</sub> = m<sup>3/8</sup> g<sup>1/2</sup> b<sup>−23/24</sup> S<sup>−1/3</sup> ρ<sup>−3/8</sup>: <a href="https://journals.biologists.com/jeb/article/204/19/3283/32870/Speeds-and-wingbeat-frequencies-of-migrating-birds" target="_blank" rel="noopener">Pennycuick 2001, J Exp Biol 204:3283</a> (the accessible abstract confirms a dimensional benchmark; the exponents are as used in Pennycuick's work and could not be re-read from the paywalled text here). Body drag coefficient 0.10, the Flight program default (Pennycuick et al. 2013). Body frontal area 0.00813 m<sup>0.666</sup> m² (Pennycuick 2008, Modelling the Flying Bird; not re-verified here).</p>
+  <p><b>Gull assumptions (labelled, adjustable).</b> No measured gull stroke amplitude or upstroke span ratio was found in an accessible source, so these are assumptions: stroke ±40°, upstroke span ratio 0.7 (outer 30 % unloaded on the upstroke), wing profile drag C<sub>D0</sub> 0.02, wings 11 % of body mass (inertial power, no elastic recovery), gull planform c(η) = c<sub>r</sub>(1 − η<sup>2.5</sup>)<sup>0.6</sup> plus a body strip of half-width 0.04 b, scaled to the published area. <b>Active twist is an idealisation</b>: birds pronate and supinate, so the bird's twist is prescribed to keep α<sub>eff</sub> inside [α<sub>lo</sub>, α<sub>hi</sub>] (default −2° to 12°). SOPDU's twist is the passive, self-consistent one, so the comparison shows what active twist is worth.</p>
+  <p><b>Thrust correction</b> (applied to both): 1.0 = quasi-steady; 0.95 = Jones-type finite-wing unsteady estimate; 0.75 = 2D Theodorsen/Garrick (from <code>improve/12_unsteady</code>: thrust ×0.75–0.95, aero power ×0.86–0.95). SOPDU drag: 0.006 m² × 0.4 body and tail + 0.214 m² × 0.03 wing profile. Autopilot: PID on flap frequency holding the start altitude (illustrative gains, f clamped). This is a sizing and trend tool, not a flight-performance prediction.</p>
+ </div>
+</section>
+<footer class="credit"><img src="data:," id="seal2" alt="" width="34" height="34"><span class="who">Designed by Dr. Mohamed El-Hadedy, Director of RSCL, Reconfigurable Space Computing Lab, Cal Poly Pomona</span><a href="https://recoiot.com" target="_blank" rel="noopener">recoiot.com</a><a href="https://github.com/mealycpp" target="_blank" rel="noopener">github.com/mealycpp</a></footer>
+<div class="mini" aria-hidden="true"><span>L/W <b id="mLW">–</b></span><span id="mT"></span><span id="mS"></span></div>
+
+<script>/*__MODEL__*/</script>
+<script>/*__BIRD__*/</script>
+<script>window.SIMDATA = "__DATA__";</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+const D = window.SIMDATA, M = window.SOPDU, GM = M.makeGeom(D.geo), XS = M.XS, NS = XS.length;
+const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI, $ = id => document.getElementById(id);
+const fmt = (v, n = 2) => (Math.abs(v) < 1e-9 ? 0 : v).toFixed(n);
+const TW = { update() {}, tick() {} };
+let SVER = 0;   // bumps on every wing-simulator recompute (invalidates the Bird-vs-SOPDU force cache)
+// ---------------------------------------------------------------- shared animation state (3D, plots, inset)
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let phase = 0.15, playing = !RM;
+const INS = { j: 19 };
+function setPlay(v) { playing = v; const b = $('play'); b.setAttribute('aria-pressed', v); b.textContent = v ? 'Pause' : 'Play'; }
+function setPhase(p) { phase = ((p % 1) + 1) % 1; onPhase(); }
+function lerpPh(get) { const nt = R.TH.length, u = phase * nt, i0 = Math.floor(u) % nt, i1 = (i0 + 1) % nt, a = u - Math.floor(u); return get(i0) * (1 - a) + get(i1) * a; }
+function onPhase() {
+  if (!R) return;
+  const phi = rad(S.amp) * Math.cos(2 * Math.PI * phase);
+  TW.update();
+  $('ph').innerHTML = `t/T ${phase.toFixed(2)} · ${phase < 0.5 ? 'downstroke' : 'upstroke'}<br>φ ${deg(phi).toFixed(1)}° · ${S.slow}× slow`;
+  for (const id of ['p2', 'p3']) { const P = PL[id]; if (P && P.cur) { const x = P.X(phase); P.cur.setAttribute('x1', x); P.cur.setAttribute('x2', x); } }
+  $('phs').value = phase; $('phsn').value = phase.toFixed(2);
+  drawInset();
+}
+function advance(dt) { if (playing && R) { phase = (phase + dt * S.f / S.slow) % 1; onPhase(); } TW.tick(playing && R ? dt : 0); }
+const zoneOf = x => x < 250 ? 'root' : x < 480 ? 'mid' : 'tip';
+const sched = x => x < 250 ? 1.0 : x < 400 ? 0.9 : x < 480 ? 0.8 : x < 540 ? 0.7 : 0.6;
+
+// ---------------------------------------------------------------- state + presets
+const S = {};
+function preset(k) {
+  const rc0 = D.sweep && D.sweep.recommended, rcF = D.sweep && D.sweep.feather && D.sweep.feather.recommended;
+  if ((k === 'cruise' && !rc0) || (k === 'cruiseF' && !rcF)) k = 'revC';
+  const rc = k === 'cruiseF' ? rcF : rc0;
+  const base = { fa: 0, fp: 90, f: 4.5, amp: 30, V: 6, alpha: 14, mass: 350, Etpu: 26, tpuInEI: true, mAauto: true, mAman: 0.30, cov: new Array(NS).fill(1),
+    aero: S.aero || 'v2', roots: S.roots || (D.rootK ? 'window' : 'clamped'), wo: S.wo || 0, woShape: S.woShape || 'linear', kT: S.kT || 1 };
+  if (k === 'cruise' || k === 'cruiseF') {
+    const L = M.layout(D.roots, D.dOfRoot, D.tipModel, D.tipD);
+    Object.assign(S, base, { f: rc.f, amp: rc.amp, V: rc.V, alpha: rc.alpha, d: L.d, pitch: L.pitch, gap: L.gap, finger: L.finger, tipModel: D.tipModel, fingerD: D.tipD, fingerFrac: D.tipModel === 'fingers' ? D.fingerFrac : 1 });
+    if (k === 'cruiseF') { S.fa = rc.fa; S.fp = rc.fp; }
+    $('pnote').textContent = k === 'cruise'
+      ? `rev ${D.rev} as built, passive wing, at the rev C.1 sweep's recommended cruise (v1 model, rev C wing): ${rc.V} m/s, ±${rc.amp}°, ${rc.f} Hz, ${rc.alpha}° incidence. Not re-swept for rev D: read the stall and thrust tiles (the rev D operating point comes from the vehicle re-sweep).`
+      : `rev ${D.rev} as built + active root feathering ${rc.fa}° at ψ ${rc.fp}°: ${rc.V} m/s, ±${rc.amp}°, ${rc.f} Hz, ${rc.alpha}°. Stall-free with the model's own thrust ≥ drag. Servo torque and power are not modelled.`;
+  } else if (k === 'revC') {
+    const L = M.layout(D.roots, D.dOfRoot, D.tipModel, D.tipD);
+    Object.assign(S, base, { d: L.d, pitch: L.pitch, gap: L.gap, finger: L.finger, tipModel: D.tipModel, fingerD: D.tipD, fingerFrac: D.tipModel === 'fingers' ? D.fingerFrac : 1 });
+    $('pnote').textContent = `rev ${D.rev} as built (parts/*_rods.json, ${D.built}): ${D.roots.length} rodded vein roots, Ø ${[...new Set(D.dOfRoot)].join('/')} mm` + (D.tipModel === 'fingers' ? `, P4 finger rods over ${Math.round(D.fingerFrac * 100)} % of the rachis. Mount at 14°.` : D.tipModel === 'gull' ? `, gull-tip P4 (${D.gull.rods.length} rods each rooted in its own spar boss; fan rods enter the strip model at their equivalent 14° roots), rod roots bonded to the spar (bond windows). Reference point 6 m/s, ±30°, 14°.` : '. Mount at 14°.');
+  } else if (k === 'all1') {
+    Object.assign(S, base, { d: new Array(NS).fill(1.0), pitch: new Array(NS).fill(22), gap: new Array(NS).fill(22), finger: new Array(NS).fill(false), tipModel: 'strips', fingerD: 1.0, fingerFrac: 1 });
+    $('pnote').textContent = 'Rev C layout (a rod on every 22 mm vein, P4 as chordwise strips) with uxcell 1.0 mm rods everywhere: stiff tip, little tip twist.';
+  } else {
+    Object.assign(S, base, { alpha: 12.5, d: XS.map(sched), pitch: new Array(NS).fill(22), gap: new Array(NS).fill(22), finger: new Array(NS).fill(false), tipModel: 'strips', fingerD: 0.6, fingerFrac: 1, tpuInEI: false, mAauto: false, mAman: 0.2021 });
+    $('pnote').textContent = 'final.py design schedule 1.0/0.9/0.8/0.7/0.6 mm by X at 22 mm, rod-only EI, analysis areal mass 0.202 kg/m², 12.5° (ANALYSIS.md: L/W 1.03 at 4.5–5 Hz).';
+  }
+  S.preset = k;
+  document.querySelectorAll('[data-p]').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === k));
+  syncUI(); recompute();
+}
+
+// ---------------------------------------------------------------- areal mass from parts
+function estVeinMass(si, st) {   // g, strip-integrated estimate (used only as a delta against the rev C baseline)
+  let m = 0;
+  for (let j = 0; j < NS; j++) {
+    if (st.finger[j]) continue;
+    const c = GM.chord(XS[j]), Lr = (c - D.geo.membraneY0 - 3) / GM.cs, Lv = (c - D.geo.membraneY0) / GM.cs, d = st.d[j];
+    const rod = M.consts.RHO_CF * Math.PI / 4 * d * d * Lr * st.cov[j];
+    const cl = D.channelClear ?? 0.10, tpuA = (d + cl + 2 * (D.channelWall ?? 0.45)) * si.top[j] - (d + cl) * (si.p2[j] - 0.4);
+    m += (rod + tpuA * Lv * D.geo.tpuDensity) * 20 / st.pitch[j];
+  }
+  if (D.fingers && st.finger.some(Boolean)) { const Ls = D.fingers.len.reduce((a, b) => a + b, 0); m += M.consts.RHO_CF * Math.PI / 4 * st.fingerD ** 2 * Ls * st.fingerFrac; }
+  return m;
+}
+let baseEst = null;
+function stInputs(st) {
+  return M.stationInputs({ d: st.d, pitch: st.pitch, gap: st.gap, finger: st.finger, cov: st.cov, Etpu: st.Etpu, tpuInEI: st.tpuInEI,
+    fingers: D.fingers, fingerFrac: st.fingerFrac, clear: D.channelClear, wall: D.channelWall, fingerD: st.fingerD });
+}
+function autoMA(si) {
+  if (baseEst === null) {
+    const L = M.layout(D.roots, D.dOfRoot, D.tipModel, D.tipD);
+    const b = { d: L.d, pitch: L.pitch, gap: L.gap, finger: L.finger, cov: new Array(NS).fill(1), Etpu: 26, fingerD: D.tipD, fingerFrac: D.tipModel === 'fingers' ? D.fingerFrac : 1 };
+    baseEst = estVeinMass(stInputs(b), b);
+  }
+  const g = D.tpu_g + GM.m_fab + D.rod_g + estVeinMass(si, S) - baseEst;
+  return { mA: g * 1e-3 / (GM.A_mem * 1e-6), grams: g };
+}
+
+// ---------------------------------------------------------------- controls
+const C = {};
+function slider(group, key, label, min, max, step, unit, set, get, note) {
+  const id = 'i-' + key, row = document.createElement('div'); row.className = 'row';
+  row.innerHTML = `<div class="top"><label for="${id}n">${label}</label><span class="mix" id="${id}m"></span><span class="val"><input type="number" id="${id}n" min="${min}" max="${max}" step="${step}" inputmode="decimal"><span class="u">${unit}</span></span></div>
+    <input type="range" id="${id}" min="${min}" max="${max}" step="${step}" aria-label="${label}">` + (note ? `<p class="subnote" id="${id}x">${note}</p>` : '');
+  $(group).appendChild(row);
+  const r = row.querySelector('input[type=range]'), n = row.querySelector('input[type=number]');
+  const apply = v => { v = Math.min(max, Math.max(min, +v)); if (!isFinite(v)) return; set(v); syncUI(key); recompute(); };
+  r.addEventListener('input', () => apply(r.value));
+  n.addEventListener('change', () => apply(n.value));
+  C[key] = { row, r, n, get, step, m: row.querySelector('.mix') };
+}
+const zoneIdx = z => XS.map((x, j) => zoneOf(x) === z ? j : -1).filter(j => j >= 0);
+function zoneGet(arr, z) { const v = zoneIdx(z).map(j => arr[j]).filter(v => v != null); if (!v.length) return { v: 22, mixed: '' }; const lo = Math.min(...v), hi = Math.max(...v); return { v: v.reduce((a, b) => a + b, 0) / v.length, mixed: hi - lo > 1e-9 ? `mixed ${+lo.toFixed(1)}–${+hi.toFixed(1)}` : '' }; }
+function zoneSet(arr, z, v) { zoneIdx(z).forEach(j => arr[j] = v); }
+slider('g-flight', 'f', 'Flap frequency', 2, 8, 0.1, 'Hz', v => S.f = v, () => S.f);
+slider('g-flight', 'amp', 'Stroke amplitude ±', 10, 40, 1, '°', v => S.amp = v, () => S.amp);
+slider('g-flight', 'V', 'Flight speed', 3, 12, 0.25, 'm/s', v => S.V = v, () => S.V);
+slider('g-flight', 'alpha', 'Root incidence', 5, 20, 0.5, '°', v => S.alpha = v, () => S.alpha);
+slider('g-flight', 'mass', 'All-up mass', 250, 450, 5, 'g', v => S.mass = v, () => S.mass);
+slider('g-flight', 'fa', 'Root feathering amplitude θ0', 0, 40, 1, '°', v => S.fa = v, () => S.fa, 'Optional servo: rigid wing pitch about the spar, θ0 cos(ωt + ψ) added to the incidence. 0 = passive wing.');
+slider('g-flight', 'fp', 'Feathering phase ψ', 0, 180, 5, '°', v => S.fp = v, () => S.fp, 'Relative to flap φ = A cos ωt. ψ 90 = most nose-down at mid-downstroke.');
+for (const z of ['root', 'mid', 'tip'])
+  slider('g-rod', 'd' + z, `Rod Ø, ${z}`, 0.6, 1.2, 0.1, 'mm', v => { zoneSet(S.d, z, v); if (z === 'tip') S.fingerD = v; }, () => zoneGet(S.d, z));
+slider('g-cov', 'cov', 'Outboard rod coverage', 0.3, 1.0, 0.05, '', v => { if (S.finger.some(Boolean)) S.fingerFrac = v; else zoneSet(S.cov, 'tip', v); },
+  () => S.finger.some(Boolean) ? S.fingerFrac : zoneGet(S.cov, 'tip').v, ' ');
+for (const z of ['root', 'mid', 'tip'])
+  slider('g-pitch', 'p' + z, `Pitch, ${z}`, 12, 66, 1, 'mm', v => { zoneSet(S.pitch, z, v); zoneSet(S.gap, z, v); }, () => zoneGet(S.pitch.map((p, j) => S.finger[j] ? null : p), z));
+slider('g-mat', 'E', 'TPU modulus', 9, 60, 0.5, 'MPa', v => S.Etpu = v, () => S.Etpu, 'Bambu TPU 95A datasheet 9.2 (XY); PolyFlex 33.6; 26 nominal.');
+slider('g-ma', 'ma', 'Membrane areal mass', 0.15, 0.45, 0.005, 'kg/m²', v => { S.mAman = v; S.mAauto = false; }, () => S.mAauto ? (LAST ? LAST.mA : 0.3) : S.mAman, 'Fabric + TPU veins + rods per membrane area; drives the inertial load on the veins.');
+slider('g-opt', 'wo', 'Built-in washout (nose-down at the tip)', 0, 15, 0.5, '°', v => S.wo = v, () => S.wo, 'Rigid geometric twist set with the twist jig (improve/05_washout); shape below. 0 = none.');
+slider('g-anim', 'slow', 'Slow-motion factor', 1, 60, 1, '×', v => S.slow = v, () => S.slow, '1× = real time. The model is not re-run: phase only.');
+S.slow = 12;
+
+$('ux').addEventListener('click', () => { S.d = new Array(NS).fill(1.0); S.fingerD = 1.0; syncUI(); recompute(); });
+$('mauto').addEventListener('change', e => { S.mAauto = e.target.checked; syncUI(); recompute(); });
+$('tipsel').addEventListener('change', e => {
+  const t = e.target.value; S.tipModel = t;
+  if (t === 'fingers') { const L = M.layout(D.roots, D.dOfRoot, 'fingers', S.fingerD); XS.forEach((x, j) => { if (x >= 450) { S.finger[j] = L.finger[j]; S.pitch[j] = L.pitch[j]; S.gap[j] = L.gap[j]; S.cov[j] = 1; } }); if (S.fingerFrac >= 1) S.fingerFrac = D.fingerFrac; }
+  else { XS.forEach((x, j) => { if (x >= 450) { S.finger[j] = false; S.pitch[j] = 22; S.gap[j] = 22; S.d[j] = S.fingerD; S.cov[j] = 1; } }); }
+  syncUI(); recompute();
+});
+document.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => preset(b.dataset.p)));
+
+function syncUI(skip) {
+  for (const [k, c] of Object.entries(C)) {
+    let v = c.get(), mix = '';
+    if (typeof v === 'object') { mix = v.mixed; v = v.v; }
+    const dec = c.step < 0.01 ? 3 : c.step < 0.1 ? 2 : c.step < 1 ? 1 : 0;
+    if (k !== skip) c.r.value = v;
+    c.n.value = (+v).toFixed(dec);
+    c.m.textContent = mix;
+  }
+  const fing = S.finger.some(Boolean);
+  C.cov.row.querySelector('label').textContent = fing ? 'P4 finger rod length' : 'Outboard rod coverage';
+  $('i-covx').textContent = fing ? 'Fraction of each P4 finger rachis carrying the rod; TPU-only tail beyond (rev C.1 lever).' : 'Fraction of the chordwise vein length carrying the rod in the tip zone; solid TPU vein beyond.';
+  C.ptip.row.classList.toggle('dis', fing); C.ptip.r.disabled = C.ptip.n.disabled = fing;
+  if (fing) { C.ptip.m.textContent = 'set by fingers'; C.ptip.n.value = ''; }
+  $('tipm').style.display = D.fingers ? '' : 'none'; $('tipsel').value = S.tipModel;
+  $('mauto').checked = S.mAauto;
+  $('aerosel').value = S.aero; $('rootsel').value = S.roots; $('wosel').value = S.woShape;
+  $('rootsel').disabled = !D.rootK;
+  document.querySelectorAll('[data-wkt]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.wkt === S.kT));
+  C.E.row.classList.toggle('dis', !S.tpuInEI && !fing);
+  if (!S.tpuInEI) $('i-Ex').textContent = 'This preset uses rod-only vein EI (as final.py); TPU modulus affects nothing here.';
+  else $('i-Ex').textContent = 'Bambu TPU 95A datasheet 9.2 (XY); PolyFlex 33.6; 26 nominal.';
+}
+
+// ---------------------------------------------------------------- rev D model options -> M.run() params
+function runOpts() {
+  const o = {};
+  if (S.aero === 'v2') o.aero = { model: 'v2' };
+  if (D.rootK && S.roots !== 'clamped') { const K = D.rootK[S.roots]; o.kRoot = x => (x < D.rootK.split ? K[0] : K[1]); }
+  if (S.wo) { o.washout = rad(S.wo); o.washoutShape = S.woShape; }
+  return o;
+}
+const lmOpts = () => ({ sleeveLM: D.geo.sleeveLM, doublerX1: D.geo.doublerX1, coreX0: D.geo.coreX0, sparX1: D.geo.sparX1 });
+$('aerosel').addEventListener('change', e => { S.aero = e.target.value; recompute(); });
+$('rootsel').addEventListener('change', e => { S.roots = e.target.value; recompute(); });
+$('wosel').addEventListener('change', e => { S.woShape = e.target.value; recompute(); });
+document.querySelectorAll('[data-wkt]').forEach(b => b.addEventListener('click', () => { S.kT = +b.dataset.wkt; syncUI(); recompute(); }));
+
+// ---------------------------------------------------------------- model run + outputs
+let R = null, LAST = null, pending = false;
+function recompute() { if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; doCompute(); }); } }
+function doCompute() {
+  const si = stInputs(S);
+  const ma = S.mAauto ? autoMA(si) : { mA: S.mAman, grams: S.mAman * GM.A_mem * 1e-3 };
+  const lm = M.lineMass(GM, ma.mA, lmOpts());
+  const W = S.mass / 1000 * 9.81;
+  R = M.run(GM, Object.assign({ f: S.f, V: S.V, alpha0: rad(S.alpha), phiAmp: rad(S.amp), weight: W, mA: ma.mA, si, lineMass: lm, featherAmp: rad(S.fa), featherPhase: rad(S.fp) }, runOpts()));
+  R.thrustQS = R.thrust; R.suctionQS = R.suction; R.thrust *= S.kT; R.suction *= S.kT;
+  R.W = W; R.si = si; R.mA = ma.mA; R.memG = ma.grams;
+  // stall: outer stations X >= 400
+  const outer = XS.map((x, j) => x >= 400 ? j : -1).filter(j => j >= 0);
+  let aMax = 0, over = 0, over15 = 0;
+  for (const ae of R.AE) { let m = 0; for (const j of outer) m = Math.max(m, Math.abs(deg(ae[j]))); aMax = Math.max(aMax, m); if (m > 18) over++; if (m > 15) over15++; }
+  R.aMax = aMax; R.overFrac = over / R.AE.length; R.over15 = over15 / R.AE.length;
+  R.J = S.V / (2 * 2 * rad(S.amp) * S.f * 0.590);
+  R.drag = 0.5 * 1.225 * S.V * S.V * (0.006 * 0.4 + 0.214 * 0.03);
+  // rev D (03 T1): only the 6/4 exists at X 40 (4/2.5 starts at X 270) -> root section Z(6,4)
+  R.sigRoot = R.MspRoot * 1e3 / (D.geo.coreX0 > 40 ? M.Zsec(6, 4) : M.Zsec(6, 2.5)); R.sigD = R.MspD * 1e3 / M.Zsec(4, 2.5);
+  LAST = R; if (S.mAauto) syncUI();
+  SVER++; outputs(); drawPlots(); onPhase();
+}
+function cls(v, good, warn, inv) { return inv ? (v <= good ? 'ok' : v <= warn ? 'warn' : 'bad') : (v >= good ? 'ok' : v >= warn ? 'warn' : 'bad'); }
+function bar(v, lim, warnAt, max) { const p = Math.min(100, v / max * 100), c = v > lim ? 'var(--bad)' : v > warnAt ? 'var(--warn)' : 'var(--ok)'; return `<div class="bar"><i style="width:${p}%;background:${c}"></i><em style="left:${lim / max * 100}%"></em></div>`; }
+function outputs() {
+  const r = R, nt = r.TH.length, dn = r.TH[nt / 4].map(deg), up = r.TH[3 * nt / 4].map(deg);
+  const lw = r.LW, lwc = lw >= 1.05 ? 'ok' : lw >= 1.0 ? 'warn' : 'bad';
+  const stc = r.aMax > 18 ? 'bad' : r.aMax > 15 ? 'warn' : 'ok';
+  const rodc = r.rodMax > 1500 ? 'bad' : r.rodMax > 700 ? 'warn' : 'ok', spc = Math.max(r.sigRoot, r.sigD) > 300 ? 'bad' : Math.max(r.sigRoot, r.sigD) > 240 ? 'warn' : 'ok';
+  const Ptot = r.Paero + r.PinNoRecovery;
+  const fr = r.si.fingerRatio;
+  const tc = r.thrust >= r.drag ? 'ok' : (r.thrust + r.suction) >= r.drag ? 'warn' : 'bad';
+  $('tiles').innerHTML = `
+  <div class="tile big ${lwc}"><div class="n ${lwc}-t">${fmt(lw, 3)}</div><div><div class="l">L/W, cycle mean (both wings)</div><div class="s">lift ${fmt(r.Lmean, 2)} N vs weight ${fmt(r.W, 2)} N<br>green ≥ 1.05 · amber 1.00–1.05 · red &lt; 1</div></div></div>
+  <div class="tile ${tc}"><div class="n">${fmt(r.thrust, 3)} N</div><div class="l">mean thrust, normal-force component (${S.aero === 'v2' ? 'v2' : 'v1'} model${S.kT !== 1 ? `, ×${S.kT} unsteady` : ''})</div><div class="s">+ LE-suction estimate: ${fmt(r.thrust + r.suction, 3)} N<br>drag estimate ${fmt(r.drag, 3)} N (body 0.006 m² × 0.4 + wing CD0 0.03)</div></div>
+  <div class="tile"><div class="n">${fmt(Ptot, 1)} W</div><div class="l">mean power, both wings</div><div class="s">aero ${fmt(r.Paero, 2)} W + inertial ${fmt(r.PinNoRecovery, 2)} W<br>(inertial: no elastic recovery)</div></div>
+  <div class="tile ${stc}"><div class="n ${stc}-t">${fmt(r.aMax, 0)}°</div><div class="l">outer-wing |α<sub>eff</sub>| max (X ≥ 400)</div><div class="s">${stc === 'ok' ? 'below 15° stall threshold' : `&gt; ${stc === 'bad' ? 18 : 15}° for ${Math.round((stc === 'bad' ? r.overFrac : r.over15) * 100)} % of the cycle: stall expected (quasi-steady C<sub>N</sub> does not drop)`}</div></div>
+  <div class="tile"><div class="n">${fmt(r.J, 2)}</div><div class="l">advance ratio J = V / (2Φ f R)</div><div class="s">Φ peak-to-peak ${2 * S.amp}°, R 0.59 m</div></div>
+  <div class="tile ${rodc}"><div class="n">${fmt(r.rodMax, 0)} MPa</div><div class="l">rod root stress, max (at X ${r.rodMaxX})</div>${bar(r.rodMax, 1500, 700, 1800)}<div class="s">limit 1500 pultruded · warn &gt; 700</div></div>
+  <div class="tile ${spc}"><div class="n">${fmt(r.sigRoot, 0)} / ${fmt(r.sigD, 0)} MPa</div><div class="l">spar: X 40 (${D.geo.coreX0 > 40 ? '6/4 pultruded' : '6/4 over 4/2.5'}) / X 310 (4/2.5)</div>${bar(Math.max(r.sigRoot, r.sigD), 300, 240, 450)}<div class="s">fatigue allowable 300 · M ${fmt(r.MspRoot, 2)} / ${fmt(r.MspD, 2)} N·m</div></div>
+  <div class="tile ${r.sag > 1.5 ? 'warn' : ''}"><div class="n">${fmt(r.sag, 2)} mm</div><div class="l">membrane sag, max</div><div class="s">span ${fmt(r.sagSpan, 1)} mm at X ${r.sagX}, ${fmt(r.sagP, 0)} Pa</div></div>
+  <div class="tile"><div class="n">${fmt(dn[0], 1)} / ${fmt(dn[13], 1)} / ${fmt(dn[26], 1)}°</div><div class="l">twist mid-downstroke, X 60 / 320 / 580</div><div class="s">upstroke ${fmt(up[0], 1)} / ${fmt(up[13], 1)} / ${fmt(up[26], 1)}° · max ${fmt(Math.max(...dn), 1)}°</div></div>
+  <div class="tile"><div class="n">${fmt(r.mA, 3)}</div><div class="l">membrane areal mass, kg/m² ${S.mAauto ? '(from parts)' : '(manual)'}</div><div class="s">${fmt(r.memG, 1)} g per wing on ${fmt(GM.A_mem / 100, 0)} cm²${fr ? `<br>finger compliance / schedule ${fmt(fr.mean, 2)}` : ''}</div></div>`;
+  $('bLW').textContent = fmt(lw, 3); $('bLW').className = lwc + '-t';
+  $('mLW').textContent = fmt(lw, 3); $('mLW').className = lwc + '-t';
+  $('mT').textContent = `T ${fmt(r.thrust, 2)} N`; $('mS').innerHTML = `<span class="${stc}-t">α ${fmt(r.aMax, 0)}°</span>`;
+}
+
+// ---------------------------------------------------------------- SVG plots
+function ticks(lo, hi, n) { const s = (hi - lo) / n, p = 10 ** Math.floor(Math.log10(s)), m = s / p, st = (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p; const o = []; for (let v = Math.ceil(lo / st) * st; v <= hi + 1e-9; v += st) o.push(+v.toFixed(10)); return o; }
+const PL = {};
+function plot(id, cfg) {
+  const el = $(id), w = el.clientWidth, h = el.clientHeight; if (!w) return;
+  const ml = 44, mr = 10, mt = 8, mb = 30, iw = w - ml - mr, ih = h - mt - mb;
+  let { x0, x1, y0, y1 } = cfg;
+  const X = v => ml + (v - x0) / (x1 - x0) * iw, Y = v => mt + (1 - (v - y0) / (y1 - y0)) * ih;
+  let s = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${cfg.aria}">`;
+  for (const t of ticks(y0, y1, 5)) s += `<line x1="${ml}" x2="${w - mr}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${ml - 5}" y="${Y(t) + 4}" text-anchor="end">${t}</text>`;
+  for (const t of (cfg.xt || ticks(x0, x1, Math.max(3, Math.floor(iw / 70))))) s += `<line x1="${X(t)}" x2="${X(t)}" y1="${mt}" y2="${mt + ih}" stroke="var(--line)" stroke-opacity=".5"/><text x="${X(t)}" y="${h - mb + 15}" text-anchor="middle">${t}</text>`;
+  s += `<text x="${ml + iw / 2}" y="${h - 3}" text-anchor="middle">${cfg.xl}</text><text transform="translate(11 ${mt + ih / 2}) rotate(-90)" text-anchor="middle">${cfg.yl}</text>`;
+  if (y0 < 0 && y1 > 0) s += `<line x1="${ml}" x2="${w - mr}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--muted)" stroke-width="1"/>`;
+  for (const hl of cfg.hl || []) s += `<line x1="${ml}" x2="${w - mr}" y1="${Y(hl.y)}" y2="${Y(hl.y)}" stroke="${hl.c || 'var(--muted)'}" stroke-dasharray="5 4" stroke-width="1.3"/>`;
+  for (const se of cfg.series) s += `<polyline fill="none" stroke="${se.c}" stroke-width="${se.w || 2.2}" ${se.dash ? `stroke-dasharray="${se.dash}"` : ''} stroke-linejoin="round" points="${se.x.map((v, i) => X(v).toFixed(1) + ',' + Y(se.y[i]).toFixed(1)).join(' ')}"/>`;
+  if (cfg.cursor) s += `<line id="${id}cur" x1="${ml}" x2="${ml}" y1="${mt}" y2="${mt + ih}" stroke="var(--ink)" stroke-opacity=".55" stroke-width="1.5"/>`;
+  el.innerHTML = s + '</svg>';
+  PL[id] = { X, cur: cfg.cursor ? $(id + 'cur') : null };
+}
+function rng(arrs, pad, minSpan) { let lo = Infinity, hi = -Infinity; for (const a of arrs) for (const v of a) { lo = Math.min(lo, v); hi = Math.max(hi, v); } if (hi - lo < minSpan) { const m = (hi + lo) / 2; lo = m - minSpan / 2; hi = m + minSpan / 2; } const p = (hi - lo) * pad; return [lo - p, hi + p]; }
+function drawPlots() {
+  if (!R) return;
+  const nt = R.TH.length, dn = R.TH[nt / 4].map(deg), up = R.TH[3 * nt / 4].map(deg), xs = Array.from(XS);
+  let [a, b] = rng([dn, up, [0]], 0.08, 10);
+  plot('p1', { x0: 40, x1: 590, y0: a, y1: b, xl: 'span station X [mm]', yl: 'nose-down twist [°]', aria: 'Twist versus span', xt: [60, 180, 320, 450, 580],
+    series: [{ x: xs, y: dn, c: '#d85a30' }, { x: xs, y: up, c: '#1240e0' }] });
+  const ph = Array.from({ length: nt + 1 }, (_, i) => i / nt), wrap = a => [...a, a[0]];
+  const L = wrap(Array.from(R.Lz).map(v => 2 * v)), T = wrap(Array.from(R.Fx).map(v => 2 * v)), TL = wrap(Array.from(R.Fx).map((v, i) => 2 * (v + R.Fs[i])));
+  [a, b] = rng([L, T, TL, [0, R.W]], 0.06, 1);
+  plot('p2', { x0: 0, x1: 1, y0: a, y1: b, xl: 'phase t/T  (0 = top of stroke, downstroke 0–0.5)', yl: 'force [N]', aria: 'Lift and thrust over one flap cycle', xt: [0, 0.25, 0.5, 0.75, 1], cursor: true,
+    hl: [{ y: R.W }, { y: R.drag, c: '#d85a30' }], series: [{ x: ph, y: L, c: '#1240e0' }, { x: ph, y: T, c: '#d85a30' }, { x: ph, y: TL, c: '#d85a30', dash: '2 3', w: 1.6 }] });
+  const j75 = 19, jt = 26, A75 = wrap(R.AE.map(r => deg(r[j75]))), At = wrap(R.AE.map(r => deg(r[jt])));
+  [a, b] = rng([A75, At, [-20, 20]], 0.05, 10);
+  plot('p3', { x0: 0, x1: 1, y0: a, y1: b, xl: 'phase t/T', yl: 'α_eff [°]', aria: 'Effective angle of attack on the outer wing over one cycle', xt: [0, 0.25, 0.5, 0.75, 1], cursor: true,
+    hl: [{ y: 15, c: 'var(--warn)' }, { y: -15, c: 'var(--warn)' }, { y: 18, c: 'var(--bad)' }, { y: -18, c: 'var(--bad)' }],
+    series: [{ x: ph, y: A75, c: '#d85a30' }, { x: ph, y: At, c: '#7a2a10', dash: '6 4' }] });
+}
+const ro = new ResizeObserver(() => drawPlots()); ['p1', 'p2', 'p3'].forEach(id => ro.observe($(id)));
+
+// ---------------------------------------------------------------- chord-section inset (model values at station j, current phase)
+function arr(x1, y1, x2, y2, c, w = 2.4, dash = '') {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy); if (L < 1.5) return '';
+  const ux = dx / L, uy = dy / L, h = Math.min(11, L * 0.45), hw = h * 0.45;
+  const bx = x2 - ux * h, by = y2 - uy * h;
+  return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${c}" stroke-width="${w}" ${dash ? `stroke-dasharray="${dash}"` : ''}/>` +
+    `<polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${(bx - uy * hw).toFixed(1)},${(by + ux * hw).toFixed(1)} ${(bx + uy * hw).toFixed(1)},${(by - ux * hw).toFixed(1)}" fill="${c}"/>`;
+}
+const COL = { lift: '#16803c', thrust: '#1240e0', drag: '#c0261b', wind: '#0e7c86', V: '#6b7590', w: '#a86200', F: 'var(--ink)' };
+function aCol(a) { a = Math.abs(a); return a > 18 ? 'var(--bad)' : a > 15 ? 'var(--warn)' : 'var(--cobalt-ink)'; }
+function drawInset() {
+  const el = $('ins'); if (!R || !el.clientWidth) return;
+  const W = el.clientWidth, H = el.clientHeight, j = INS.j, x = XS[j], r = x * 1e-3, om = 2 * Math.PI * S.f, tp = 2 * Math.PI * phase;
+  const th = lerpPh(i => R.TH[i][j]), Nn = lerpPh(i => R.NN[i][j]);
+  const fe = rad(S.fa) * Math.cos(tp + rad(S.fp)), a0 = rad(S.alpha) + fe, phi = rad(S.amp) * Math.cos(tp);
+  const w = r * rad(S.amp) * om * Math.sin(tp), U = Math.hypot(S.V, w), p = a0 - th, ae = p + Math.atan2(w, S.V);
+  let Fm = 1e-9; for (const row of R.NN) Fm = Math.max(Fm, Math.abs(row[j]));
+  const Um = Math.hypot(S.V, r * rad(S.amp) * om);
+  const LE = { x: W * 0.40, y: H * 0.52 }, Lc = Math.min(W * 0.48, 300), kv = Math.min(W * 0.32, 190) / Um, kf = H * 0.36 / Fm;
+  const cp = [Math.cos(p), Math.sin(p)], TE = { x: LE.x + Lc * cp[0], y: LE.y + Lc * cp[1] }, Q = { x: LE.x + 0.25 * Lc * cp[0], y: LE.y + 0.25 * Lc * cp[1] };
+  const nx = Math.sin(p), ny = -Math.cos(p), Fx = Nn * kf * nx, Fy = Nn * kf * ny;
+  const Lsec = Nn * Math.cos(p), Tsec = -Nn * Math.sin(p);
+  const S0 = { x: LE.x - S.V * kv, y: LE.y + w * kv };
+  const aw = Math.atan2(-w, S.V), rA = 54;
+  let g = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Chord section with velocity triangle and force components">`;
+  g += `<line x1="8" x2="${W - 8}" y1="${LE.y}" y2="${LE.y}" stroke="var(--line)" stroke-dasharray="6 5"/><text x="10" y="${LE.y - 6}" style="fill:var(--muted)">← flight path</text>`;
+  g += `<line x1="${LE.x}" y1="${LE.y}" x2="${LE.x + Lc * 0.9 * Math.cos(rad(S.alpha))}" y2="${LE.y + Lc * 0.9 * Math.sin(rad(S.alpha))}" stroke="var(--muted)" stroke-opacity=".5" stroke-width="1.2" stroke-dasharray="2 4"/>`;
+  g += `<line x1="${LE.x}" y1="${LE.y}" x2="${LE.x + Lc * 1.05 * Math.cos(aw)}" y2="${LE.y + Lc * 1.05 * Math.sin(aw)}" stroke="${COL.wind}" stroke-opacity=".55" stroke-dasharray="5 4"/>`;
+  const a1 = aw, a2 = p, sw = a2 > a1 ? 1 : 0;
+  g += `<path d="M ${LE.x + rA * Math.cos(a1)} ${LE.y + rA * Math.sin(a1)} A ${rA} ${rA} 0 0 ${sw} ${LE.x + rA * Math.cos(a2)} ${LE.y + rA * Math.sin(a2)}" fill="none" stroke="${aCol(deg(ae))}" stroke-width="3"/>`;
+  const am = (a1 + a2) / 2; g += `<text x="${LE.x + (rA + 10) * Math.cos(am)}" y="${LE.y + (rA + 10) * Math.sin(am) + 4}" style="fill:${aCol(deg(ae))};font-weight:700">α ${deg(ae).toFixed(1)}°</text>`;
+  g += `<line x1="${LE.x}" y1="${LE.y}" x2="${TE.x}" y2="${TE.y}" stroke="#d85a30" stroke-width="6" stroke-linecap="round"/><circle cx="${LE.x}" cy="${LE.y}" r="5.5" fill="var(--carbon)"/>`;
+  g += `<text x="${TE.x - 4}" y="${TE.y + 18}" text-anchor="end" style="fill:var(--muted)">chord, p ${deg(p).toFixed(1)}°</text>`;
+  g += arr(S0.x, S0.y, LE.x, S0.y, COL.V, 2) + arr(LE.x, S0.y, LE.x, LE.y, COL.w, 2) + arr(S0.x, S0.y, LE.x - 6 * Math.cos(aw), LE.y - 6 * Math.sin(aw), COL.wind, 3);
+  g += `<text x="${S0.x}" y="${S0.y + (w >= 0 ? 16 : -8)}" style="fill:${COL.V}">V ${S.V.toFixed(1)}</text><text x="${LE.x + 6}" y="${(S0.y + LE.y) / 2 + 4}" style="fill:${COL.w}">w ${w.toFixed(1)}</text>`;
+  g += arr(Q.x, Q.y, Q.x, Q.y + Fy, COL.lift, 2.2) + arr(Q.x, Q.y, Q.x + Fx, Q.y, Tsec >= 0 ? COL.thrust : COL.drag, 2.2);
+  g += arr(Q.x, Q.y, Q.x + Fx, Q.y + Fy, COL.F, 3);
+  g += `<text x="${Q.x + Fx + (Fx < 0 ? -6 : 6)}" y="${Q.y + Fy + (Fy < 0 ? -6 : 14)}" text-anchor="${Fx < 0 ? 'end' : 'start'}">F′ ${Nn.toFixed(1)} N/m</text>`;
+  el.innerHTML = g + '</svg>';
+  $('insX').textContent = x;
+  $('insr').innerHTML = `t/T ${phase.toFixed(2)} <b>${phase < 0.5 ? 'downstroke' : 'upstroke'}</b> · φ ${deg(phi).toFixed(1)}° · plunge w = φ̇r = <b>${w.toFixed(2)}</b> m/s · wind U <b>${U.toFixed(2)}</b> m/s from ${w >= 0 ? 'below' : 'above'}-ahead (${Math.abs(deg(aw)).toFixed(1)}°)<br>
+   chord pitch p = incidence ${S.alpha.toFixed(1)}° ${fe >= 0 ? '+' : '−'} feathering ${Math.abs(deg(fe)).toFixed(1)}° − passive twist ${deg(th).toFixed(1)}° = <b>${deg(p).toFixed(1)}°</b> · α<sub>eff</sub> = <b style="color:${aCol(deg(ae))}">${deg(ae).toFixed(1)}°</b><br>
+   normal force F′ <b>${Nn.toFixed(1)}</b> N/m → <span style="color:${COL.lift}">lift′ ${Lsec.toFixed(1)}</span> (vertical × cos φ = ${(Lsec * Math.cos(phi)).toFixed(1)}) · <span style="color:${Tsec >= 0 ? COL.thrust : COL.drag}">${Tsec >= 0 ? 'thrust′' : 'drag′'} ${Math.abs(Tsec).toFixed(2)}</span> N/m`;
+}
+$('sta').addEventListener('input', e => { INS.j = +e.target.value; $('stan').value = XS[INS.j]; drawInset(); });
+$('stan').addEventListener('change', e => { INS.j = Math.max(0, Math.min(26, Math.round((+e.target.value - 60) / 20))); $('sta').value = INS.j; $('stan').value = XS[INS.j]; drawInset(); });
+$('stan').value = XS[INS.j];
+$('phs').addEventListener('input', e => { setPlay(false); setPhase(+e.target.value); });
+$('phsn').addEventListener('change', e => { setPlay(false); setPhase(+e.target.value); });
+$('play').addEventListener('click', () => setPlay(!playing));
+setPlay(playing);
+new ResizeObserver(() => drawInset()).observe($('ins'));
+{ const src = $('seal').src; $('fav').href = src; $('seal2').src = src; }
+
+// ---------------------------------------------------------------- sweep summary (sim/sweep.json, embedded at build)
+function drawSweep() {
+  const el = $('sweep'), w = D.sweep; if (!w) { el.remove(); $('pcruise').remove(); $('pcruiseF').remove(); return; }
+  const F = w.feather; if (!F || !F.recommended) $('pcruiseF').remove();
+  const c = w.counts, rc = w.recommended, G = w.grid;
+  const rowh = r => `<tr><td>${r.V}</td><td>±${r.amp}</td><td>${r.f}</td><td>${r.alpha}</td><td>${r.LW.toFixed(3)}</td><td>${r.T.toFixed(2)} / ${r.Tles.toFixed(2)}</td><td>${r.drag.toFixed(2)}</td><td>${Math.round(r.stall * 100)}</td><td>${r.P.toFixed(1)}</td><td>${Math.round(r.rod)}</td></tr>`;
+  const sp = n => `<tr class="sp"><td colspan="10">${n}</td></tr>`;
+  el.innerHTML = `<h3>Operating-point sweep <span>${w.n_points} points: V ${G.V[0]}–${G.V.at(-1)} m/s, ±${G.amp[0]}–${G.amp.at(-1)}°, ${G.f[0]}–${G.f.at(-1)} Hz, ${G.alpha[0]}–${G.alpha.at(-1)}°, rev ${D.rev} layout</span></h3>
+   <p><b>No point is stall-free with the model's own (normal-force) thrust</b>: of ${c.all_normal} points meeting L/W ≥ 1.05, thrust ≥ drag, rod ≤ 700 and spar ≤ 300 MPa, the least-stalled spends ${Math.round(w.min_stall_feasible_normal * 100)} % of the cycle above 18°. Stall-free with L/W ≥ 1.05 needs V ≥ 9.5 m/s (${c.stall_free_LW} points); adding thrust ≥ drag with the leading-edge-suction estimate leaves ${c.stall_free_all_les}, all at V ≥ 11 m/s. The recommended cruise (${w.recommended_rule}) is the default view.${F ? ` <b>With an active root-feathering servo</b> (θ0 cos(ωt+ψ) added to incidence) the model does find stall-free points on its own thrust, all at V ≥ 10 m/s; below that, feathering removes stall only by giving up thrust.` : ''} Full tables: sim/SWEEP.md.</p>
+   <div class="tw"><table><thead><tr><th>V m/s</th><th>stroke</th><th>f Hz</th><th>incid. °</th><th>L/W</th><th>T normal / +LES N</th><th>drag N</th><th>stall %</th><th>power W</th><th>rod MPa</th></tr></thead><tbody>
+   ${sp('Recommended cruise (passive wing)')}${rowh(rc)}${F && F.recommended ? sp(`With active root feathering θ0 ${F.recommended.fa}°, ψ ${F.recommended.fp}° (${F.counts.stallfree_normal} stall-free points on normal-force thrust)`) + rowh(F.recommended) : ''}${sp('Best with normal-force thrust (least stall, then power)')}${w.top_normal.map(rowh).join('')}${sp('Best with LE-suction thrust estimate')}${w.top_les.map(rowh).join('')}</tbody></table></div>`;
+}
+
+// ---------------------------------------------------------------- theme
+$('theme').addEventListener('click', () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.dataset.theme = cur === 'dark' ? 'light' : 'dark';
+});
+document.querySelector('[data-p=revC]').textContent = `rev ${D.rev} (current)`;
+$('sub').textContent = `rev ${D.rev} · built ${D.built} from parts/*.stl and parts/*_rods.json · quasi-steady strip model with self-consistent passive twist`;
+$('buildinfo').textContent = `Build: rev ${D.rev}, ${D.built}. Rebuild after a geometry change: python3 sim/build.py. Validate the model port: python3 sim/validate.py.`;
+
+// ---------------------------------------------------------------- 3D (three.js), loaded last so the model still runs if the CDN is unreachable
+drawSweep();
+preset(D.sweep && D.sweep.recommended ? 'cruise' : 'revC');
+let THREE;
+// ================================================================ Bird vs SOPDU
+const BI = window.BIRD, GEOS = {};
+let MODE = 'wing';
+const VS = { run: false, speed: 1, kT: 1, les: true,
+  sh: { h0: 50, V0: 11, hd: 0, Uh: 0, gStep: 0, tStep: 10, gAmp: 0, gPer: 8 },
+  bird: { sp: 'hg', f: 3.26, amp: 40, alpha: 3, hi: 12, lo: -2, up: 0.7, ap: true },
+  sop: { f: 4.0, amp: 20, alpha: 10, wo: 10, mass: 338, aero: 'v2', SCD: 0.0109, ap: true },   // rev D cruise, vehicle/OPERATING_POINT.md
+  hist: [], tSample: 0 };
+const ST = { B: null, S: null };
+function vsSlider(group, obj, key, label, min, max, step, unit, note, after) {
+  const id = 'vi-' + group + key, row = document.createElement('div'); row.className = 'row';
+  row.innerHTML = `<div class="top"><label for="${id}n">${label}</label><span class="val"><input type="number" id="${id}n" min="${min}" max="${max}" step="${step}" inputmode="decimal"><span class="u">${unit}</span></span></div>
+    <input type="range" id="${id}" min="${min}" max="${max}" step="${step}" aria-label="${label}">` + (note ? `<p class="subnote">${note}</p>` : '');
+  $(group).appendChild(row);
+  const r = row.querySelector('input[type=range]'), n = row.querySelector('input[type=number]'), dec = step < 0.01 ? 3 : step < 0.1 ? 2 : step < 1 ? 1 : 0;
+  const sync = () => { r.value = obj()[key]; n.value = (+obj()[key]).toFixed(dec); };
+  const apply = v => { v = Math.min(max, Math.max(min, +v)); if (!isFinite(v)) return; obj()[key] = v; sync(); after && after(); vsReadouts(); };
+  r.addEventListener('input', () => apply(r.value)); n.addEventListener('change', () => apply(n.value));
+  sync(); (VS.sync = VS.sync || []).push(sync);
+}
+const rhoNow = () => BI.isaRho(VS.sh.hd);
+vsSlider('vg-shared', () => VS.sh, 'h0', 'Start altitude', 0, 300, 5, 'm', '', vsReset);
+vsSlider('vg-shared', () => VS.sh, 'V0', 'Start airspeed', 4, 18, 0.5, 'm/s', '', vsReset);
+vsSlider('vg-shared', () => VS.sh, 'hd', 'Density altitude', 0, 3000, 50, 'm', 'ISA density, shared by both vehicles.', () => { $('vrho').textContent = rhoNow().toFixed(3); });
+vsSlider('vg-shared', () => VS.sh, 'Uh', 'Headwind', -5, 10, 0.5, 'm/s');
+vsSlider('vg-shared', () => VS.sh, 'gStep', 'Step gust (headwind change)', -5, 5, 0.5, 'm/s');
+vsSlider('vg-shared', () => VS.sh, 'tStep', 'Step gust at', 1, 60, 1, 's');
+vsSlider('vg-shared', () => VS.sh, 'gAmp', 'Sinusoidal gust amplitude', 0, 4, 0.25, 'm/s');
+vsSlider('vg-shared', () => VS.sh, 'gPer', 'Sinusoidal gust period', 1, 20, 0.5, 's');
+vsSlider('vg-shared', () => VS, 'kT', 'Thrust correction factor', 0.5, 1.0, 0.01, '×', 'Applied to both. Default 1.0 = quasi-steady.');
+{ const p = document.createElement('p'); p.className = 'subnote'; p.innerHTML = 'Air density ρ = <b id="vrho"></b> kg/m³'; $('vg-shared').appendChild(p); }
+vsSlider('vg-bird', () => VS.bird, 'f', 'Flap frequency', 0.5, 8, 0.05, 'Hz');
+vsSlider('vg-bird', () => VS.bird, 'amp', 'Stroke amplitude ± (assumption)', 15, 60, 1, '°');
+vsSlider('vg-bird', () => VS.bird, 'alpha', 'Wing incidence', -4, 14, 0.5, '°');
+vsSlider('vg-bird', () => VS.bird, 'hi', 'Active twist: α_eff ceiling', 4, 18, 0.5, '°', 'Idealised pronation/supination: twist holds α_eff within [floor, ceiling].');
+vsSlider('vg-bird', () => VS.bird, 'lo', 'Active twist: α_eff floor', -10, 4, 0.5, '°');
+vsSlider('vg-bird', () => VS.bird, 'up', 'Upstroke span ratio (assumption)', 0.4, 1, 0.05, '', 'Fraction of the span loaded on the upstroke (wing flexion).');
+vsSlider('vg-sop', () => VS.sop, 'f', 'Flap frequency', 2, 8, 0.05, 'Hz');
+vsSlider('vg-sop', () => VS.sop, 'amp', 'Stroke amplitude ±', 10, 40, 1, '°');
+vsSlider('vg-sop', () => VS.sop, 'alpha', 'Root incidence to flight path', 0, 20, 0.5, '°');
+vsSlider('vg-sop', () => VS.sop, 'wo', 'Built-in washout (linear X 177.5→590)', 0, 15, 0.5, '°');
+vsSlider('vg-sop', () => VS.sop, 'mass', 'All-up mass', 250, 450, 1, 'g');
+for (const [k, sp] of Object.entries(BI.SPECIES)) $('vsp').insertAdjacentHTML('beforeend', `<option value="${k}">${sp.name} (${sp.m} kg, ${sp.b} m)</option>`);
+$('vsp').value = VS.bird.sp;
+function spNote() { const sp = BI.SPECIES[VS.bird.sp]; $('vspn').innerHTML = `<i>${sp.latin}</i>: ${sp.m} kg, span ${sp.b} m, area ${sp.S} m², AR ${(sp.b * sp.b / sp.S).toFixed(1)}, measured airspeed ${sp.V} m/s (Pennycuick et al. 2013, table 1). f<sub>ref</sub> at this ρ = ${BI.fRef(sp.m, sp.b, sp.S, rhoNow()).toFixed(2)} Hz (Pennycuick 2001).`; $('vlB').textContent = sp.name; }
+$('vsp').addEventListener('change', e => { VS.bird.sp = e.target.value; const sp = BI.SPECIES[VS.bird.sp]; VS.bird.f = +BI.fRef(sp.m, sp.b, sp.S, rhoNow()).toFixed(2); VS.sync.forEach(f => f()); spNote(); VS3.rebuildGull && VS3.rebuildGull(); vsReset(); });
+$('vfref').addEventListener('click', () => { const sp = BI.SPECIES[VS.bird.sp]; VS.bird.f = +BI.fRef(sp.m, sp.b, sp.S, rhoNow()).toFixed(2); VS.sync.forEach(f => f()); spNote(); });
+$('vapB').addEventListener('change', e => { VS.bird.ap = e.target.checked; ST.B && (ST.B.I = 0, ST.B.f0 = VS.bird.f); });
+$('vapS').addEventListener('change', e => { VS.sop.ap = e.target.checked; ST.S && (ST.S.I = 0, ST.S.f0 = VS.sop.f); });
+$('vles').addEventListener('change', e => { VS.les = e.target.checked; vsReadouts(); });
+document.querySelectorAll('[data-kt]').forEach(b => b.addEventListener('click', () => { VS.kT = +b.dataset.kt; VS.sync.forEach(f => f()); vsReadouts(); }));
+$('vspd').addEventListener('change', e => VS.speed = +e.target.value);
+$('vrun').addEventListener('click', () => { VS.run = !VS.run; $('vrun').setAttribute('aria-pressed', VS.run); $('vrun').textContent = VS.run ? 'Pause' : 'Start'; });
+$('vreset').addEventListener('click', vsReset);
+
+// ---- force evaluation (same strip model), cached on quantised state
+const FC = new Map();
+const BG = {};
+function birdGM(k) {
+  if (!BG[k]) { const sp = BI.SPECIES[k], geo = BI.geometry(sp), GMb = M.makeGeom({ planX: geo.planX, planC: geo.planC, membraneY0: 0, sweepDeg: 0, fabricGsm: 0, AR: geo.AR });
+    BG[k] = { sp, geo, GM: GMb, lm: BI.birdLineMass(GMb, geo, sp.m, 0.11), si: BI.dummySI(geo.xs.length) }; }
+  return BG[k];
+}
+function forces(who, st) {
+  const rho = BI.isaRho(VS.sh.hd), V = Math.max(1, st.V), q = 0.5 * rho * V * V;
+  const P_ = who === 'B' ? VS.bird : VS.sop, f = Math.max(0.3, st.f);
+  const key = [who, Math.round(V * 20), Math.round(f * 40), P_.amp, P_.alpha, Math.round(rho * 1000), who === 'B' ? [VS.bird.sp, P_.hi, P_.lo, P_.up].join() : [SVER, P_.wo, P_.mass, P_.aero].join()].join('|');
+  let R0 = FC.get(key);
+  if (!R0) {
+    if (who === 'B') {
+      const b = birdGM(VS.bird.sp);
+      const R1 = M.run(b.GM, { f, V, rho, alpha0: rad(P_.alpha), phiAmp: rad(P_.amp), weight: b.sp.m * BI.g0, mA: 0, si: b.si, lineMass: b.lm, xs: b.geo.xs,
+        activeTwist: { lo: rad(P_.lo), hi: rad(P_.hi) }, upSpan: P_.up, nt: 36, aero: runOpts().aero });
+      const outer = b.geo.xs.map((x, j) => x >= 0.7 * b.geo.Lw * 1e3 ? j : -1).filter(j => j >= 0);
+      R0 = pack(R1, outer, 0.5 * rho * V * V * (0.00813 * Math.pow(b.sp.m, 0.666) * 0.10 + b.sp.S * 0.02) / q);
+    } else {
+      const si = stInputs(S), ma = S.mAauto ? autoMA(si) : { mA: S.mAman }, o = {};
+      if (P_.aero === 'v2') o.aero = { model: 'v2' };
+      if (D.rootK) { const K = D.rootK.window; o.kRoot = x => (x < D.rootK.split ? K[0] : K[1]); }
+      if (P_.wo) { o.washout = rad(P_.wo); o.washoutShape = 'linear'; }
+      const R1 = M.run(GM, Object.assign({ f, V, rho, alpha0: rad(P_.alpha), phiAmp: rad(P_.amp), weight: P_.mass / 1000 * BI.g0, mA: ma.mA, si,
+        lineMass: M.lineMass(GM, ma.mA, lmOpts()), nt: 36 }, o));
+      R0 = pack(R1, XS.map((x, j) => x >= 400 ? j : -1).filter(j => j >= 0), P_.SCD);
+    }
+    if (FC.size > 20000) FC.clear();
+    FC.set(key, R0);
+  }
+  const T = (R0.T + (VS.les ? R0.Tles : 0)) * VS.kT;
+  return { L: R0.L, T, D: R0.SCD * q, P: R0.P, stall: R0.stall, TH: R0.TH, wo: R0.wo };
+}
+function pack(R1, outer, SCD) {
+  let over = 0; for (const ae of R1.AE) { let m = 0; for (const j of outer) m = Math.max(m, Math.abs(ae[j])); if (m > rad(18)) over++; }
+  return { L: R1.Lmean, T: R1.thrust, Tles: R1.suction, P: R1.Paero + R1.PinNoRecovery, stall: over / R1.AE.length, SCD, TH: R1.TH, wo: R1.washout || null };
+}
+const massOf = who => who === 'B' ? BI.SPECIES[VS.bird.sp].m : VS.sop.mass / 1000;
+function vsReset() {
+  FC.clear();
+  for (const who of ['B', 'S']) ST[who] = { V: VS.sh.V0, gam: 0, h: VS.sh.h0, x: 0, E: 0, t: 0, Uh: VS.sh.Uh, f: who === 'B' ? VS.bird.f : VS.sop.f, f0: who === 'B' ? VS.bird.f : VS.sop.f, I: 0, landed: false, F: null };
+  VS.hist = []; VS.tSample = 0; VS.t = 0;
+  vsReadouts(); vsCharts();
+}
+function gustU(t) { return VS.sh.Uh + (t >= VS.sh.tStep ? VS.sh.gStep : 0) + VS.sh.gAmp * Math.sin(2 * Math.PI * t / VS.sh.gPer); }
+function vsStep(dt) {
+  const t0 = VS.t, U0 = gustU(t0), U1 = gustU(t0 + dt);
+  for (const who of ['B', 'S']) {
+    const st = ST[who], P_ = who === 'B' ? VS.bird : VS.sop; if (st.landed) continue;
+    if (P_.ap) {   // PID on flap frequency, holding the start altitude (illustrative gains)
+      const e = VS.sh.h0 - st.h, hd = st.V * Math.sin(st.gam);
+      st.I = Math.max(-40, Math.min(40, st.I + e * dt));
+      const lim = who === 'B' ? [0.4 * P_.f, 2.2 * P_.f] : [2, 8];
+      st.f = Math.min(lim[1], Math.max(lim[0], P_.f + 0.12 * e + 0.015 * st.I - 0.35 * hd));
+    } else st.f = P_.f;
+    st.Uh = U1; st.V += (U1 - U0) * Math.cos(st.gam);
+    const F = forces(who, st); st.F = F;
+    BI.step(st, F, massOf(who), dt);
+    if (st.h <= 0) { st.h = 0; st.landed = true; st.V = 0; }
+  }
+  VS.t = t0 + dt;
+  if (VS.t - VS.tSample >= 0.1) { VS.tSample = VS.t; VS.hist.push({ t: VS.t, hB: ST.B.h, hS: ST.S.h, VB: ST.B.V, VS: ST.S.V, PB: ST.B.F ? ST.B.F.P : 0, PS: ST.S.F ? ST.S.F.P : 0 }); if (VS.hist.length > 1800) VS.hist.shift(); }
+}
+const fmtv = (v, n) => (v == null || !isFinite(v)) ? '–' : v.toFixed(n);
+function vsReadouts() {
+  if (!ST.B) return;
+  $('vrho').textContent = rhoNow().toFixed(3);
+  const rows = [['Altitude', 'm', st => st.h, 1], ['Airspeed', 'm/s', st => st.V, 2], ['Climb rate', 'm/s', st => st.V * Math.sin(st.gam), 2],
+    ['Flap frequency', 'Hz', st => st.f, 2], ['L / W', '', (st, w) => (st.F || forces(w, st)).L / (massOf(w) * BI.g0), 3], ['T / D', '', (st, w) => { const F = st.F || forces(w, st); return F.T / F.D; }, 2],
+    ['Power (aero + inertial)', 'W', (st, w) => (st.F || forces(w, st)).P, 1], ['Specific power', 'W/kg', (st, w) => (st.F || forces(w, st)).P / massOf(w), 1],
+    ['Energy used', 'J', st => st.E, 0], ['Distance over ground', 'm', st => st.x, 1], ['Stall fraction (outer |α| > 18°)', '%', (st, w) => (st.F || forces(w, st)).stall * 100, 0],
+    ['Cost of transport E / (m g x)', '', (st, w) => st.x > 1 ? st.E / (massOf(w) * BI.g0 * st.x) : null, 2]];
+  $('vrows').innerHTML = rows.map(([l, u, fn, n]) => `<tr><th>${l}${u ? ` <span>${u}</span>` : ''}</th><td class="cb">${ST.B.landed && l === 'Airspeed' ? 'landed' : fmtv(fn(ST.B, 'B'), n)}</td><td class="cs">${ST.S.landed && l === 'Airspeed' ? 'landed' : fmtv(fn(ST.S, 'S'), n)}</td></tr>`).join('');
+  $('vsclk').textContent = `t ${VS.t.toFixed(1)} s · headwind ${gustU(VS.t).toFixed(1)} m/s${VS.run ? '' : ' · paused'}`;
+  $('vrev').textContent = D.rev;
+  for (const [w, id] of [['B', 'stripB'], ['S', 'stripS']]) {
+    const st = ST[w], F = st.F || forces(w, st), lw = F.L / (massOf(w) * BI.g0), td = F.T / F.D, cl = st.V * Math.sin(st.gam);
+    const c = (v, g, a) => v >= g ? 'ok' : v >= a ? 'warn' : 'bad';
+    $(id).innerHTML = [[fmtv(st.h, 1), 'altitude m', ''], [st.landed ? 'landed' : fmtv(st.V, 1), 'airspeed m/s', ''], [fmtv(cl, 2), 'climb m/s', cl >= -0.05 ? 'ok' : cl > -0.5 ? 'warn' : 'bad'],
+      [fmtv(lw, 2), 'L/W', c(lw, 1.0, 0.95)], [fmtv(td, 2), 'T/D', c(td, 1.0, 0.9)], [fmtv(F.P, 1), 'power W', ''], [fmtv(F.stall * 100, 0), 'stall %', F.stall < 0.05 ? 'ok' : F.stall < 0.25 ? 'warn' : 'bad']]
+      .map(([v, l, k]) => `<div><b class="${k}">${v}</b><span>${l}</span></div>`).join('');
+  }
+}
+function vsCharts() {
+  const H = VS.hist; if (!H.length) { ['q1', 'q2', 'q3'].forEach(id => $(id).innerHTML = ''); return; }
+  const t = H.map(p => p.t), t1 = Math.max(10, t[t.length - 1]), t0 = Math.max(0, t1 - 60);
+  const sel = H.filter(p => p.t >= t0), tt = sel.map(p => p.t);
+  const mk = (id, a, b, yl) => { const ya = sel.map(p => p[a]), yb = sel.map(p => p[b]); const [lo, hi] = rng([ya, yb], 0.08, 1);
+    plot(id, { x0: t0, x1: t1, y0: lo, y1: hi, xl: 'time [s]', yl, aria: yl + ' versus time', series: [{ x: tt, y: ya, c: '#0e7c86' }, { x: tt, y: yb, c: '#d85a30' }] }); };
+  mk('q1', 'hB', 'hS', 'altitude [m]'); mk('q2', 'VB', 'VS', 'airspeed [m/s]'); mk('q3', 'PB', 'PS', 'power [W]');
+}
+['q1', 'q2', 'q3'].forEach(id => new ResizeObserver(() => MODE === 'vs' && vsCharts()).observe($(id)));
+let vsLast = 0, vsChartT = 0;
+function vsLoop(ts) {
+  if (MODE !== 'vs') { vsLast = 0; return; }
+  const dtr = vsLast ? Math.min(0.1, (ts - vsLast) / 1000) : 0; vsLast = ts;
+  if (VS.run && dtr > 0) { let left = dtr * VS.speed; while (left > 1e-6) { const d = Math.min(0.02, left); vsStep(d); left -= d; } }
+  if (ts - vsChartT > 200) { vsChartT = ts; vsReadouts(); vsCharts(); }
+  if (!VS3.ready) VS3.init(); VS3.draw && VS3.draw(dtr);
+  requestAnimationFrame(vsLoop);
+}
+function setMode(m) {
+  MODE = m; try { history.replaceState(null, '', m === 'vs' ? '#bird-vs-sopdu' : '#wing-sim'); } catch (e) {}
+  $('hero').hidden = m === 'vs';
+  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-selected', b.dataset.mode === m));
+  document.querySelector('main.app').hidden = m === 'vs'; $('vs').hidden = m !== 'vs'; document.querySelector('.mini').style.visibility = m === 'vs' ? 'hidden' : '';
+  if (m === 'vs') { if (!ST.B) { VS.bird.f = +BI.fRef(BI.SPECIES[VS.bird.sp].m, BI.SPECIES[VS.bird.sp].b, BI.SPECIES[VS.bird.sp].S, rhoNow()).toFixed(2); VS.sync.forEach(f => f()); vsReset(); }
+    FC.clear(); spNote(); VS3.init && VS3.init(); requestAnimationFrame(vsLoop); }
+  else { drawPlots(); onPhase(); }
+}
+document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+addEventListener('hashchange', () => setMode(location.hash === '#wing-sim' ? 'wing' : 'vs'));
+setTimeout(() => setMode(location.hash === '#wing-sim' ? 'wing' : 'vs'), 0);   // opens on Bird vs SOPDU unless #wing-sim
+
+// ---- VS 3D: two viewports, each with its own scene, ground grid, horizon and chase camera.
+// Real-size vehicles; positions drawn at 1:10 (altitude and distance), so 1 grid cell = 10 m.
+const VS3 = {};
+VS3.init = function () {
+  if (VS3.ready || !THREE || !Object.keys(GEOS).length) return; VS3.ready = true;
+  const KS = 0.1;
+  function world(cv) {
+    const rnd = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); rnd.setPixelRatio(Math.min(devicePixelRatio, 2));
+    const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(42, 1, 0.05, 400);
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light' || document.documentElement.dataset.theme === 'dark';
+    sc.fog = new THREE.Fog(dark ? 0x1a2440 : 0xe9eef7, 25, 140);
+    sc.add(new THREE.HemisphereLight(0xffffff, 0x8090b0, 1.8)); const sun = new THREE.DirectionalLight(0xffffff, 1.7); sun.position.set(-3, 6, -2); sc.add(sun);
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshStandardMaterial({ color: dark ? 0x26304a : 0xdfe6d2, roughness: 1 }));
+    ground.rotation.x = -Math.PI / 2; ground.position.y = -0.01; sc.add(ground);
+    const grid = new THREE.GridHelper(300, 300, 0x7f8aa8, dark ? 0x3a4668 : 0xb5bfa6); sc.add(grid);
+    // start-altitude rail (dashed) and the vehicle's altitude pole + ground mark
+    const rail = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, -200), new THREE.Vector3(0, 0, 200)]),
+      new THREE.LineDashedMaterial({ color: 0x1240e0, dashSize: 0.4, gapSize: 0.3, transparent: true, opacity: .6 })); rail.computeLineDistances(); sc.add(rail);
+    const pole = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 1, 0)]), new THREE.LineBasicMaterial({ color: 0x6b7590 })); sc.add(pole);
+    const mark = new THREE.Mesh(new THREE.RingGeometry(0.25, 0.4, 32), new THREE.MeshBasicMaterial({ color: 0x6b7590, transparent: true, opacity: .55, side: THREE.DoubleSide }));
+    mark.rotation.x = -Math.PI / 2; mark.position.y = 0.01; sc.add(mark);
+    const veh = new THREE.Group(); sc.add(veh);
+    const W = { rnd, sc, cam, grid, rail, pole, mark, veh, camY: null, cv };
+    W.size = () => { const w = cv.clientWidth, h = cv.clientHeight; if (!w) return; rnd.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+    new ResizeObserver(W.size).observe(cv); W.size();
+    return W;
+  }
+  const WB = world($('cB')), WS = world($('cS'));
+  // --- gull (left viewport)
+  const gull = WB.veh; let gw = null;
+  VS3.rebuildGull = function () {
+    while (gull.children.length) gull.remove(gull.children[0]);
+    const sp = BI.SPECIES[VS.bird.sp], geo = BI.geometry(sp), b = sp.b, Li = 0.45 * geo.Lw, Lh = 0.55 * geo.Lw;
+    const white = new THREE.MeshStandardMaterial({ color: 0xf4f4f1, roughness: .7 });
+    const body = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), white); body.scale.set(0.055 * b, 0.05 * b, 0.2 * b); gull.add(body);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.042 * b, 16, 12), white); head.position.set(0, 0.03 * b, 0.21 * b); gull.add(head);
+    const beak = new THREE.Mesh(new THREE.ConeGeometry(0.012 * b, 0.06 * b, 10), new THREE.MeshStandardMaterial({ color: 0xe8b828 })); beak.rotation.x = Math.PI / 2; beak.position.set(0, 0.025 * b, 0.27 * b); gull.add(beak);
+    const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, -0.15 * b, -0.07 * b, 0, -0.32 * b, 0.07 * b, 0, -0.32 * b], 3)); tg.computeVertexNormals();
+    gull.add(new THREE.Mesh(tg, new THREE.MeshStandardMaterial({ color: 0xffffff, side: THREE.DoubleSide })));
+    function seg(e0, e1, x0) {
+      const pos = [], col = [], idx = [], NSg = 10, NC = 4, grey = new THREE.Color(sp.grey);
+      for (let i = 0; i <= NSg; i++) { const e = e0 + (e1 - e0) * i / NSg, c = Math.max(0.03 * geo.cr, geo.cr * geo.shape(e)), x = e * geo.Lw - x0;
+        for (let k = 0; k <= NC; k++) { const u = k / NC; pos.push(x, 0, 0.25 * c - u * c);
+          const cc = e > 0.83 ? new THREE.Color(0x15161a) : (u > 0.8 && e < 0.83 ? new THREE.Color(0xf4f4f1) : grey); col.push(cc.r, cc.g, cc.b); } }
+      for (let i = 0; i < NSg; i++) for (let k = 0; k < NC; k++) { const a = i * (NC + 1) + k, bb = a + NC + 1; idx.push(a, bb, a + 1, a + 1, bb, bb + 1); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
+      return new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .75, side: THREE.DoubleSide }));
+    }
+    gw = { sides: [], Li, Lh, Lw: geo.Lw };
+    for (const sgn of [1, -1]) {
+      const side = new THREE.Group(); side.scale.x = sgn; gull.add(side);
+      const sh = new THREE.Group(); sh.position.x = geo.bh; side.add(sh); sh.add(seg(0, 0.45, 0));
+      const wr = new THREE.Group(); wr.position.x = Li; sh.add(wr); wr.add(seg(0.45, 1, Li));
+      gw.sides.push({ sh, wr });
+    }
+  };
+  VS3.rebuildGull();
+  // --- SOPDU (right viewport): GLB geometry, flapping, with the model's passive twist + washout + incidence per station
+  const MATS = { tpu: new THREE.MeshStandardMaterial({ color: 0xd85a30, roughness: .55, side: THREE.DoubleSide }), rods: new THREE.MeshStandardMaterial({ color: 0x1a1a1c }),
+    spar: new THREE.MeshStandardMaterial({ color: 0x1a1a1c }), rigid: new THREE.MeshStandardMaterial({ color: 0x9a9a94 }),
+    fabric: new THREE.MeshStandardMaterial({ color: 0xf2ebdb, transparent: true, opacity: .65, side: THREE.DoubleSide, depthWrite: false }) };
+  const zs = D.geo.sparZ, sroot = new THREE.Group(); sroot.rotation.x = -Math.PI / 2; sroot.scale.setScalar(0.001); WS.veh.add(sroot);
+  const sdef = [], sgeo = {};
+  for (const [cat, g0] of Object.entries(GEOS)) {
+    if (['tpu', 'fabric', 'rods'].includes(cat)) {
+      const g = g0.clone(), n = g.attributes.position.count, P0 = Float32Array.from(g.attributes.position.array);
+      if (!g.attributes.normal) g.computeVertexNormals();
+      const N0 = Float32Array.from(g.attributes.normal.array), k = new Uint8Array(n), w = new Float32Array(n);
+      for (let i = 0; i < n; i++) { const u = Math.min(27.999, Math.max(0, (P0[3 * i] - 40) / 20)); k[i] = Math.floor(u); w[i] = u - k[i]; }
+      sdef.push({ g, P0, N0, k, w, n }); sgeo[cat] = g;
+    } else sgeo[cat] = g0;
+  }
+  const sflap = [];
+  for (const sgn of [1, -1]) {
+    const side = new THREE.Group(); side.scale.x = sgn; const off = new THREE.Group(); off.position.x = 30; const fl = new THREE.Group(); fl.position.z = zs; const inn = new THREE.Group(); inn.position.z = -zs;
+    sroot.add(side); side.add(off); off.add(fl); fl.add(inn); sflap.push(fl);
+    for (const [cat, g] of Object.entries(sgeo)) { const m = new THREE.Mesh(g, MATS[cat] || MATS.rigid); if (cat === 'fabric') m.renderOrder = 2; inn.add(m); }
+  }
+  const sbody = new THREE.Mesh(new THREE.CapsuleGeometry(24, 120, 6, 16), new THREE.MeshStandardMaterial({ color: 0x5a6478, roughness: .7 })); sbody.position.set(0, 70, zs - 12); sroot.add(sbody);
+  const Gs = new Float32Array(29);
+  function twistSop(ph, F) {
+    if (!F || !F.TH) return;
+    const nt = F.TH.length, u = ph * nt, i0 = Math.floor(u) % nt, i1 = (i0 + 1) % nt, a = u - Math.floor(u), a0 = rad(VS.sop.alpha), wo = F.wo;
+    Gs[0] = -a0; for (let j = 0; j < 27; j++) Gs[j + 1] = F.TH[i0][j] * (1 - a) + F.TH[i1][j] * a - a0 - (wo ? wo[j] : 0); Gs[28] = Gs[27];
+    for (const d of sdef) {
+      const p = d.g.attributes.position.array, nn = d.g.attributes.normal.array;
+      for (let i = 0; i < d.n; i++) {
+        const th = Gs[d.k[i]] * (1 - d.w[i]) + Gs[d.k[i] + 1] * d.w[i], c = Math.cos(th), s = Math.sin(th), i3 = 3 * i, y = d.P0[i3 + 1], z = d.P0[i3 + 2] - zs;
+        p[i3 + 1] = y * c - z * s; p[i3 + 2] = zs + y * s + z * c;
+        const ny = d.N0[i3 + 1], nz = d.N0[i3 + 2]; nn[i3 + 1] = ny * c - nz * s; nn[i3 + 2] = ny * s + nz * c;
+      }
+      d.g.attributes.position.needsUpdate = true; d.g.attributes.normal.needsUpdate = true; d.g.computeBoundingSphere();
+    }
+  }
+  let phB = 0, phS = 0;
+  function place(W, st, dt) {
+    const Y = Math.max(0, st.h) * KS, Z = st.x * KS;
+    W.veh.position.set(0, Y + 0.05, Z); W.veh.rotation.x = -st.gam;
+    W.grid.position.z = Math.floor(Z); W.rail.position.set(0, VS.sh.h0 * KS, 0);
+    const pp = W.pole.geometry.attributes.position; pp.setXYZ(0, 0, 0, Z); pp.setXYZ(1, 0, Y, Z); pp.needsUpdate = true; W.mark.position.z = Z;
+    // chase camera: side-rear, its height lags the vehicle so climbing and sinking show against the ground
+    const ty = Y + 0.9; W.camY = W.camY == null ? ty : W.camY + (ty - W.camY) * Math.min(1, dt * 0.6);
+    const f = Math.max(1, 1.3 / W.cam.aspect);
+    W.cam.position.set(2.4 * f, W.camY + 0.25 * f, Z - 3.0 * f); W.cam.lookAt(0, (Y + W.camY) / 2 - 0.25, Z + 0.4);
+  }
+  VS3.draw = function (dtr) {
+    if (!ST.B) return;
+    const dts = VS.run ? dtr * VS.speed : 0;
+    phB = (phB + dts * ST.B.f) % 1; phS = (phS + dts * ST.S.f) % 1;
+    place(WB, ST.B, dtr || 0.016); place(WS, ST.S, dtr || 0.016);
+    const phi = rad(VS.bird.amp) * Math.cos(2 * Math.PI * phB), flex = Math.max(0, -Math.sin(2 * Math.PI * phB));
+    if (gw) { const k = VS.bird.up, cs_ = Math.min(1, Math.max(-1, (k * gw.Lw - gw.Li) / gw.Lh)), sweep = Math.acos(cs_);
+      for (const s of gw.sides) { s.sh.rotation.z = phi; s.wr.rotation.y = sweep * flex; s.wr.rotation.z = -0.25 * flex; } }
+    const phs = rad(VS.sop.amp) * Math.cos(2 * Math.PI * phS); for (const fl of sflap) fl.rotation.y = -phs;
+    twistSop(phS, ST.S.F || forces('S', ST.S));
+    WB.rnd.render(WB.sc, WB.cam); WS.rnd.render(WS.sc, WS.cam);
+  };
+};
+
+try {
+  THREE = await import('three');
+  const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+  const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+  init3D(OrbitControls, GLTFLoader);
+} catch (e) { (function loop(t0) { requestAnimationFrame(t => { advance(Math.min(0.1, (t - (t0 || t)) / 1000)); loop(t); }); })(); $('load').textContent = '3D view unavailable (three.js could not load from cdn.jsdelivr.net). The model and plots still work. ' + e.message; }
+
+function init3D(OrbitControls, GLTFLoader) {
+  const cv = $('c'), stage = cv.parentElement;
+  const rnd = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); rnd.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, 1, 0.01, 50);
+  const ctl = new OrbitControls(cam, cv); ctl.enableDamping = true;
+  sc.add(new THREE.HemisphereLight(0xffffff, 0x8090b0, 1.7));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.0); sun.position.set(1, 3, 2); sc.add(sun);
+  const fill = new THREE.DirectionalLight(0xbfd0ff, 0.7); fill.position.set(-2, -1, -1.5); sc.add(fill);
+  const MAT = {
+    tpu: new THREE.MeshStandardMaterial({ color: 0xd85a30, roughness: .55, side: THREE.DoubleSide }),
+    rods: new THREE.MeshStandardMaterial({ color: 0x1a1a1c, roughness: .35, metalness: .3 }),
+    spar: new THREE.MeshStandardMaterial({ color: 0x1a1a1c, roughness: .3, metalness: .35 }),
+    rigid: new THREE.MeshStandardMaterial({ color: 0x9a9a94, roughness: .6 }),
+    fabric: new THREE.MeshStandardMaterial({ color: 0xf2ebdb, roughness: .9, transparent: true, opacity: .55, side: THREE.DoubleSide, depthWrite: false }) };
+  const VC = { tpu: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .55, side: THREE.DoubleSide }),
+    rods: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .4 }),
+    fabric: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .9, transparent: true, opacity: .7, side: THREE.DoubleSide, depthWrite: false }) };
+  const zs = D.geo.sparZ;
+  // wing frame (mm; X span, Y aft, Z up) -> three (m; x span, y up, z forward)
+  const root = new THREE.Group(); root.rotation.x = -Math.PI / 2; root.scale.setScalar(0.001); sc.add(root);
+  const flap = {}, inner = {};
+  for (const s of ['R', 'L']) {
+    const side = new THREE.Group(); if (s === 'L') side.scale.x = -1;
+    const off = new THREE.Group(); off.position.x = 30;
+    const fl = new THREE.Group(); fl.position.z = zs;
+    const inn = new THREE.Group(); inn.position.z = -zs;
+    root.add(side); side.add(off); off.add(fl); fl.add(inn); flap[s] = fl; inner[s] = inn;
+  }
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(24, 120, 6, 16), new THREE.MeshStandardMaterial({ color: 0x5a6478, roughness: .7 }));
+  body.position.set(0, 70, zs - 12); root.add(body);
+  const deform = [], meshes = {};
+  let colorMode = 0;                 // 0 material, 1 |twist|, 2 alpha_eff
+  const bin = Uint8Array.from(atob('__GLB__'), c => c.charCodeAt(0)).buffer;
+  new GLTFLoader().parse(bin, '', g => {
+    g.scene.updateMatrixWorld(true);
+    const list = []; g.scene.traverse(o => { if (o.isMesh) list.push(o); });
+    for (const o of list) {
+      const cat = (o.name || o.parent.name).split(/[_.]/)[0];
+      const geo = o.geometry.clone().applyMatrix4(o.matrixWorld);
+      geo.computeVertexNormals();
+      if (cat in VC) {
+        const pos = geo.attributes.position, n = pos.count;
+        const P0 = Float32Array.from(pos.array), N0 = Float32Array.from(geo.attributes.normal.array);
+        const k = new Uint8Array(n), w = new Float32Array(n);
+        for (let i = 0; i < n; i++) { const u = Math.min(27.999, Math.max(0, (P0[3 * i] - 40) / 20)); k[i] = Math.floor(u); w[i] = u - k[i]; }
+        geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3).fill(1), 3));
+        deform.push({ geo, P0, N0, k, w, n, cat });
+        GEOS[cat] = geo.clone();
+      }
+      if (!(cat in VC)) GEOS[cat] = geo;
+      meshes[cat] = [];
+      for (const s of ['R', 'L']) { const m = new THREE.Mesh(geo, MAT[cat] || MAT.rigid); if (cat === 'fabric') m.renderOrder = 2; inner[s].add(m); meshes[cat].push(m); }
+    }
+    $('load').remove(); view('iso'); onPhase();
+  }, e => { $('load').textContent = 'Model failed to load: ' + e.message; });
+
+  // section rotation field: grid G[k] at X = 40 + 20k (k 0..28), nose-down positive:
+  // passive twist (model, 0 at the root rib) - root incidence - feathering. alpha_eff on the same grid.
+  const G = new Float32Array(29), GA = new Float32Array(29);
+  const ramp = [[0, [0.937, 0.918, 0.875]], [0.5, [0.847, 0.353, 0.188]], [1, [0.353, 0.086, 0.031]]];
+  const rampA = [[0, [0.15, 0.38, 0.85]], [8, [0.90, 0.90, 0.86]], [15, [0.94, 0.62, 0.16]], [18, [0.78, 0.14, 0.10]], [90, [0.55, 0.05, 0.05]]];
+  function cmapR(rp, t) { if (t <= rp[0][0]) return rp[0][1]; for (let i = 0; i < rp.length - 1; i++) { const a = rp[i], b = rp[i + 1]; if (t <= b[0]) { const u = (t - a[0]) / (b[0] - a[0]); return [0, 1, 2].map(c => a[1][c] + (b[1][c] - a[1][c]) * u); } } return rp[rp.length - 1][1]; }
+  const TMAX = 30;
+  function sectionField() {
+    const nt = R.TH.length, u = phase * nt, i0 = Math.floor(u) % nt, i1 = (i0 + 1) % nt, a = u - Math.floor(u);
+    const a0 = rad(S.alpha) + rad(S.fa) * Math.cos(2 * Math.PI * phase + rad(S.fp));
+    G[0] = -a0; GA[0] = deg(R.AE[i0][0] * (1 - a) + R.AE[i1][0] * a);
+    for (let j = 0; j < NS; j++) { G[j + 1] = R.TH[i0][j] * (1 - a) + R.TH[i1][j] * a - a0 - (R.washout ? R.washout[j] : 0); GA[j + 1] = deg(R.AE[i0][j] * (1 - a) + R.AE[i1][j] * a); }
+    G[28] = G[27]; GA[28] = GA[27];
+    return a0;
+  }
+  function applyTwist() {
+    if (!R || !deform.length) return;
+    const a0 = sectionField();
+    for (const d of deform) {
+      const p = d.geo.attributes.position.array, nn = d.geo.attributes.normal.array, col = d.geo.attributes.color.array, P0 = d.P0, N0 = d.N0;
+      for (let i = 0; i < d.n; i++) {
+        const k = d.k[i], wv = d.w[i], th = G[k] * (1 - wv) + G[k + 1] * wv, c = Math.cos(th), s = Math.sin(th), i3 = 3 * i;
+        const y = P0[i3 + 1], z = P0[i3 + 2] - zs;
+        p[i3 + 1] = y * c - z * s; p[i3 + 2] = zs + y * s + z * c;   // nose-down rotation: aft points rise, spar axis fixed
+        const ny = N0[i3 + 1], nz = N0[i3 + 2]; nn[i3 + 1] = ny * c - nz * s; nn[i3 + 2] = ny * s + nz * c;
+        if (colorMode) {
+          const cc = colorMode === 1 ? cmapR(ramp, Math.abs(th + a0) * 57.29578 / TMAX) : cmapR(rampA, Math.abs(GA[k] * (1 - wv) + GA[k + 1] * wv));
+          col[i3] = cc[0]; col[i3 + 1] = cc[1]; col[i3 + 2] = cc[2];
+        }
+      }
+      d.geo.attributes.position.needsUpdate = true; d.geo.attributes.normal.needsUpdate = true;
+      if (colorMode) d.geo.attributes.color.needsUpdate = true;
+      d.geo.computeBoundingSphere();
+    }
+  }
+  const CM = ['material', 'twist', 'α_eff'];
+  function legend() {
+    let h = colorMode === 1 ? `|twist| <span class="ramp"></span><span class="r"><span>0°</span><span>15°</span><span>≥${TMAX}°</span></span>`
+      : colorMode === 2 ? `|α<sub>eff</sub>| <span class="ramp" style="background:linear-gradient(90deg,#2661d9,#e6e6db 30%,#f09e29 55%,#c72419 66%,#8c0d0d)"></span><span class="r"><span>0°</span><span>15°</span><span>18°+ stall</span></span>`
+      : `<span class="k"><i style="background:#d85a30"></i>TPU 95A<i style="background:#1a1a1c"></i>carbon<i style="background:#9a9a94"></i>PETG-CF<i style="background:#efe8d8;border:1px solid #c9bfa8"></i>ripstop</span>`;
+    if (AER.on) h += `<span class="k" style="display:block;margin-top:4px">${AER.split ? '<i style="background:#16803c"></i>lift<i style="background:#1240e0"></i>thrust<i style="background:#c0261b"></i>drag' : '<i style="background:#222"></i>normal force'}<i style="background:#0e7c86"></i>wind</span>` +
+      `<span style="display:block;font-size:11px">body: cycle-mean lift / thrust, weight (grey)${AER.wake ? '<br>wake: tip particles, convected at V/10, coloured by sign of dΓ/dt at the tip (model L′, Γ = L′/ρU); illustrative' : ''}</span>`;
+    $('leg').innerHTML = h;
+  }
+  function setColor(m) {
+    colorMode = typeof m === 'number' ? m : (colorMode + 1) % 3;
+    $('col').setAttribute('aria-pressed', colorMode > 0); $('col').textContent = 'Colour: ' + CM[colorMode];
+    for (const cat of Object.keys(VC)) (meshes[cat] || []).forEach(mm => mm.material = colorMode ? VC[cat] : MAT[cat]);
+    legend(); TW.update();
+  }
+  $('col').addEventListener('click', () => setColor());
+
+  // ---------------- aero view: force arrows, relative wind, cycle-mean resultant, wake
+  const AER = { on: false, split: false, wake: !RM, grp: new THREE.Group(), st: [2, 6, 10, 14, 18, 22, 26] };
+  AER.grp.visible = false; sc.add(AER.grp);
+  const mkA = c => { const a = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(), 0.1, c, 0.025, 0.014); AER.grp.add(a); return a; };
+  const arrows = { R: [], L: [] };
+  for (const s of ['R', 'L']) for (const j of AER.st) arrows[s].push({ j, F: mkA(0x222222), Lf: mkA(0x16803c), T: mkA(0x1240e0), Wd: mkA(0x0e7c86) });
+  const meanA = { L: mkA(0x16803c), T: mkA(0x1240e0), Wt: mkA(0x8a8f99), Rz: mkA(0x222222) };
+  const vA = new THREE.Vector3(), vB = new THREE.Vector3(), vC = new THREE.Vector3();
+  function put(a, o, dir, len) { if (len < 1e-4) { a.visible = false; return; } a.visible = true; a.position.copy(o); a.setDirection(dir); a.setLength(len, Math.min(0.025, len * 0.4), Math.min(0.014, len * 0.25)); }
+  function updateArrows() {
+    if (!AER.on || !R) return;
+    root.updateMatrixWorld(true);
+    let Fm = 1e-9; for (const row of R.NN) for (const v of row) Fm = Math.max(Fm, Math.abs(v));
+    const kF = 0.17 / Fm, om = 2 * Math.PI * S.f, Um = Math.hypot(S.V, 0.59 * rad(S.amp) * om), kU = 0.12 / Um;
+    const sw = Math.sin(2 * Math.PI * phase);
+    for (const s of ['R', 'L']) {
+      const M4 = inner[s].matrixWorld;
+      for (const A of arrows[s]) {
+        const j = A.j, x = XS[j], c = GM.chord(x), gam = G[j + 1], cg = Math.cos(gam), sg = Math.sin(gam);
+        const Nn = lerpPh(i => R.NN[i][j]);
+        const o = inner[s].localToWorld(vA.set(x, 0.25 * c * cg, zs + 0.25 * c * sg));
+        const n = vB.set(0, -sg, cg).transformDirection(M4);            // chord normal, world
+        if (!AER.split) { put(A.F, o, Nn >= 0 ? n : n.clone().negate(), Math.abs(Nn) * kF); A.Lf.visible = A.T.visible = false; }
+        else {
+          A.F.visible = false;
+          const Fy = Nn * n.y, Fz = Nn * n.z;                              // world up / forward components
+          put(A.Lf, o, vC.set(0, Math.sign(Fy) || 1, 0), Math.abs(Fy) * kF);
+          put(A.T, o, new THREE.Vector3(0, 0, Math.sign(Fz) || 1), Math.abs(Fz) * kF); A.T.setColor(Fz >= 0 ? 0x1240e0 : 0xc0261b);
+        }
+        // relative wind in the flap frame: V aft along the chord axis Y, plunge w along the stroke-plane normal Z
+        const w = x * 1e-3 * rad(S.amp) * om * sw, U = Math.hypot(S.V, w);
+        const le = inner[s].localToWorld(new THREE.Vector3(x, -8 * cg, zs - 8 * sg));
+        const d = new THREE.Vector3(0, S.V, w).transformDirection(M4), len = U * kU;
+        put(A.Wd, le.clone().addScaledVector(d, -len), d, len);
+      }
+    }
+    const bc = root.localToWorld(vA.set(0, 70, zs + 40)), Wt = S.mass / 1000 * 9.81, kM = 0.22 / Wt;
+    put(meanA.L, bc, vB.set(0, 1, 0), Math.max(0, R.Lmean) * kM);
+    put(meanA.T, bc, vB.set(0, 0, R.thrust >= 0 ? 1 : -1), Math.abs(R.thrust) * kM * 4); meanA.T.setColor(R.thrust >= 0 ? 0x1240e0 : 0xc0261b);
+    put(meanA.Wt, bc.clone().add(new THREE.Vector3(0.03, 0, 0)), vB.set(0, -1, 0), Wt * kM);
+    meanA.Rz.visible = false;
+  }
+  // wake: ring buffer of tip particles convected aft
+  const NP = 1800, wpos = new Float32Array(NP * 3).fill(0), wcol = new Float32Array(NP * 3).fill(1);
+  for (let i = 0; i < NP; i++) wpos[3 * i + 1] = -50;
+  const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.BufferAttribute(wpos, 3)); wg.setAttribute('color', new THREE.BufferAttribute(wcol, 3));
+  const wake = new THREE.Points(wg, new THREE.PointsMaterial({ size: 0.011, vertexColors: true, transparent: true, opacity: 0.85, depthWrite: false }));
+  wake.frustumCulled = false; wake.visible = false; sc.add(wake);
+  let wi = 0, emitAcc = 0;
+  function tick(dt) {
+    if (!AER.on || !AER.wake || !R || dt <= 0) return;
+    const dz = S.V * dt / S.slow * 0.1;                     // convected aft at V/10 (illustrative scale)
+    for (let i = 0; i < NP; i++) wpos[3 * i + 2] -= dz;
+    emitAcc += dt; if (emitAcc < 1 / 60) { wg.attributes.position.needsUpdate = true; return; } emitAcc = 0;
+    root.updateMatrixWorld(true);
+    const nt = R.TH.length, i0 = Math.floor(phase * nt) % nt, i1 = (i0 + 1) % nt, om = 2 * Math.PI * S.f;
+    const Gam = i => { const w = 0.58 * rad(S.amp) * om * Math.sin(2 * Math.PI * i / nt); return R.NN[i][26] / (1.225 * Math.hypot(S.V, w)); };
+    const up = Gam(i1) - Gam(i0) >= 0, cc = up ? [0.85, 0.35, 0.19] : [0.07, 0.25, 0.88];
+    const gm = G[27], cg = Math.cos(gm), sg = Math.sin(gm);
+    for (const s of ['R', 'L']) for (const [X, Y] of [[588, 20], [572, 80]]) {
+      const v = inner[s].localToWorld(vA.set(X, Y * cg, zs + Y * sg));
+      wpos[3 * wi] = v.x; wpos[3 * wi + 1] = v.y; wpos[3 * wi + 2] = v.z; wcol[3 * wi] = cc[0]; wcol[3 * wi + 1] = cc[1]; wcol[3 * wi + 2] = cc[2];
+      wi = (wi + 1) % NP;
+    }
+    wg.attributes.position.needsUpdate = true; wg.attributes.color.needsUpdate = true;
+  }
+  function setAero(on, split) {
+    AER.on = on; if (split != null) AER.split = split;
+    AER.grp.visible = on; wake.visible = on && AER.wake;
+    $('aer').setAttribute('aria-pressed', on); $('split').hidden = !on; $('split').setAttribute('aria-pressed', AER.split);
+    legend(); TW.update();
+  }
+  $('aer').addEventListener('click', () => setAero(!AER.on));
+  $('split').addEventListener('click', () => setAero(true, !AER.split));
+  legend();
+
+  const V = { iso: [[0.95, 0.55, 0.95], [0, 0, -0.08]], front: [[0, 0.08, 1.75], [0, 0.02, -0.08]], tip: [[1.25, 0.12, -0.12], [0.45, 0, -0.1]], top: [[0, 1.75, -0.1], [0, 0, -0.1]], side: [[1.9, 0.15, 0.1], [0.3, 0.02, -0.15]] };
+  let curView = 'iso';
+  function view(k) { curView = k; const [p, t] = V[k], f = Math.max(1, 1.45 / cam.aspect); cam.position.set(t[0] + (p[0] - t[0]) * f, t[1] + (p[1] - t[1]) * f, t[2] + (p[2] - t[2]) * f); ctl.target.set(...t); ctl.update(); }
+  document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => { userMoved = false; view(b.dataset.v); }));
+  let userMoved = false; ctl.addEventListener('start', () => userMoved = true);
+  function size() { const w = stage.clientWidth, h = stage.clientHeight; rnd.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); if (!userMoved) view(curView); }
+  new ResizeObserver(size).observe(stage); size();
+  function pose() {
+    if (!R) return;
+    const phi = rad(S.amp) * Math.cos(2 * Math.PI * phase);
+    flap.R.rotation.y = -phi; flap.L.rotation.y = -phi;
+    applyTwist(); updateArrows();
+  }
+  TW.update = pose; TW.tick = tick;
+  const clk = new THREE.Clock();
+  rnd.setAnimationLoop(() => { if (MODE === 'vs') { clk.getDelta(); return; } advance(Math.min(clk.getDelta(), 0.1)); ctl.update(); rnd.render(sc, cam); });
+  window.__sim = { setPhase, setPlay, setColor, view, setAero };
+  onPhase();
+}
+</script>
+</body></html>

@@ -1,0 +1,282 @@
+{
+ "C0 keyhole L6 w1.2 (rev C.3) | doubler 6/4": {
+  "theta": 0.6694,
+  "C_root": 0.0046,
+  "extra_len_mm": 27.1176,
+  "vm_p99": 6.7957,
+  "vm_max": 19.2415,
+  "vm_max_at": [
+   3.58,
+   2.02
+  ],
+  "bond_force_sum": 74.845,
+  "n_fixed": 430,
+  "L": 6.0
+ },
+ "C0 keyhole L6 w1.2 (rev C.3) | tube 4/2.5": {
+  "theta": 0.4168,
+  "C_root": 0.0002,
+  "extra_len_mm": 1.3768,
+  "vm_p99": 2.3319,
+  "vm_max": 6.4024,
+  "vm_max_at": [
+   2.33,
+   2.02
+  ],
+  "bond_force_sum": 54.1918,
+  "n_fixed": 286,
+  "L": 6.0
+ },
+ "C1 keyhole L3.5/4 | doubler 6/4": {
+  "theta": 0.9139,
+  "C_root": 0.008,
+  "extra_len_mm": 47.1184,
+  "vm_p99": 11.6332,
+  "vm_max": 32.8693,
+  "vm_max_at": [
+   3.58,
+   2.02
+  ],
+  "bond_force_sum": 74.8266,
+  "n_fixed": 430,
+  "L": 3.5
+ },
+ "C1 keyhole L3.5/4 | tube 4/2.5": {
+  "theta": 0.4475,
+  "C_root": 0.0007,
+  "extra_len_mm": 3.8897,
+  "vm_p99": 3.4408,
+  "vm_max": 9.141,
+  "vm_max_at": [
+   2.33,
+   2.02
+  ],
+  "bond_force_sum": 54.2008,
+  "n_fixed": 286,
+  "L": 4.0
+ },
+ "C5 saddle L6 | doubler 6/4": {
+  "theta": 0.6696,
+  "C_root": 0.0046,
+  "extra_len_mm": 27.1353,
+  "vm_p99": 7.0218,
+  "vm_max": 19.2181,
+  "vm_max_at": [
+   3.58,
+   2.02
+  ],
+  "bond_force_sum": 74.9882,
+  "n_fixed": 358,
+  "L": 6.0
+ },
+ "C5 saddle L6 | tube 4/2.5": {
+  "theta": 0.4172,
+  "C_root": 0.0002,
+  "extra_len_mm": 1.4095,
+  "vm_p99": 2.3778,
+  "vm_max": 6.3824,
+  "vm_max_at": [
+   2.33,
+   2.02
+  ],
+  "bond_force_sum": 54.631,
+  "n_fixed": 244,
+  "L": 6.0
+ },
+ "C3 saddle L3.5/4 | doubler 6/4": {
+  "theta": 0.9143,
+  "C_root": 0.008,
+  "extra_len_mm": 47.1489,
+  "vm_p99": 12.0432,
+  "vm_max": 32.8291,
+  "vm_max_at": [
+   3.58,
+   2.02
+  ],
+  "bond_force_sum": 74.9702,
+  "n_fixed": 358,
+  "L": 3.5
+ },
+ "C3 saddle L3.5/4 | tube 4/2.5": {
+  "theta": 0.4481,
+  "C_root": 0.0007,
+  "extra_len_mm": 3.9388,
+  "vm_p99": 3.5145,
+  "vm_max": 9.1104,
+  "vm_max_at": [
+   2.33,
+   2.02
+  ],
+  "bond_force_sum": 54.6417,
+  "n_fixed": 244,
+  "L": 4.0
+ },
+ "C4 saddle L3.5/4 w0.9 | doubler 6/4": {
+  "theta": 1.0861,
+  "C_root": 0.0104,
+  "extra_len_mm": 61.2035,
+  "vm_p99": 14.5953,
+  "vm_max": 38.1956,
+  "vm_max_at": [
+   3.22,
+   2.02
+  ],
+  "bond_force_sum": 81.7507,
+  "n_fixed": 358,
+  "L": 3.5
+ },
+ "C4 saddle L3.5/4 w0.9 | tube 4/2.5": {
+  "theta": 0.4936,
+  "C_root": 0.0014,
+  "extra_len_mm": 7.9536,
+  "vm_p99": 5.0331,
+  "vm_max": 13.1334,
+  "vm_max_at": [
+   1.88,
+   2.02
+  ],
+  "bond_force_sum": 63.5241,
+  "n_fixed": 244,
+  "L": 4.0
+ },
+ "G1 saddle L3.5/4 gus1/1 | doubler 6/4": {
+  "theta": 0.6201,
+  "C_root": 0.0039,
+  "extra_len_mm": 23.0839,
+  "vm_p99": 6.983,
+  "vm_max": 13.7622,
+  "vm_max_at": [
+   2.33,
+   0.43
+  ],
+  "bond_force_sum": 62.1138,
+  "n_fixed": 358,
+  "L": 3.5
+ },
+ "G1 saddle L3.5/4 gus1/1 | tube 4/2.5": {
+  "theta": 0.4165,
+  "C_root": 0.0002,
+  "extra_len_mm": 1.352,
+  "vm_p99": 2.6698,
+  "vm_max": 5.502,
+  "vm_max_at": [
+   -2.32,
+   2.02
+  ],
+  "bond_force_sum": 48.586,
+  "n_fixed": 244,
+  "L": 4.0
+ },
+ "G2 saddle L3.5/4 gus2/1 | doubler 6/4": {
+  "theta": 0.5345,
+  "C_root": 0.0027,
+  "extra_len_mm": 16.0809,
+  "vm_p99": 5.5053,
+  "vm_max": 10.8032,
+  "vm_max_at": [
+   2.33,
+   0.43
+  ],
+  "bond_force_sum": 55.0076,
+  "n_fixed": 358,
+  "L": 3.5
+ },
+ "G2 saddle L3.5/4 gus2/1 | tube 4/2.5": {
+  "theta": 0.4165,
+  "C_root": 0.0002,
+  "extra_len_mm": 1.352,
+  "vm_p99": 2.6698,
+  "vm_max": 5.502,
+  "vm_max_at": [
+   -2.32,
+   2.02
+  ],
+  "bond_force_sum": 48.586,
+  "n_fixed": 244,
+  "L": 4.0
+ },
+ "G3 saddle L3.5/4 gus3/1 | doubler 6/4": {
+  "theta": 0.4886,
+  "C_root": 0.0021,
+  "extra_len_mm": 12.3264,
+  "vm_p99": 4.7139,
+  "vm_max": 9.1754,
+  "vm_max_at": [
+   2.33,
+   0.43
+  ],
+  "bond_force_sum": 50.709,
+  "n_fixed": 358,
+  "L": 3.5
+ },
+ "G3 saddle L3.5/4 gus3/1 | tube 4/2.5": {
+  "theta": 0.4165,
+  "C_root": 0.0002,
+  "extra_len_mm": 1.352,
+  "vm_p99": 2.6698,
+  "vm_max": 5.502,
+  "vm_max_at": [
+   -2.32,
+   2.02
+  ],
+  "bond_force_sum": 48.586,
+  "n_fixed": 244,
+  "L": 4.0
+ },
+ "G4 saddle L3/3.5 gus2/1 | doubler 6/4": {
+  "theta": 0.5716,
+  "C_root": 0.0032,
+  "extra_len_mm": 19.1152,
+  "vm_p99": 6.4299,
+  "vm_max": 12.654,
+  "vm_max_at": [
+   2.33,
+   0.43
+  ],
+  "bond_force_sum": 55.009,
+  "n_fixed": 358,
+  "L": 3.0
+ },
+ "G4 saddle L3/3.5 gus2/1 | tube 4/2.5": {
+  "theta": 0.4267,
+  "C_root": 0.0004,
+  "extra_len_mm": 2.1833,
+  "vm_p99": 3.0527,
+  "vm_max": 6.3781,
+  "vm_max_at": [
+   -2.32,
+   2.02
+  ],
+  "bond_force_sum": 48.6272,
+  "n_fixed": 244,
+  "L": 3.5
+ },
+ "G5 saddle L3.5/4 w0.9 gus2/1 | doubler 6/4": {
+  "theta": 0.5606,
+  "C_root": 0.0031,
+  "extra_len_mm": 18.2112,
+  "vm_p99": 5.9138,
+  "vm_max": 11.7101,
+  "vm_max_at": [
+   2.33,
+   0.43
+  ],
+  "bond_force_sum": 57.2009,
+  "n_fixed": 358,
+  "L": 3.5
+ },
+ "G5 saddle L3.5/4 w0.9 gus2/1 | tube 4/2.5": {
+  "theta": 0.4342,
+  "C_root": 0.0005,
+  "extra_len_mm": 3.0964,
+  "vm_p99": 3.3711,
+  "vm_max": 7.9295,
+  "vm_max_at": [
+   -1.88,
+   2.02
+  ],
+  "bond_force_sum": 52.696,
+  "n_fixed": 244,
+  "L": 4.0
+ }
+}

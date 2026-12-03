@@ -1,0 +1,31 @@
+group,item,mass_g,x_mm,y_mm,z_mm,source
+wing,wing R: half-wing + root fitting (PA6-CF) + rib,46.98,51.6,251.4,-10.3,"out/revD_wing_interface.json (2026-12-02 23:59, preliminary (rev D panels generated; docs/coupons pending))"
+wing,wing L: half-wing + root fitting (PA6-CF) + rib,46.98,51.6,-251.4,-10.3,"out/revD_wing_interface.json (2026-12-02 23:59, preliminary (rev D panels generated; docs/coupons pending))"
+drive,"flapping drive (printed 48.7 g + motor + bearings/pins, ex ESC)",86.67,-16.0,0.2,-46.9,vehicle/drive/mass_revD.json + STL centroids
+drive,ESC 12 A BLHeli_S (neck avionics shelf),3.0,-115.0,0.0,-17.0,17_power source; counted in the 89.7 g drive
+body,body_chassis,25.05,-42.2,-0.0,-35.7,STL volume x petg_cf
+body,body_canopy,3.71,-10.4,-0.0,1.4,STL volume x petg
+body,body_head,2.55,-178.7,0.0,-21.7,STL volume x petg
+body,body_tailcone,3.52,101.9,-0.0,-18.1,STL volume x petg
+body,drive_mount_front_i09,2.84,-34.9,3.9,-69.6,STL volume x petg_cf
+body,drive_mount_aft_i09,2.75,8.0,3.0,-74.7,STL volume x petg_cf
+body,covering film Oralight 43 g/m2 (0.057 m2),2.44,-30.0,0.0,-40.0,43 g/m2 x printed-shell area (08 assumption)
+body,mount bonding (epoxy) + 6 x M2 self-tap,1.0,-10.0,0.0,-70.0,estimate
+tail,tail half TPU x2,13.26,486.2,0.0,6.0,improve/09_tail tail_masses.json
+tail,ripstop x2,1.6,515.1,0.0,6.0,improve/09_tail tail_masses.json
+tail,1.0 rods x2 (6 per half),2.58,502.4,0.0,6.0,improve/09_tail tail_masses.json
+tail,hinge tubes 4/2.5 x2,3.8,455.4,0.0,6.0,improve/09_tail tail_masses.json
+tail,hub PETG-CF,3.33,443.4,0.0,6.0,improve/09_tail tail_masses.json
+tail,horns x2,0.58,455.4,0.0,6.0,improve/09_tail tail_masses.json
+tail,adhesive (CA/epoxy),1.0,485.4,0.0,6.0,improve/09_tail tail_masses.json
+tail,boom 6/4 pultruded CF x 424 mm (socket x 28 -> hub),10.34,239.8,0.0,-12.0,computed 1.55 g/cc
+tail,tail pushrods 2 x 1.0 CF x 540 + 0.8 wire ends,1.61,190.0,0.0,-12.0,computed
+avionics,2 x Emax ES9051 tail servos (av deck),8.6,-75.0,0.0,-50.0,09 (4.3 g each)
+avionics,flight controller Matek F411-WSE (neck shelf),8.5,-135.0,0.0,-17.0,17_power (vendor)
+avionics,receiver ExpressLRS EP2 + antenna (neck shelf),1.0,-120.0,0.0,-15.0,17_power (vendor)
+power,XT30 pair + battery/power leads + servo/signal leads,5.5,-100.0,0.0,-40.0,17_power (1.0 vendor + 4.5 estimate)
+solar,"P1 solar harness (2 x 0.2 mm2 pairs via the fitting slots) + JST-PH (cells optional, D8)",1.0,-20.0,0.0,-30.0,estimate
+misc,"Dual Lock, zip ties, glue, battery strap",3.0,-60.0,0.0,-50.0,17_power estimate
+power,LiPo Tattu 450 mAh 3S 75C long (07 vendor) on the neck tray,45.0,-132.3,0.0,-37.0,position solved for CG 25.0 mm (tray range -150..-124)
+
+AUW,,338.2,25.0,0.1,-27.5,"body frame: x aft of the spar/pivot line, z up from the pivot height"

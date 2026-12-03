@@ -1,0 +1,7 @@
+rlin0: 7105 points, 11.5 s
+rlin4: 7105 points, 15.2 s
+rlin6: 7105 points, 20.9 s
+rlin8: 7105 points, 23.7 s
+rlin12: 7105 points, 21.2 s
+rout8: 7105 points, 26.8 s
+rout12: 7105 points, 29.7 s

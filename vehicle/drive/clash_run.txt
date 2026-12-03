@@ -1,0 +1,4 @@
+stroke 20 {}
+stroke 25 {}
+stroke 30 {}
+static {}

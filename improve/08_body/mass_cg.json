@@ -1,0 +1,421 @@
+{
+ "wing": {
+  "items": [
+   [
+    "TPU panel P1",
+    8.92,
+    [
+     119.9,
+     87.4,
+     1.4
+    ]
+   ],
+   [
+    "TPU panel P2",
+    5.27,
+    [
+     262.2,
+     75.3,
+     1.5
+    ]
+   ],
+   [
+    "TPU panel P3",
+    3.02,
+    [
+     387.3,
+     63.2,
+     1.3
+    ]
+   ],
+   [
+    "TPU panel P4",
+    4.19,
+    [
+     516.8,
+     48.8,
+     1.1
+    ]
+   ],
+   [
+    "root_fitting",
+    6.19,
+    [
+     9.9,
+     -0.0,
+     4.4
+    ]
+   ],
+   [
+    "root_rib",
+    4.41,
+    [
+     41.7,
+     90.2,
+     2.1
+    ]
+   ],
+   [
+    "collars + tip plug",
+    0.94,
+    [
+     328.1,
+     1.9,
+     2.1
+    ]
+   ],
+   [
+    "spar 4/2.5",
+    6.85,
+    [
+     296.5,
+     0.0,
+     4.4
+    ]
+   ],
+   [
+    "doubler 6/4",
+    7.35,
+    [
+     159.0,
+     0.0,
+     4.4
+    ]
+   ],
+   [
+    "carbon rods",
+    4.31,
+    [
+     255.9,
+     95.1,
+     0.9
+    ]
+   ],
+   [
+    "fabric membrane",
+    2.9,
+    [
+     286.5,
+     94.7,
+     0.4
+    ]
+   ],
+   [
+    "fabric LE wrap",
+    0.3,
+    [
+     286.5,
+     0.0,
+     4.4
+    ]
+   ],
+   [
+    "adhesive",
+    1.0,
+    [
+     250.0,
+     20.0,
+     2.0
+    ]
+   ]
+  ],
+  "mass": 55.66,
+  "cg_wingframe": [
+   212.2,
+   48.1,
+   2.5
+  ]
+ },
+ "aero": {
+  "S_m2": 0.1992,
+  "span_m": 1.224,
+  "AR": 7.52,
+  "MAC": 188.4,
+  "X_mac": 287.1,
+  "Y_ac_wing": 44.0,
+  "ac_body": [
+   43.4,
+   309.1,
+   -8.6
+  ],
+  "le_mac_body_x": -3.5
+ },
+ "table_650_fwd": [
+  [
+   "Wing R (incl. root fitting + rib)",
+   55.66,
+   [
+    47.6,
+    234.2,
+    -6.9
+   ],
+   "rev C.3 parts / validation_revC.json"
+  ],
+  [
+   "Wing L (incl. root fitting + rib)",
+   55.66,
+   [
+    47.6,
+    -234.2,
+    -6.9
+   ],
+   "mirror"
+  ],
+  [
+   "body_chassis",
+   25.43,
+   [
+    1.9,
+    -0.0,
+    -21.9
+   ],
+   "STL volume x petg_cf"
+  ],
+  [
+   "body_head",
+   3.88,
+   [
+    -136.3,
+    0.0,
+    -13.5
+   ],
+   "STL volume x petg"
+  ],
+  [
+   "body_tailcone",
+   2.68,
+   [
+    124.6,
+    -0.0,
+    -12.9
+   ],
+   "STL volume x petg"
+  ],
+  [
+   "body_hatch",
+   1.48,
+   [
+    16.1,
+    0.0,
+    9.6
+   ],
+   "STL volume x petg"
+  ],
+  [
+   "clevis_R",
+   2.46,
+   [
+    -0.7,
+    22.0,
+    -8.7
+   ],
+   "STL volume x petg_cf"
+  ],
+  [
+   "clevis_L",
+   2.46,
+   [
+    -0.7,
+    -22.0,
+    -8.7
+   ],
+   "STL volume x petg_cf"
+  ],
+  [
+   "shims 4 x 2 mm",
+   0.44,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "STL"
+  ],
+  [
+   "body covering film (Oralight 43 g/m2)",
+   1.89,
+   [
+    0.5,
+    -0.0,
+    -17.8
+   ],
+   "43 g/m2 x covered area"
+  ],
+  [
+   "pivot pins 2 x d3x20 steel",
+   2.22,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "7.85 g/cc"
+  ],
+  [
+   "M2 screws (4 clevis, 8 drive, 2 retain) steel",
+   3.08,
+   [
+    -12.0,
+    0.0,
+    -25.0
+   ],
+   "assumed 0.22 g each"
+  ],
+  [
+   "pushrods 2",
+   2.0,
+   [
+    0.0,
+    0.0,
+    -12.0
+   ],
+   "assumed"
+  ],
+  [
+   "flapping drive (motor+gearbox)",
+   60.0,
+   [
+    0.0,
+    0.0,
+    -27.0
+   ],
+   "brief; centroid assumed at envelope centre"
+  ],
+  [
+   "LiPo 2S (43 g)",
+   43.0,
+   [
+    -67.5,
+    0.0,
+    -31.6
+   ],
+   "vendor spec"
+  ],
+  [
+   "flight controller 20x20 F4",
+   7.0,
+   [
+    56.0,
+    0.0,
+    -27.0
+   ],
+   "assumed"
+  ],
+  [
+   "receiver",
+   2.0,
+   [
+    56.0,
+    0.0,
+    -22.0
+   ],
+   "assumed"
+  ],
+  [
+   "ESC (if not in drive)",
+   6.0,
+   [
+    25.0,
+    0.0,
+    -38.0
+   ],
+   "assumed"
+  ],
+  [
+   "wiring + XT30 + CA",
+   7.0,
+   [
+    -25.0,
+    0.0,
+    -30.0
+   ],
+   "assumed"
+  ],
+  [
+   "tail boom 6/4 carbon x 316 mm",
+   7.71,
+   [
+    221.8,
+    0.0,
+    -12.0
+   ],
+   "1.55 g/cc"
+  ],
+  [
+   "tail surfaces + 2 servos + linkage",
+   20.0,
+   [
+    370.0,
+    0.0,
+    -12.0
+   ],
+   "ASSUMED (no tail design yet)"
+  ]
+ ],
+ "cases": {
+  "650 mAh, pack forward": {
+   "AUW": 312.0,
+   "cg": [
+    37.9,
+    0.0,
+    -17.8
+   ],
+   "cg_pct_mac": 22.1,
+   "cg_minus_ac_mm": -5.5
+  },
+  "650 mAh, pack aft": {
+   "AUW": 312.0,
+   "cg": [
+    38.9,
+    0.0,
+    -17.8
+   ],
+   "cg_pct_mac": 22.6,
+   "cg_minus_ac_mm": -4.5
+  },
+  "450 mAh long, forward": {
+   "AUW": 298.0,
+   "cg": [
+    43.1,
+    0.0,
+    -17.2
+   ],
+   "cg_pct_mac": 24.9,
+   "cg_minus_ac_mm": -0.3
+  }
+ },
+ "neutral_point_assumed_tail": {
+  "x": 60.2,
+  "pct_mac": 34.0,
+  "a_w": 4.831,
+  "a_t": 2.603,
+  "deps": 0.409,
+  "Vh": 0.314,
+  "dNP_mac": 0.09
+ },
+ "sens_tail_mm_per_g": 1.06,
+ "tail_mass_sweep": {
+  "10": {
+   "cg_x": 26.9,
+   "pct_mac": 16.2
+  },
+  "15": {
+   "cg_x": 32.5,
+   "pct_mac": 19.2
+  },
+  "20": {
+   "cg_x": 37.9,
+   "pct_mac": 22.1
+  },
+  "25": {
+   "cg_x": 43.1,
+   "pct_mac": 24.9
+  },
+  "30": {
+   "cg_x": 48.2,
+   "pct_mac": 27.6
+  }
+ },
+ "body_printed_g": 38.83,
+ "body_with_film_g": 40.72
+}

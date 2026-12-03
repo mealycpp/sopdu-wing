@@ -1,0 +1,630 @@
+{
+ "rows": [
+  {
+   "case": "rev C | 12.5 deg | 4.5 Hz",
+   "qty": "twist_root",
+   "py": 4.025431981774757,
+   "js": 4.025431981774758,
+   "json": 4.0,
+   "d_py": 2.220446049250313e-16,
+   "d_json": 0.006357995443689424,
+   "ok": true
+  },
+  {
+   "case": "rev C | 12.5 deg | 4.5 Hz",
+   "qty": "twist_mid",
+   "py": 13.069203816758927,
+   "js": 13.06920381675893,
+   "json": 13.1,
+   "d_py": 2.220446049250313e-16,
+   "d_json": -0.002350853682524301,
+   "ok": true
+  },
+  {
+   "case": "rev C | 12.5 deg | 4.5 Hz",
+   "qty": "twist_tip",
+   "py": 8.853103566599762,
+   "js": 8.853103566599763,
+   "json": 8.9,
+   "d_py": 2.220446049250313e-16,
+   "d_json": -0.005269262179801948,
+   "ok": true
+  },
+  {
+   "case": "rev C | 12.5 deg | 4.5 Hz",
+   "qty": "L_W",
+   "py": 0.9765390744771806,
+   "js": 0.9765390744771807,
+   "json": 0.977,
+   "d_py": 2.220446049250313e-16,
+   "d_json": -0.00047177637954887164,
+   "ok": true
+  },
+  {
+   "case": "rev C | 12.5 deg | 5.0 Hz",
+   "qty": "twist_root",
+   "py": 4.2072708718728915,
+   "js": 4.207270871872893,
+   "json": 4.2,
+   "d_py": 4.440892098500626e-16,
+   "d_json": 0.0017311599697364954,
+   "ok": true
+  },
+  {
+   "case": "rev C | 12.5 deg | 5.0 Hz",
+   "qty": "twist_mid",
+   "py": 14.3989966935762,
+   "js": 14.3989966935762,
+   "json": 14.4,
+   "d_py": 0.0,
+   "d_json": -6.967405720836872e-05,
+   "ok": true
+  },
+  {
+   "case": "rev C | 12.5 deg | 5.0 Hz",
+   "qty": "twist_tip",
+   "py": 10.088837070511541,
+   "js": 10.088837070511552,
+   "json": 10.1,
+   "d_py": 1.1102230246251565e-15,
+   "d_json": -0.0011052405434106571,
+   "ok": true
+  },
+  {
+   "case": "rev C | 12.5 deg | 5.0 Hz",
+   "qty": "L_W",
+   "py": 0.9575070906733291,
+   "js": 0.9575070906733286,
+   "json": 0.958,
+   "d_py": -4.440892098500626e-16,
+   "d_json": -0.0005145191301371144,
+   "ok": true
+  },
+  {
+   "case": "rev C | 14.0 deg | 4.5 Hz",
+   "qty": "twist_root",
+   "py": 4.292580862931162,
+   "js": 4.292580862931163,
+   "json": 4.3,
+   "d_py": 2.220446049250313e-16,
+   "d_json": -0.0017253807136830002,
+   "ok": true
+  },
+  {
+   "case": "rev C | 14.0 deg | 4.5 Hz",
+   "qty": "twist_mid",
+   "py": 13.223070502214098,
+   "js": 13.223070502214098,
+   "json": 13.2,
+   "d_py": 0.0,
+   "d_json": 0.0017477653192499165,
+   "ok": true
+  },
+  {
+   "case": "rev C | 14.0 deg | 4.5 Hz",
+   "qty": "twist_tip",
+   "py": 8.732058207767597,
+   "js": 8.732058207767603,
+   "json": 8.7,
+   "d_py": 6.661338147750939e-16,
+   "d_json": 0.0036848514675404953,
+   "ok": true
+  },
+  {
+   "case": "rev C | 14.0 deg | 4.5 Hz",
+   "qty": "L_W",
+   "py": 1.0814379592266172,
+   "js": 1.0814379592266175,
+   "json": 1.081,
+   "d_py": 2.220446049250313e-16,
+   "d_json": 0.0004051426703215455,
+   "ok": true
+  },
+  {
+   "case": "rev C | 14.0 deg | 5.0 Hz",
+   "qty": "twist_root",
+   "py": 4.471694248259708,
+   "js": 4.471694248259708,
+   "json": 4.5,
+   "d_py": 0.0,
+   "d_json": -0.006290167053398132,
+   "ok": true
+  },
+  {
+   "case": "rev C | 14.0 deg | 5.0 Hz",
+   "qty": "twist_mid",
+   "py": 14.532900158956961,
+   "js": 14.532900158956965,
+   "json": 14.5,
+   "d_py": 2.220446049250313e-16,
+   "d_json": 0.002268976479790741,
+   "ok": true
+  },
+  {
+   "case": "rev C | 14.0 deg | 5.0 Hz",
+   "qty": "twist_tip",
+   "py": 9.938275480361176,
+   "js": 9.93827548036118,
+   "json": 9.9,
+   "d_py": 4.440892098500626e-16,
+   "d_json": 0.003866210137492887,
+   "ok": true
+  },
+  {
+   "case": "rev C | 14.0 deg | 5.0 Hz",
+   "qty": "L_W",
+   "py": 1.059933574136312,
+   "js": 1.059933574136312,
+   "json": 1.06,
+   "d_py": 0.0,
+   "d_json": -6.266590913961423e-05,
+   "ok": true
+  },
+  {
+   "case": "analysis | 12.5 deg | 4.5 Hz",
+   "qty": "twist_root",
+   "py": 4.04247493742747,
+   "js": 4.042474937427469,
+   "json": 4.0,
+   "d_py": -2.220446049250313e-16,
+   "d_json": 0.010618734356867332,
+   "ok": true
+  },
+  {
+   "case": "analysis | 12.5 deg | 4.5 Hz",
+   "qty": "twist_mid",
+   "py": 13.132578990496333,
+   "js": 13.132578990496334,
+   "json": 13.1,
+   "d_py": 2.220446049250313e-16,
+   "d_json": 0.002486945839414778,
+   "ok": true
+  },
+  {
+   "case": "analysis | 12.5 deg | 4.5 Hz",
+   "qty": "twist_tip",
+   "py": 16.992449806379216,
+   "js": 16.99244980637922,
+   "json": 17.0,
+   "d_py": 2.220446049250313e-16,
+   "d_json": -0.00044412903651647184,
+   "ok": true
+  },
+  {
+   "case": "analysis | 12.5 deg | 4.5 Hz",
+   "qty": "L_W",
+   "py": 1.027229159948583,
+   "js": 1.0272291599485834,
+   "json": 1.027,
+   "d_py": 4.440892098500626e-16,
+   "d_json": 0.00022313529560236134,
+   "ok": true
+  },
+  {
+   "case": "analysis | 12.5 deg | 5.0 Hz",
+   "qty": "twist_root",
+   "py": 4.22511479091644,
+   "js": 4.22511479091644,
+   "json": 4.2,
+   "d_py": 0.0,
+   "d_json": 0.005979712122961889,
+   "ok": true
+  },
+  {
+   "case": "analysis | 12.5 deg | 5.0 Hz",
+   "qty": "twist_mid",
+   "py": 14.469265746156106,
+   "js": 14.469265746156108,
+   "json": 14.5,
+   "d_py": 2.220446049250313e-16,
+   "d_json": -0.0021196037133719425,
+   "ok": true
+  },
+  {
+   "case": "analysis | 12.5 deg | 5.0 Hz",
+   "qty": "twist_tip",
+   "py": 19.463964912283814,
+   "js": 19.463964912283824,
+   "json": 19.5,
+   "d_py": 4.440892098500626e-16,
+   "d_json": -0.0018479532162141155,
+   "ok": true
+  },
+  {
+   "case": "analysis | 12.5 deg | 5.0 Hz",
+   "qty": "L_W",
+   "py": 1.0315592462157062,
+   "js": 1.0315592462157057,
+   "json": 1.032,
+   "d_py": -4.440892098500626e-16,
+   "d_json": -0.00042708700028515345,
+   "ok": true
+  },
+  {
+   "case": "D ref 6 m/s +-30 14deg | 4.5 Hz | roots window",
+   "qty": "twist_root",
+   "js": 4.306224448906316,
+   "py": 4.306,
+   "d_py": 5.212468795079417e-05,
+   "ok": true
+  },
+  {
+   "case": "D ref 6 m/s +-30 14deg | 4.5 Hz | roots window",
+   "qty": "twist_mid",
+   "js": 22.596245106799493,
+   "py": 22.596,
+   "d_py": 1.0847353491438838e-05,
+   "ok": true
+  },
+  {
+   "case": "D ref 6 m/s +-30 14deg | 4.5 Hz | roots window",
+   "qty": "twist_tip",
+   "js": 1.4308673245360801,
+   "py": 1.431,
+   "d_py": -9.271520888887164e-05,
+   "ok": true
+  },
+  {
+   "case": "D ref 6 m/s +-30 14deg | 4.5 Hz | roots window",
+   "qty": "L_W",
+   "js": 1.0209189332925395,
+   "py": 1.0209,
+   "d_py": 1.854568766734843e-05,
+   "ok": true
+  },
+  {
+   "case": "D ref 6 m/s +-30 14deg | 4.5 Hz | roots tpu",
+   "qty": "twist_root",
+   "js": 5.550037857724041,
+   "py": 5.55,
+   "d_py": 6.821211538943217e-06,
+   "ok": true
+  },
+  {
+   "case": "D ref 6 m/s +-30 14deg | 4.5 Hz | roots tpu",
+   "qty": "twist_mid",
+   "js": 24.56064329866236,
+   "py": 24.561,
+   "d_py": -1.4523078768813313e-05,
+   "ok": true
+  },
+  {
+   "case": "D ref 6 m/s +-30 14deg | 4.5 Hz | roots tpu",
+   "qty": "twist_tip",
+   "js": 1.9125894303258737,
+   "py": 1.913,
+   "d_py": -0.00021462084376699941,
+   "ok": true
+  },
+  {
+   "case": "D ref 6 m/s +-30 14deg | 4.5 Hz | roots tpu",
+   "qty": "L_W",
+   "js": 0.9935987261825024,
+   "py": 0.9936,
+   "d_py": -1.2820224412068981e-06,
+   "ok": true
+  },
+  {
+   "case": "D ref 6 m/s +-30 14deg | 4.5 Hz | roots clamped",
+   "qty": "twist_root",
+   "js": 4.291772264383152,
+   "py": 4.292,
+   "d_py": -5.306048854802903e-05,
+   "ok": true
+  },
+  {
+   "case": "D ref 6 m/s +-30 14deg | 4.5 Hz | roots clamped",
+   "qty": "twist_mid",
+   "js": 22.17900515340664,
+   "py": 22.179,
+   "d_py": 2.3235522972342437e-07,
+   "ok": true
+  },
+  {
+   "case": "D ref 6 m/s +-30 14deg | 4.5 Hz | roots clamped",
+   "qty": "twist_tip",
+   "js": 1.3376733488472023,
+   "py": 1.338,
+   "d_py": -0.0002441338959624506,
+   "ok": true
+  },
+  {
+   "case": "D ref 6 m/s +-30 14deg | 4.5 Hz | roots clamped",
+   "qty": "L_W",
+   "js": 1.0200604468509866,
+   "py": 1.0201,
+   "d_py": -3.877379571937123e-05,
+   "ok": true
+  },
+  {
+   "case": "D ref 6 m/s +-30 14deg | 5.0 Hz | roots window",
+   "qty": "twist_root",
+   "js": 4.485936358112896,
+   "py": 4.486,
+   "d_py": -1.418677822184744e-05,
+   "ok": true
+  },
+  {
+   "case": "D ref 6 m/s +-30 14deg | 5.0 Hz | roots window",
+   "qty": "twist_mid",
+   "js": 24.763119980638262,
+   "py": 24.763,
+   "d_py": 4.8451576246666406e-06,
+   "ok": true
+  },
+  {
+   "case": "D ref 6 m/s +-30 14deg | 5.0 Hz | roots window",
+   "qty": "twist_tip",
+   "js": 1.6097377454172526,
+   "py": 1.61,
+   "d_py": -0.0001628910451848542,
+   "ok": true
+  },
+  {
+   "case": "D ref 6 m/s +-30 14deg | 5.0 Hz | roots window",
+   "qty": "L_W",
+   "js": 0.9981924602666205,
+   "py": 0.9982,
+   "d_py": -7.55332937241171e-06,
+   "ok": true
+  },
+  {
+   "case": "D ref 6 m/s +-30 14deg | 5.0 Hz | roots tpu",
+   "qty": "twist_root",
+   "js": 5.784597138720238,
+   "py": 5.785,
+   "d_py": -6.963894205058718e-05,
+   "ok": true
+  },
+  {
+   "case": "D ref 6 m/s +-30 14deg | 5.0 Hz | roots tpu",
+   "qty": "twist_mid",
+   "js": 26.856907389063785,
+   "py": 26.857,
+   "d_py": -3.4482978819028176e-06,
+   "ok": true
+  },
+  {
+   "case": "D ref 6 m/s +-30 14deg | 5.0 Hz | roots tpu",
+   "qty": "twist_tip",
+   "js": 2.1531137275265415,
+   "py": 2.153,
+   "d_py": 5.2822817715458825e-05,
+   "ok": true
+  },
+  {
+   "case": "D ref 6 m/s +-30 14deg | 5.0 Hz | roots tpu",
+   "qty": "L_W",
+   "js": 0.9755145727105637,
+   "py": 0.9755,
+   "d_py": 1.4938708932543676e-05,
+   "ok": true
+  },
+  {
+   "case": "D ref 6 m/s +-30 14deg | 5.0 Hz | roots clamped",
+   "qty": "twist_root",
+   "js": 4.470850180572984,
+   "py": 4.471,
+   "d_py": -3.350915388422582e-05,
+   "ok": true
+  },
+  {
+   "case": "D ref 6 m/s +-30 14deg | 5.0 Hz | roots clamped",
+   "qty": "twist_mid",
+   "js": 24.316020280065025,
+   "py": 24.316,
+   "d_py": 8.340214272539725e-07,
+   "ok": true
+  },
+  {
+   "case": "D ref 6 m/s +-30 14deg | 5.0 Hz | roots clamped",
+   "qty": "twist_tip",
+   "js": 1.5047050649136358,
+   "py": 1.505,
+   "d_py": -0.0001959701570525274,
+   "ok": true
+  },
+  {
+   "case": "D ref 6 m/s +-30 14deg | 5.0 Hz | roots clamped",
+   "qty": "L_W",
+   "js": 0.9966605899501775,
+   "py": 0.9967,
+   "d_py": -3.954053358334875e-05,
+   "ok": true
+  },
+  {
+   "case": "D cruise 12 m/s +-20 6deg | 3.5 Hz | roots window",
+   "qty": "twist_root",
+   "js": 3.973772604856849,
+   "py": 3.974,
+   "d_py": -5.722072047087412e-05,
+   "ok": true
+  },
+  {
+   "case": "D cruise 12 m/s +-20 6deg | 3.5 Hz | roots window",
+   "qty": "twist_mid",
+   "js": 12.207152102370136,
+   "py": 12.207,
+   "d_py": 1.2460258059787677e-05,
+   "ok": true
+  },
+  {
+   "case": "D cruise 12 m/s +-20 6deg | 3.5 Hz | roots window",
+   "qty": "twist_tip",
+   "js": 1.818364292423404,
+   "py": 1.818,
+   "d_py": 0.00020038087095919366,
+   "ok": true
+  },
+  {
+   "case": "D cruise 12 m/s +-20 6deg | 3.5 Hz | roots window",
+   "qty": "L_W",
+   "js": 1.3160079520602639,
+   "py": 1.316,
+   "d_py": 6.042598984734582e-06,
+   "ok": true
+  },
+  {
+   "case": "D cruise 12 m/s +-20 6deg | 3.5 Hz | roots tpu",
+   "qty": "twist_root",
+   "js": 4.620147287237011,
+   "py": 4.62,
+   "d_py": 3.188035433132619e-05,
+   "ok": true
+  },
+  {
+   "case": "D cruise 12 m/s +-20 6deg | 3.5 Hz | roots tpu",
+   "qty": "twist_mid",
+   "js": 12.700650028581522,
+   "py": 12.701,
+   "d_py": -2.755463494830135e-05,
+   "ok": true
+  },
+  {
+   "case": "D cruise 12 m/s +-20 6deg | 3.5 Hz | roots tpu",
+   "qty": "twist_tip",
+   "js": 2.374672543925821,
+   "py": 2.375,
+   "d_py": -0.00013787624175953805,
+   "ok": true
+  },
+  {
+   "case": "D cruise 12 m/s +-20 6deg | 3.5 Hz | roots tpu",
+   "qty": "L_W",
+   "js": 1.1652120111298514,
+   "py": 1.1652,
+   "d_py": 1.0308213054699422e-05,
+   "ok": true
+  },
+  {
+   "case": "D cruise 12 m/s +-20 6deg | 3.5 Hz | roots clamped",
+   "qty": "twist_root",
+   "js": 3.965468104283582,
+   "py": 3.965,
+   "d_py": 0.00011805908791484576,
+   "ok": true
+  },
+  {
+   "case": "D cruise 12 m/s +-20 6deg | 3.5 Hz | roots clamped",
+   "qty": "twist_mid",
+   "js": 12.099004925488051,
+   "py": 12.099,
+   "d_py": 4.0709877269229366e-07,
+   "ok": true
+  },
+  {
+   "case": "D cruise 12 m/s +-20 6deg | 3.5 Hz | roots clamped",
+   "qty": "twist_tip",
+   "js": 1.7076275943684769,
+   "py": 1.708,
+   "d_py": -0.0002180360840299267,
+   "ok": true
+  },
+  {
+   "case": "D cruise 12 m/s +-20 6deg | 3.5 Hz | roots clamped",
+   "qty": "L_W",
+   "js": 1.3253912641125272,
+   "py": 1.3254,
+   "d_py": -6.591132844957492e-06,
+   "ok": true
+  },
+  {
+   "case": "D first-flight 8 m/s +-30 8deg | 4.0 Hz | roots window",
+   "qty": "twist_root",
+   "js": 4.077157716287222,
+   "py": 4.077,
+   "d_py": 3.8684397160260175e-05,
+   "ok": true
+  },
+  {
+   "case": "D first-flight 8 m/s +-30 8deg | 4.0 Hz | roots window",
+   "qty": "twist_mid",
+   "js": 19.540030998777798,
+   "py": 19.54,
+   "d_py": 1.5864267042253744e-06,
+   "ok": true
+  },
+  {
+   "case": "D first-flight 8 m/s +-30 8deg | 4.0 Hz | roots window",
+   "qty": "twist_tip",
+   "js": 1.8290323649595581,
+   "py": 1.829,
+   "d_py": 1.7695439889608977e-05,
+   "ok": true
+  },
+  {
+   "case": "D first-flight 8 m/s +-30 8deg | 4.0 Hz | roots window",
+   "qty": "L_W",
+   "js": 1.0078062687444387,
+   "py": 1.0078,
+   "d_py": 6.2202266706279374e-06,
+   "ok": true
+  },
+  {
+   "case": "D first-flight 8 m/s +-30 8deg | 4.0 Hz | roots tpu",
+   "qty": "twist_root",
+   "js": 5.041287896340122,
+   "py": 5.041,
+   "d_py": 5.711095816729461e-05,
+   "ok": true
+  },
+  {
+   "case": "D first-flight 8 m/s +-30 8deg | 4.0 Hz | roots tpu",
+   "qty": "twist_mid",
+   "js": 20.755963741815236,
+   "py": 20.756,
+   "d_py": -1.7468772771644936e-06,
+   "ok": true
+  },
+  {
+   "case": "D first-flight 8 m/s +-30 8deg | 4.0 Hz | roots tpu",
+   "qty": "twist_tip",
+   "js": 2.4349575159778714,
+   "py": 2.435,
+   "d_py": -1.7447237013801242e-05,
+   "ok": true
+  },
+  {
+   "case": "D first-flight 8 m/s +-30 8deg | 4.0 Hz | roots tpu",
+   "qty": "L_W",
+   "js": 0.9393381757204678,
+   "py": 0.9393,
+   "d_py": 4.064273444881472e-05,
+   "ok": true
+  },
+  {
+   "case": "D first-flight 8 m/s +-30 8deg | 4.0 Hz | roots clamped",
+   "qty": "twist_root",
+   "js": 4.0654983672931335,
+   "py": 4.065,
+   "d_py": 0.0001225995801066304,
+   "ok": true
+  },
+  {
+   "case": "D first-flight 8 m/s +-30 8deg | 4.0 Hz | roots clamped",
+   "qty": "twist_mid",
+   "js": 19.278475379518568,
+   "py": 19.278,
+   "d_py": 2.4659172038976607e-05,
+   "ok": true
+  },
+  {
+   "case": "D first-flight 8 m/s +-30 8deg | 4.0 Hz | roots clamped",
+   "qty": "twist_tip",
+   "js": 1.7111781811170828,
+   "py": 1.711,
+   "d_py": 0.00010413858391733477,
+   "ok": true
+  },
+  {
+   "case": "D first-flight 8 m/s +-30 8deg | 4.0 Hz | roots clamped",
+   "qty": "L_W",
+   "js": 1.010506680457,
+   "py": 1.0105,
+   "d_py": 6.611041068804724e-06,
+   "ok": true
+  }
+ ],
+ "all_ok": true,
+ "max_rel_js_py": 1.1102230246251565e-15
+}

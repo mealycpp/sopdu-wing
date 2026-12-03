@@ -1,0 +1,133 @@
+{
+ "printed": {
+  "crank_web_A": 2.28,
+  "crank_web_B": 2.28,
+  "pushrod_A": 3.13,
+  "pushrod_B": 3.13,
+  "plate_front": 12.27,
+  "plate_aft": 11.04,
+  "motor_plate": 3.44,
+  "standoff_0": 0.81,
+  "standoff_1": 0.81,
+  "standoff_2": 0.81,
+  "standoff_3": 0.81,
+  "motor_tube_0": 0.38,
+  "motor_tube_1": 0.38,
+  "motor_tube_2": 0.38,
+  "gear_final_A": 11.59,
+  "gear_final_B": 8.73,
+  "compound_2": 11.11,
+  "compound_1": 4.28
+ },
+ "printed_total_g": 77.7,
+ "hardware": [
+  {
+   "item": "T-Motor AS2303 KV1500 long shaft",
+   "qty": 1,
+   "each_g": 17.0,
+   "total_g": 17.0,
+   "source": "vendor (T-Motor / ligpower page)"
+  },
+  {
+   "item": "Hobbywing Skywalker 20A V2 mini ESC (BEC 5 V 2 A)",
+   "qty": 1,
+   "each_g": 15.0,
+   "total_g": 15.0,
+   "source": "vendor (Hobbywing)"
+  },
+  {
+   "item": "12T m0.8 POM pinion, 3 mm bore (RS PRO 521-7231)",
+   "qty": 1,
+   "each_g": 0.5,
+   "total_g": 0.5,
+   "source": "ESTIMATE (vendor mass not listed); steel ServoCity 2303-0003-0012 = 6.8 g"
+  },
+  {
+   "item": "684ZZ 4x9x4 (crank stubs x4, pushrod eyes x2, compound-2 x2)",
+   "qty": 8,
+   "each_g": 0.7,
+   "total_g": 5.6,
+   "source": "NSK open 0.63 g + shields (estimate)"
+  },
+  {
+   "item": "MR63ZZ 3x6x2.5 (compound-1)",
+   "qty": 2,
+   "each_g": 0.25,
+   "total_g": 0.5,
+   "source": "NSK open 0.20 g + shields (estimate)"
+  },
+  {
+   "item": "crank pin, steel dowel 4 x 16",
+   "qty": 2,
+   "each_g": 1.58,
+   "total_g": 3.16,
+   "source": "computed, steel 7.85"
+  },
+  {
+   "item": "aft crank stub, steel dowel 4 x 10",
+   "qty": 2,
+   "each_g": 0.99,
+   "total_g": 1.98,
+   "source": "computed"
+  },
+  {
+   "item": "front crank stub, steel dowel 4 x 19",
+   "qty": 2,
+   "each_g": 1.87,
+   "total_g": 3.74,
+   "source": "computed"
+  },
+  {
+   "item": "compound-2 axle, 4 mm pultruded carbon rod x 42 (steel: 4.1 g)",
+   "qty": 1,
+   "each_g": 0.82,
+   "total_g": 0.82,
+   "source": "computed, CF 1.55"
+  },
+  {
+   "item": "compound-1 axle, 3 mm pultruded carbon rod x 42",
+   "qty": 1,
+   "each_g": 0.46,
+   "total_g": 0.46,
+   "source": "computed"
+  },
+  {
+   "item": "wing pivot pins, steel 3 x 42",
+   "qty": 2,
+   "each_g": 2.33,
+   "total_g": 4.66,
+   "source": "computed"
+  },
+  {
+   "item": "horn pins, 2 mm steel x 16 + clips",
+   "qty": 2,
+   "each_g": 0.44,
+   "total_g": 0.88,
+   "source": "computed"
+  },
+  {
+   "item": "frame bolts M2 x 40 aluminium + nut (x4), motor-cage M2 x 22 (x3), motor M2 x 5 (x4)",
+   "qty": 1,
+   "each_g": 3.0,
+   "total_g": 3.0,
+   "source": "ESTIMATE"
+  },
+  {
+   "item": "motor/ESC wiring, XT30",
+   "qty": 1,
+   "each_g": 3.0,
+   "total_g": 3.0,
+   "source": "ESTIMATE"
+  }
+ ],
+ "hardware_total_g": 60.3,
+ "drive_total_g": 138.0,
+ "battery": {
+  "item": "Tattu 450 mAh 3S 75C (long)",
+  "g": 45.0,
+  "source": "vendor (Gens Tattu)"
+ },
+ "wings_pair_g": 111.4,
+ "AUW_target_g": 350.0,
+ "remaining_for_body_tail_rx_servos_solar_g": 55.6
+}

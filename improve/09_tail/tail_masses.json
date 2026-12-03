@@ -1,0 +1,78 @@
+{
+ "items": [
+  {
+   "name": "tail half TPU x2",
+   "mass_g": 13.26,
+   "x_mm": 486.2,
+   "where": "tail"
+  },
+  {
+   "name": "ripstop x2",
+   "mass_g": 1.6,
+   "x_mm": 515.1,
+   "where": "tail"
+  },
+  {
+   "name": "1.0 rods x2 (6 per half)",
+   "mass_g": 2.58,
+   "x_mm": 502.4,
+   "where": "tail"
+  },
+  {
+   "name": "hinge tubes 4/2.5 x2",
+   "mass_g": 3.8,
+   "x_mm": 455.4,
+   "where": "tail"
+  },
+  {
+   "name": "hub PETG-CF",
+   "mass_g": 3.33,
+   "x_mm": 443.4,
+   "where": "tail"
+  },
+  {
+   "name": "horns x2",
+   "mass_g": 0.58,
+   "x_mm": 455.4,
+   "where": "tail"
+  },
+  {
+   "name": "boom 6/4 carbon 280 mm",
+   "mass_g": 6.83,
+   "x_mm": 310.2,
+   "where": "tail"
+  },
+  {
+   "name": "pushrods x2 (1.0 carbon + 0.8 wire ends)",
+   "mass_g": 1.21,
+   "x_mm": 300.0,
+   "where": "tail"
+  },
+  {
+   "name": "adhesive (CA/epoxy)",
+   "mass_g": 1.0,
+   "x_mm": 485.4,
+   "where": "tail"
+  },
+  {
+   "name": "2 x Emax ES9051 servo (in fuselage)",
+   "mass_g": 8.6,
+   "x_mm": 150.0,
+   "where": "fuselage"
+  }
+ ],
+ "tail_mass_g": 34.19,
+ "tail_x_mm": 438.9,
+ "tail_moment_gmm": 15006,
+ "wing_half_mass_g": 55.35,
+ "wing_x_mm": 49.9,
+ "rest_x_for_target_mm": -48.9,
+ "rest_x_for_fwd_limit_mm": -65.0,
+ "rest_x_for_aft_limit_mm": -31.4,
+ "rest_mass_g": 205.1,
+ "note": "rest = fuselage, battery, motor/gearbox, crank, electronics, servos (everything except the 2 wings and the tail group)",
+ "Iyy_kgm2": 0.007542063004421067,
+ "pitch_osc_deg_12ms": 0.5452064942677901,
+ "Mq_Nms": 0.06269905505850536,
+ "pitch_damping_tau_s": 0.12028989906440317
+}

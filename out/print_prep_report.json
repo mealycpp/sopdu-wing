@@ -1,0 +1,223 @@
+{
+ "P1": {
+  "size_xyz": [
+   196.03,
+   216.25,
+   5.6
+  ],
+  "fits_256": true,
+  "within_240": true,
+  "fabric_sheet_y_mm": 246.0,
+  "fabric_sheet_on_bed": true,
+  "watertight": true,
+  "translation": [
+   -11.61,
+   29.07,
+   -0.0
+  ],
+  "zmin_orig": 0.0,
+  "wrap_flap": {
+   "flap_w": 27.6,
+   "loop_len": 21.6,
+   "spar_od": 6.0,
+   "notches": 7,
+   "area_mm2": 2700.0
+  },
+  "template_mm": [
+   216.0,
+   246.0
+  ],
+  "page_ok": {
+   "210x297_sheet1": true,
+   "210x297_sheet2": true,
+   "216x279_sheet1": true,
+   "216x279_sheet2": true,
+   "216x279_sheet3": true,
+   "216x279_sheet4": true
+  },
+  "source": "STL",
+  "footprint_area_mm2": 34544.0,
+  "footprint_parts": 1,
+  "fabric_cut_area_mm2": 43369.0
+ },
+ "P2": {
+  "size_xyz": [
+   189.55,
+   209.45,
+   5.6
+  ],
+  "fits_256": true,
+  "within_240": true,
+  "fabric_sheet_y_mm": 239.2,
+  "fabric_sheet_on_bed": true,
+  "watertight": true,
+  "translation": [
+   -142.66,
+   32.48,
+   -0.0
+  ],
+  "zmin_orig": 0.0,
+  "wrap_flap": {
+   "flap_w": 27.6,
+   "loop_len": 21.6,
+   "spar_od": 6.0,
+   "notches": 7,
+   "area_mm2": 2815.0
+  },
+  "template_mm": [
+   209.5,
+   239.2
+  ],
+  "page_ok": {
+   "210x297_sheet1": true,
+   "210x297_sheet2": true,
+   "216x279_sheet1": true,
+   "216x279_sheet2": true,
+   "216x279_sheet3": true,
+   "216x279_sheet4": true
+  },
+  "source": "STL",
+  "footprint_area_mm2": 26847.0,
+  "footprint_parts": 1,
+  "fabric_cut_area_mm2": 34988.0
+ },
+ "P3": {
+  "size_xyz": [
+   177.57,
+   184.39,
+   5.4
+  ],
+  "fits_256": true,
+  "within_240": true,
+  "fabric_sheet_y_mm": 210.9,
+  "fabric_sheet_on_bed": true,
+  "watertight": true,
+  "translation": [
+   -271.41,
+   42.39,
+   -0.0
+  ],
+  "zmin_orig": 0.0,
+  "wrap_flap": {
+   "flap_w": 22.37,
+   "loop_len": 16.37,
+   "spar_od": 4.0,
+   "notches": 5,
+   "area_mm2": 2390.0
+  },
+  "template_mm": [
+   197.6,
+   210.9
+  ],
+  "page_ok": {
+   "210x297": true,
+   "216x279": true
+  },
+  "source": "STL",
+  "footprint_area_mm2": 22438.0,
+  "footprint_parts": 1,
+  "fabric_cut_area_mm2": 29545.0
+ },
+ "P4": {
+  "size_xyz": [
+   143.17,
+   145.77,
+   5.4
+  ],
+  "fits_256": true,
+  "within_240": true,
+  "fabric_sheet_y_mm": 172.3,
+  "fabric_sheet_on_bed": true,
+  "watertight": true,
+  "translation": [
+   -389.22,
+   61.7,
+   -0.0
+  ],
+  "zmin_orig": 0.0,
+  "fingers_found": 0,
+  "wrap_flap": {
+   "flap_w": 22.37,
+   "loop_len": 16.37,
+   "spar_od": 4.0,
+   "notches": 6,
+   "area_mm2": 1496.0
+  },
+  "template_mm": [
+   163.2,
+   172.3
+  ],
+  "page_ok": {
+   "210x297": true,
+   "216x279": true
+  },
+  "source": "STL",
+  "footprint_area_mm2": 12870.0,
+  "footprint_parts": 1,
+  "fabric_cut_area_mm2": 17853.0
+ },
+ "P1_L": {
+  "template_mm": [
+   216.0,
+   246.0
+  ],
+  "page_ok": {
+   "210x297_sheet1": true,
+   "210x297_sheet2": true,
+   "216x279_sheet1": true,
+   "216x279_sheet2": true,
+   "216x279_sheet3": true,
+   "216x279_sheet4": true
+  },
+  "source": "STL",
+  "footprint_area_mm2": 34544.0,
+  "footprint_parts": 1,
+  "fabric_cut_area_mm2": 43369.0
+ },
+ "P2_L": {
+  "template_mm": [
+   209.5,
+   239.2
+  ],
+  "page_ok": {
+   "210x297_sheet1": true,
+   "210x297_sheet2": true,
+   "216x279_sheet1": true,
+   "216x279_sheet2": true,
+   "216x279_sheet3": true,
+   "216x279_sheet4": true
+  },
+  "source": "STL",
+  "footprint_area_mm2": 26847.0,
+  "footprint_parts": 1,
+  "fabric_cut_area_mm2": 34988.0
+ },
+ "P3_L": {
+  "template_mm": [
+   197.6,
+   210.9
+  ],
+  "page_ok": {
+   "210x297": true,
+   "216x279": true
+  },
+  "source": "STL",
+  "footprint_area_mm2": 22438.0,
+  "footprint_parts": 1,
+  "fabric_cut_area_mm2": 29545.0
+ },
+ "P4_L": {
+  "template_mm": [
+   163.2,
+   172.3
+  ],
+  "page_ok": {
+   "210x297": true,
+   "216x279": true
+  },
+  "source": "STL",
+  "footprint_area_mm2": 12870.0,
+  "footprint_parts": 1,
+  "fabric_cut_area_mm2": 17853.0
+ }
+}

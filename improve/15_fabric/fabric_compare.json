@@ -1,0 +1,117 @@
+{
+ "A_fabric_half_m2": 0.1032,
+ "S_half_planform_m2": 0.0985,
+ "mean_dp_Pa": 17.4,
+ "V": 12.0,
+ "V_eff_max": 12.47,
+ "rows": [
+  {
+   "material": "Icarex PC31 (PU 2-side coated polyester)",
+   "gsm": 37.0,
+   "thickness_mm": 0.05,
+   "half_wing_fabric_g": 3.82,
+   "delta_vs_spec_g": 0.62,
+   "delta_AUW_both_wings_g": 1.24,
+   "K_m_per_s_Pa": 1.6000000000000001e-06,
+   "lift_loss_linear_pct": 0.008,
+   "lift_loss_quadratic_pct": 0.02,
+   "nozzle_gap_mm_layer3": 0.15
+  },
+  {
+   "material": "Polymax 42-Z seconds (coated polyester, US)",
+   "gsm": 42.0,
+   "thickness_mm": 0.06,
+   "half_wing_fabric_g": 4.34,
+   "delta_vs_spec_g": 1.14,
+   "delta_AUW_both_wings_g": 2.27,
+   "K_m_per_s_Pa": null,
+   "lift_loss_linear_pct": null,
+   "lift_loss_quadratic_pct": null,
+   "nozzle_gap_mm_layer3": 0.14
+  },
+  {
+   "material": "RBTR 0.75 oz MEMBRANE 10 ripstop nylon (calendered)",
+   "gsm": 25.4,
+   "thickness_mm": 0.04,
+   "half_wing_fabric_g": 2.62,
+   "delta_vs_spec_g": -0.58,
+   "delta_AUW_both_wings_g": -1.15,
+   "K_m_per_s_Pa": 0.00017881600000000002,
+   "lift_loss_linear_pct": 0.858,
+   "lift_loss_quadratic_pct": 2.212,
+   "nozzle_gap_mm_layer3": 0.16
+  },
+  {
+   "material": "RBTR 0.56 oz MEMBRANE 7 ripstop nylon",
+   "gsm": 19.0,
+   "thickness_mm": 0.03,
+   "half_wing_fabric_g": 1.96,
+   "delta_vs_spec_g": -1.24,
+   "delta_AUW_both_wings_g": -2.48,
+   "K_m_per_s_Pa": 0.0022880319999999997,
+   "lift_loss_linear_pct": 10.982,
+   "lift_loss_quadratic_pct": 28.301,
+   "nozzle_gap_mm_layer3": 0.17
+  },
+  {
+   "material": "Kite spinnaker nylon 0.75 oz (Norlon-75 class)",
+   "gsm": 47.5,
+   "thickness_mm": 0.05,
+   "half_wing_fabric_g": 4.9,
+   "delta_vs_spec_g": 1.7,
+   "delta_AUW_both_wings_g": 3.4,
+   "K_m_per_s_Pa": 0.00018288,
+   "lift_loss_linear_pct": 0.878,
+   "lift_loss_quadratic_pct": 2.262,
+   "nozzle_gap_mm_layer3": 0.15
+  },
+  {
+   "material": "DCF CT1E.08 0.51 oz (Dyneema composite)",
+   "gsm": 17.3,
+   "thickness_mm": 0.04,
+   "half_wing_fabric_g": 1.79,
+   "delta_vs_spec_g": -1.41,
+   "delta_AUW_both_wings_g": -2.83,
+   "K_m_per_s_Pa": 0.0,
+   "lift_loss_linear_pct": 0.0,
+   "lift_loss_quadratic_pct": 0.0,
+   "nozzle_gap_mm_layer3": 0.16
+  },
+  {
+   "material": "Mylar/PET film 12 um (48 ga)",
+   "gsm": 16.7,
+   "thickness_mm": 0.012,
+   "half_wing_fabric_g": 1.72,
+   "delta_vs_spec_g": -1.48,
+   "delta_AUW_both_wings_g": -2.96,
+   "K_m_per_s_Pa": 0.0,
+   "lift_loss_linear_pct": 0.0,
+   "lift_loss_quadratic_pct": 0.0,
+   "nozzle_gap_mm_layer3": 0.188
+  },
+  {
+   "material": "Tulle (40-60 gsm, 1 mm holes) + 12 um PET film",
+   "gsm": 66.7,
+   "thickness_mm": 0.26,
+   "half_wing_fabric_g": 7.39,
+   "delta_vs_spec_g": 4.19,
+   "delta_AUW_both_wings_g": 8.37,
+   "K_m_per_s_Pa": 0.0,
+   "lift_loss_linear_pct": 0.0,
+   "lift_loss_quadratic_pct": 0.0,
+   "nozzle_gap_mm_layer3": -0.06
+  }
+ ],
+ "sag_mm_vs_Et_N_per_m": {
+  "5000": 1.71,
+  "10000": 1.36,
+  "20000": 1.08,
+  "42000": 0.84,
+  "100000": 0.63
+ },
+ "bond_demand": {
+  "tension_N_per_mm": 0.035,
+  "shear_MPa_on_2p1mm_vein": 0.0167,
+  "literature_peel_N_per_mm_tulle_PLA_LohPei": 1.37
+ }
+}

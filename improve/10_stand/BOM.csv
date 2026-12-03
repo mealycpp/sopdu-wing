@@ -1,0 +1,23 @@
+item,qty,part,source / part no.,verified spec (source),note
+1,1,Load cell 10 kg straight bar (TAL220) - LIFT axis,SparkFun SEN-13329,"80x12.7x12.7 mm, M4+M5 holes, $12.95 (sparkfun.com); 1.0+-0.15 mV/V, creep 0.05%FS/3 min, safe overload 120%FS (TAL220 datasheet)",horizontal; senses z
+2,1,Load cell 5 kg straight bar (TAL220B) - THRUST axis,SparkFun SEN-14729,"55x12.7x12.7 mm, M5 holes, $15.50 (sparkfun.com); 1.0+-0.1 mV/V, creep 0.1%FS/3 min, safe overload 120%FS (TAL220B datasheet)",vertical; senses x
+3,2,HX711 24-bit load-cell ADC,Adafruit 5974,"RATE slide switch H = 80 SPS; ch A gain 64/128; 3.3 V logic OK (learn.adafruit.com)",one per cell; set RATE to H
+4,1,Raspberry Pi Pico (RP2040),Raspberry Pi SC0915,,Arduino-Pico core (earlephilhower)
+5,1,Gear motor 19.2:1 312 rpm with encoder,goBILDA 5203-2402-0019,"12 V: 312 rpm, 24.3 kg-cm stall, 9.2 A stall, 537.7 counts/rev at output, 437 g; 36 mm gearbox, 8 mm REX shaft, 3.3-5 V encoder (gobilda.com)",run from 6S LiPo through closed-loop duty limit (see REPORT)
+6,1,Hub 8 mm REX bore,goBILDA 1309-0016-4008 Sonic Hub,"32 mm OD, 16 mm pattern, 14 g (gobilda.com)",crank disk has both 16 mm patterns drilled
+7,1,Motor driver 13 A,Cytron MD10C (Rev 2.0),"5-30 V, 13 A cont, 20 kHz PWM, 3.3 V logic, sign-magnitude (cytron.io)",PWM GP14 / DIR GP15
+8,1,Power monitor 36 V 15 A,Adafruit INA260 (4226),"2 mOhm integrated shunt, I2C, 36 V (adafruit.com)",between battery and MD10C
+9,1,Digital airspeed sensor,Matek ASPD-4525,"TE 4525DO-DS5AI001DP, 1 psi, I2C, 4-5.5 V supply (mateksys.com)",wind/car tests only; needs item 10
+10,1,I2C level shifter (BSS138),Adafruit 757,,pitot at 5 V on a 3.3 V bus
+11,1,Hall switch (open drain) + 6x2 mm N52 disc magnet,e.g. US5881 / DRV5032,,crank index; magnet in crank_disk pocket
+12,1,6S LiPo 2-5 Ah (22.2 V) + XT60 + 15 A fuse,generic,,battery (not a PSU): the driver regenerates on the upstroke
+13,1,2020 aluminium extrusion 300 mm (bench) / 500 mm braced (car),generic,"2020 Ix ~0.7 cm^4: 300 mm cantilever with ~0.93 kg on top -> ~38 Hz; 500 mm -> ~18 Hz (too low, brace it)",tap-test >= 25 Hz
+14,4,M5 T-nut + M5x10 / M5x16,generic,,mast cap to 2020
+15,6,M5x16 (or M4x16 for the TAL220 M4 end) + washers,generic,,load-cell mounting (slots fit either)
+16,2,3 mm steel dowel pin x 24 mm,generic,,wing hinge pins (ream rails to light press)
+17,2,M2 threaded pushrod ~75 mm + 4 ball links (4.8 mm ball) + 2 M3 ball studs,generic RC linkage,,c-c 85.0 mm; trim length to centre the stroke
+18,1,M5x25 (trunnion) + M4x16 (incidence lock) + 2 M3x16 (clamps) + 4 M3x10 set screws (overload stops) + 3 mm x 20 lock pin,generic,,
+19,2,6/4 mm carbon tube 400 mm + 15 mm brass rod (trim to 22.9 g),generic,,inertia-matched dummy wings: clamp+slug 29.5 g at r 377.5 mm
+20,1,Digital angle gauge,generic,,incidence (set on the spar / root rib)
+21,1,Pitot-static tube + silicone tubing,generic (e.g. supplied with item 9),,0.3 m lateral of the hinge at wing height
+22,-,Printed: hinge_frame / crank_disk / cradle_saddle / bracket_lift_thrust / mast_cap / dummy_mass_clamp x2,stl/*.stl,"PETG-CF 100% infill, 0.2 mm, ~330 g total",see REPORT print table

@@ -1,0 +1,202 @@
+{
+ "bar_mm": 305.0,
+ "kerf_mm": 1.0,
+ "min_usable_offcut_mm": 30.0,
+ "n_rods_per_wing": 21,
+ "rod_total_mm": 3563.1,
+ "bars_per_wing": 15,
+ "bars_per_bird": 30,
+ "lower_bound_bars": 15,
+ "plan": [
+  {
+   "bar": 1,
+   "pieces": [
+    {
+     "rod": "P1-v62",
+     "cut_mm": 214.0
+    }
+   ],
+   "offcut_mm": 90.0,
+   "offcut_usable": true
+  },
+  {
+   "bar": 2,
+   "pieces": [
+    {
+     "rod": "P1-v84",
+     "cut_mm": 213.3
+    }
+   ],
+   "offcut_mm": 90.7,
+   "offcut_usable": true
+  },
+  {
+   "bar": 3,
+   "pieces": [
+    {
+     "rod": "P1-v106",
+     "cut_mm": 212.5
+    }
+   ],
+   "offcut_mm": 91.5,
+   "offcut_usable": true
+  },
+  {
+   "bar": 4,
+   "pieces": [
+    {
+     "rod": "P1-v128",
+     "cut_mm": 211.5
+    }
+   ],
+   "offcut_mm": 92.5,
+   "offcut_usable": true
+  },
+  {
+   "bar": 5,
+   "pieces": [
+    {
+     "rod": "P1-v150",
+     "cut_mm": 209.5
+    }
+   ],
+   "offcut_mm": 94.5,
+   "offcut_usable": true
+  },
+  {
+   "bar": 6,
+   "pieces": [
+    {
+     "rod": "P1-v172",
+     "cut_mm": 207.6
+    }
+   ],
+   "offcut_mm": 96.4,
+   "offcut_usable": true
+  },
+  {
+   "bar": 7,
+   "pieces": [
+    {
+     "rod": "P2-v194",
+     "cut_mm": 205.7
+    }
+   ],
+   "offcut_mm": 98.3,
+   "offcut_usable": true
+  },
+  {
+   "bar": 8,
+   "pieces": [
+    {
+     "rod": "P2-v216",
+     "cut_mm": 202.3
+    }
+   ],
+   "offcut_mm": 101.7,
+   "offcut_usable": true
+  },
+  {
+   "bar": 9,
+   "pieces": [
+    {
+     "rod": "P2-v238",
+     "cut_mm": 199.0
+    }
+   ],
+   "offcut_mm": 105.0,
+   "offcut_usable": true
+  },
+  {
+   "bar": 10,
+   "pieces": [
+    {
+     "rod": "P2-v260",
+     "cut_mm": 195.6
+    },
+    {
+     "rod": "P4-lead",
+     "cut_mm": 43.8
+    }
+   ],
+   "offcut_mm": 63.6,
+   "offcut_usable": true
+  },
+  {
+   "bar": 11,
+   "pieces": [
+    {
+     "rod": "P1-v40",
+     "cut_mm": 191.8
+    },
+    {
+     "rod": "P4-g3",
+     "cut_mm": 76.6
+    }
+   ],
+   "offcut_mm": 34.6,
+   "offcut_usable": true
+  },
+  {
+   "bar": 12,
+   "pieces": [
+    {
+     "rod": "P2-v282",
+     "cut_mm": 190.5
+    },
+    {
+     "rod": "P4-g2",
+     "cut_mm": 102.7
+    }
+   ],
+   "offcut_mm": 9.8,
+   "offcut_usable": false
+  },
+  {
+   "bar": 13,
+   "pieces": [
+    {
+     "rod": "P3-v326",
+     "cut_mm": 184.0
+    },
+    {
+     "rod": "P1-v18",
+     "cut_mm": 106.9
+    }
+   ],
+   "offcut_mm": 12.1,
+   "offcut_usable": false
+  },
+  {
+   "bar": 14,
+   "pieces": [
+    {
+     "rod": "P3-v370",
+     "cut_mm": 171.1
+    },
+    {
+     "rod": "P4-g1",
+     "cut_mm": 126.5
+    }
+   ],
+   "offcut_mm": 5.4,
+   "offcut_usable": false
+  },
+  {
+   "bar": 15,
+   "pieces": [
+    {
+     "rod": "P3-v414",
+     "cut_mm": 157.3
+    },
+    {
+     "rod": "P4-v458",
+     "cut_mm": 140.9
+    }
+   ],
+   "offcut_mm": 4.8,
+   "offcut_usable": false
+  }
+ ],
+ "note": "left wing = same cut list (mirror parts use identical rods). Lower bound = number of rods longer than (305-1)/2."
+}

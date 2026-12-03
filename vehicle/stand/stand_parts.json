@@ -1,0 +1,133 @@
+{
+ "parts": {
+  "hinge_frame": {
+   "watertight": true,
+   "volume_cm3": 86.14,
+   "mass_g_PETG_CF_100pct": 112.0,
+   "bounds": [
+    [
+     -35.98,
+     -49.08,
+     -35.98
+    ],
+    [
+     35.98,
+     49.08,
+     95.0
+    ]
+   ]
+  },
+  "crank_disk": {
+   "watertight": true,
+   "volume_cm3": 6.04,
+   "mass_g_PETG_CF_100pct": 7.8,
+   "bounds": [
+    [
+     -20.0,
+     -3.0,
+     -20.0
+    ],
+    [
+     20.0,
+     3.0,
+     20.0
+    ]
+   ]
+  },
+  "cradle_saddle": {
+   "watertight": true,
+   "volume_cm3": 101.76,
+   "mass_g_PETG_CF_100pct": 132.3,
+   "bounds": [
+    [
+     -45.0,
+     -46.0,
+     -80.0
+    ],
+    [
+     45.0,
+     30.0,
+     37.0
+    ]
+   ]
+  },
+  "bracket_lift_thrust": {
+   "watertight": true,
+   "volume_cm3": 21.71,
+   "mass_g_PETG_CF_100pct": 28.2,
+   "bounds": [
+    [
+     -40.0,
+     -12.0,
+     -133.7
+    ],
+    [
+     15.0,
+     20.0,
+     -64.0
+    ]
+   ]
+  },
+  "mast_cap": {
+   "watertight": true,
+   "volume_cm3": 45.1,
+   "mass_g_PETG_CF_100pct": 58.6,
+   "bounds": [
+    [
+     -40.0,
+     -20.0,
+     -175.7
+    ],
+    [
+     60.0,
+     22.0,
+     -134.7
+    ]
+   ]
+  },
+  "dummy_mass_clamp": {
+   "watertight": true,
+   "volume_cm3": 5.06,
+   "mass_g_PETG_CF_100pct": 6.6,
+   "bounds": [
+    [
+     -12.0,
+     -11.0,
+     -11.0
+    ],
+    [
+     12.0,
+     11.0,
+     14.0
+    ]
+   ]
+  }
+ },
+ "crank_pins": {
+  "20": {
+   "r": 5.47,
+   "theta_deg": 0
+  },
+  "25": {
+   "r": 6.76,
+   "theta_deg": 120
+  },
+  "30": {
+   "r": 8.0,
+   "theta_deg": 240
+  }
+ },
+ "frame": " (all parts, mm): origin on the crank axis.  x = forward (into the wind, +thrust),\ny = left->right span (right wing +y), z = up.  Crank axis = y axis.  Wing hinge pins along x at\n(0, +-22, 85).  Pushrod eyes (root-fitting horn, wing X = -16) at (0, +-6, 85).\n\nLoad path (top -> bottom):  root fittings -> HINGE_FRAME (+ motor, crank) -> trunnions on CRADLE_SADDLE\n-> thrust cell (TAL220B 5 kg, vertic",
+ "key": {
+  "ZP": 85.0,
+  "YP": 40.085,
+  "T_TOP": -53.0,
+  "T_BOT": -108.0,
+  "L_TOP": -122.0,
+  "L_BOT": -134.7,
+  "L_X": [
+   -35.0,
+   45.0
+  ]
+ }
+}

@@ -1,0 +1,289 @@
+{
+ "I_W": 9.0,
+ "battery": "3S450",
+ "gps": true,
+ "AUW_g": 345.7,
+ "cg_mm": [
+  21.4,
+  0.1,
+  -27.2
+ ],
+ "xcg_target": 25.0,
+ "battery_x": -124.0,
+ "battery_x_unclamped": -96.5,
+ "groups": {
+  "wing": 94.0,
+  "drive": 89.7,
+  "body": 43.9,
+  "tail": 38.1,
+  "avionics": 25.6,
+  "power": 50.5,
+  "solar": 1.0,
+  "misc": 3.0
+ },
+ "Iyy_kgm2_pointmass": 0.00836,
+ "wing_source": "out/revD_wing_interface.json (2026-12-02 23:59, preliminary (rev D panels generated; docs/coupons pending))",
+ "rows": [
+  {
+   "group": "wing",
+   "item": "wing R: half-wing + root fitting (PA6-CF) + rib",
+   "g": 46.98,
+   "x": 51.6,
+   "y": 251.4,
+   "z": -10.3,
+   "source": "out/revD_wing_interface.json (2026-12-02 23:59, preliminary (rev D panels generated; docs/coupons pending))"
+  },
+  {
+   "group": "wing",
+   "item": "wing L: half-wing + root fitting (PA6-CF) + rib",
+   "g": 46.98,
+   "x": 51.6,
+   "y": -251.4,
+   "z": -10.3,
+   "source": "out/revD_wing_interface.json (2026-12-02 23:59, preliminary (rev D panels generated; docs/coupons pending))"
+  },
+  {
+   "group": "drive",
+   "item": "flapping drive (printed 48.7 g + motor + bearings/pins, ex ESC)",
+   "g": 86.67,
+   "x": -16.0,
+   "y": 0.2,
+   "z": -46.9,
+   "source": "vehicle/drive/mass_revD.json + STL centroids"
+  },
+  {
+   "group": "drive",
+   "item": "ESC 12 A BLHeli_S (neck avionics shelf)",
+   "g": 3.0,
+   "x": -115.0,
+   "y": 0.0,
+   "z": -17.0,
+   "source": "17_power source; counted in the 89.7 g drive"
+  },
+  {
+   "group": "body",
+   "item": "body_chassis",
+   "g": 25.05,
+   "x": -42.2,
+   "y": -0.0,
+   "z": -35.7,
+   "source": "STL volume x petg_cf"
+  },
+  {
+   "group": "body",
+   "item": "body_canopy",
+   "g": 3.71,
+   "x": -10.4,
+   "y": -0.0,
+   "z": 1.4,
+   "source": "STL volume x petg"
+  },
+  {
+   "group": "body",
+   "item": "body_head",
+   "g": 2.55,
+   "x": -178.7,
+   "y": 0.0,
+   "z": -21.7,
+   "source": "STL volume x petg"
+  },
+  {
+   "group": "body",
+   "item": "body_tailcone",
+   "g": 3.52,
+   "x": 101.9,
+   "y": -0.0,
+   "z": -18.1,
+   "source": "STL volume x petg"
+  },
+  {
+   "group": "body",
+   "item": "drive_mount_front_i09",
+   "g": 2.84,
+   "x": -34.9,
+   "y": 3.9,
+   "z": -69.6,
+   "source": "STL volume x petg_cf"
+  },
+  {
+   "group": "body",
+   "item": "drive_mount_aft_i09",
+   "g": 2.75,
+   "x": 8.0,
+   "y": 3.0,
+   "z": -74.7,
+   "source": "STL volume x petg_cf"
+  },
+  {
+   "group": "body",
+   "item": "covering film Oralight 43 g/m2 (0.057 m2)",
+   "g": 2.44,
+   "x": -30.0,
+   "y": 0.0,
+   "z": -40.0,
+   "source": "43 g/m2 x printed-shell area (08 assumption)"
+  },
+  {
+   "group": "body",
+   "item": "mount bonding (epoxy) + 6 x M2 self-tap",
+   "g": 1.0,
+   "x": -10.0,
+   "y": 0.0,
+   "z": -70.0,
+   "source": "estimate"
+  },
+  {
+   "group": "tail",
+   "item": "tail half TPU x2",
+   "g": 13.26,
+   "x": 486.2,
+   "y": 0.0,
+   "z": 6.0,
+   "source": "improve/09_tail tail_masses.json"
+  },
+  {
+   "group": "tail",
+   "item": "ripstop x2",
+   "g": 1.6,
+   "x": 515.1,
+   "y": 0.0,
+   "z": 6.0,
+   "source": "improve/09_tail tail_masses.json"
+  },
+  {
+   "group": "tail",
+   "item": "1.0 rods x2 (6 per half)",
+   "g": 2.58,
+   "x": 502.4,
+   "y": 0.0,
+   "z": 6.0,
+   "source": "improve/09_tail tail_masses.json"
+  },
+  {
+   "group": "tail",
+   "item": "hinge tubes 4/2.5 x2",
+   "g": 3.8,
+   "x": 455.4,
+   "y": 0.0,
+   "z": 6.0,
+   "source": "improve/09_tail tail_masses.json"
+  },
+  {
+   "group": "tail",
+   "item": "hub PETG-CF",
+   "g": 3.33,
+   "x": 443.4,
+   "y": 0.0,
+   "z": 6.0,
+   "source": "improve/09_tail tail_masses.json"
+  },
+  {
+   "group": "tail",
+   "item": "horns x2",
+   "g": 0.58,
+   "x": 455.4,
+   "y": 0.0,
+   "z": 6.0,
+   "source": "improve/09_tail tail_masses.json"
+  },
+  {
+   "group": "tail",
+   "item": "adhesive (CA/epoxy)",
+   "g": 1.0,
+   "x": 485.4,
+   "y": 0.0,
+   "z": 6.0,
+   "source": "improve/09_tail tail_masses.json"
+  },
+  {
+   "group": "tail",
+   "item": "boom 6/4 pultruded CF x 424 mm (socket x 28 -> hub)",
+   "g": 10.34,
+   "x": 239.8,
+   "y": 0.0,
+   "z": -12.0,
+   "source": "computed 1.55 g/cc"
+  },
+  {
+   "group": "tail",
+   "item": "tail pushrods 2 x 1.0 CF x 540 + 0.8 wire ends",
+   "g": 1.61,
+   "x": 190.0,
+   "y": 0.0,
+   "z": -12.0,
+   "source": "computed"
+  },
+  {
+   "group": "avionics",
+   "item": "2 x Emax ES9051 tail servos (av deck)",
+   "g": 8.6,
+   "x": -75.0,
+   "y": 0.0,
+   "z": -50.0,
+   "source": "09 (4.3 g each)"
+  },
+  {
+   "group": "avionics",
+   "item": "flight controller Matek F411-WSE (neck shelf)",
+   "g": 8.5,
+   "x": -135.0,
+   "y": 0.0,
+   "z": -17.0,
+   "source": "17_power (vendor)"
+  },
+  {
+   "group": "avionics",
+   "item": "receiver ExpressLRS EP2 + antenna (neck shelf)",
+   "g": 1.0,
+   "x": -120.0,
+   "y": 0.0,
+   "z": -15.0,
+   "source": "17_power (vendor)"
+  },
+  {
+   "group": "power",
+   "item": "XT30 pair + battery/power leads + servo/signal leads",
+   "g": 5.5,
+   "x": -100.0,
+   "y": 0.0,
+   "z": -40.0,
+   "source": "17_power (1.0 vendor + 4.5 estimate)"
+  },
+  {
+   "group": "solar",
+   "item": "P1 solar harness (2 x 0.2 mm2 pairs via the fitting slots) + JST-PH (cells optional, D8)",
+   "g": 1.0,
+   "x": -20.0,
+   "y": 0.0,
+   "z": -30.0,
+   "source": "estimate"
+  },
+  {
+   "group": "misc",
+   "item": "Dual Lock, zip ties, glue, battery strap",
+   "g": 3.0,
+   "x": -60.0,
+   "y": 0.0,
+   "z": -50.0,
+   "source": "17_power estimate"
+  },
+  {
+   "group": "avionics",
+   "item": "GPS + compass Matek M10Q-5883 (optional, in the head)",
+   "g": 7.5,
+   "x": -190.0,
+   "y": 0.0,
+   "z": -12.0,
+   "source": "17_power (vendor)"
+  },
+  {
+   "group": "power",
+   "item": "LiPo Tattu 450 mAh 3S 75C long (07 vendor) on the neck tray",
+   "g": 45.0,
+   "x": -124.0,
+   "y": 0.0,
+   "z": -37.0,
+   "source": "position solved for CG 25.0 mm (tray range -150..-124)"
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "compound_1": {
+  "footprint_mm": [
+   46.4,
+   46.4
+  ],
+  "height_mm": 18.5,
+  "first_layer_mm2": 607.7,
+  "fits_240": true,
+  "note": "100% infill (or 6 walls + 60% gyroid), 0.12-0.16 layer, hardened 0.4 nozzle, PAHT-CF dried; big gear web on the bed; ream bores"
+ },
+ "compound_2": {
+  "footprint_mm": [
+   43.6,
+   43.6
+  ],
+  "height_mm": 29.0,
+  "first_layer_mm2": 622.7,
+  "fits_240": true,
+  "note": "100% infill (or 6 walls + 60% gyroid), 0.12-0.16 layer, hardened 0.4 nozzle, PAHT-CF dried; big gear web on the bed; ream bores"
+ },
+ "crank_web_A": {
+  "footprint_mm": [
+   24.7,
+   24.7
+  ],
+  "height_mm": 12.0,
+  "first_layer_mm2": 444.0,
+  "fits_240": true,
+  "note": "web on the bed, 100% infill, PAHT-CF"
+ },
+ "crank_web_B": {
+  "footprint_mm": [
+   24.7,
+   24.7
+  ],
+  "height_mm": 12.0,
+  "first_layer_mm2": 444.0,
+  "fits_240": true,
+  "note": "web on the bed, 100% infill, PAHT-CF"
+ },
+ "gear_final_A": {
+  "footprint_mm": [
+   52.5,
+   52.5
+  ],
+  "height_mm": 12.0,
+  "first_layer_mm2": 1156.6,
+  "fits_240": true,
+  "note": "100% infill (or 6 walls + 60% gyroid), 0.12-0.16 layer, hardened 0.4 nozzle, PAHT-CF dried 80 C 8-12 h; ream bores"
+ },
+ "gear_final_B": {
+  "footprint_mm": [
+   52.4,
+   52.4
+  ],
+  "height_mm": 12.0,
+  "first_layer_mm2": 1156.6,
+  "fits_240": true,
+  "note": "100% infill (or 6 walls + 60% gyroid), 0.12-0.16 layer, hardened 0.4 nozzle, PAHT-CF dried 80 C 8-12 h; ream bores"
+ },
+ "motor_plate": {
+  "footprint_mm": [
+   42.0,
+   42.0
+  ],
+  "height_mm": 2.5,
+  "first_layer_mm2": 1299.8,
+  "fits_240": true,
+  "note": "flat, PAHT-CF, 4 walls 40% gyroid"
+ },
+ "motor_tube_0": {
+  "footprint_mm": [
+   5.2,
+   5.2
+  ],
+  "height_mm": 18.0,
+  "first_layer_mm2": 17.1,
+  "fits_240": true,
+  "note": "upright, PETG-CF"
+ },
+ "motor_tube_1": {
+  "footprint_mm": [
+   5.2,
+   5.2
+  ],
+  "height_mm": 18.0,
+  "first_layer_mm2": 17.1,
+  "fits_240": true,
+  "note": "upright, PETG-CF"
+ },
+ "motor_tube_2": {
+  "footprint_mm": [
+   5.2,
+   5.2
+  ],
+  "height_mm": 18.0,
+  "first_layer_mm2": 17.1,
+  "fits_240": true,
+  "note": "upright, PETG-CF"
+ },
+ "plate_aft": {
+  "footprint_mm": [
+   106.0,
+   94.8
+  ],
+  "height_mm": 13.8,
+  "first_layer_mm2": 3779.2,
+  "fits_240": true,
+  "note": "4 walls, 40% gyroid, 0.2 layer, PAHT-CF; outer face on the bed"
+ },
+ "plate_front": {
+  "footprint_mm": [
+   106.0,
+   94.8
+  ],
+  "height_mm": 17.8,
+  "first_layer_mm2": 3937.5,
+  "fits_240": true,
+  "note": "4 walls, 40% gyroid, 0.2 layer, PAHT-CF; outer face on the bed"
+ },
+ "pushrod_A": {
+  "footprint_mm": [
+   60.5,
+   14.8
+  ],
+  "height_mm": 13.0,
+  "first_layer_mm2": 259.0,
+  "fits_240": true,
+  "note": "on edge, 100% infill, PAHT-CF; ream the 9.05 seat and the 2.1 pin hole"
+ },
+ "pushrod_B": {
+  "footprint_mm": [
+   60.5,
+   14.8
+  ],
+  "height_mm": 13.0,
+  "first_layer_mm2": 259.0,
+  "fits_240": true,
+  "note": "on edge, 100% infill, PAHT-CF; ream the 9.05 seat and the 2.1 pin hole"
+ },
+ "standoff_0": {
+  "footprint_mm": [
+   5.2,
+   5.2
+  ],
+  "height_mm": 38.0,
+  "first_layer_mm2": 17.1,
+  "fits_240": true,
+  "note": "upright, PETG-CF, 3 walls"
+ },
+ "standoff_1": {
+  "footprint_mm": [
+   5.2,
+   5.2
+  ],
+  "height_mm": 38.0,
+  "first_layer_mm2": 17.1,
+  "fits_240": true,
+  "note": "upright, PETG-CF, 3 walls"
+ },
+ "standoff_2": {
+  "footprint_mm": [
+   5.2,
+   5.2
+  ],
+  "height_mm": 38.0,
+  "first_layer_mm2": 17.1,
+  "fits_240": true,
+  "note": "upright, PETG-CF, 3 walls"
+ },
+ "standoff_3": {
+  "footprint_mm": [
+   5.2,
+   5.2
+  ],
+  "height_mm": 38.0,
+  "first_layer_mm2": 17.1,
+  "fits_240": true,
+  "note": "upright, PETG-CF, 3 walls"
+ }
+}

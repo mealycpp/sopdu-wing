@@ -1,0 +1,263 @@
+{
+ "collar_1": {
+  "mass_g": 0.308,
+  "mass_before_g": 0.299,
+  "volume_mm3": 237.11,
+  "watertight": true,
+  "bodies": 1,
+  "bbox_min": [
+   174.5,
+   -4.17,
+   -1.0
+  ],
+  "bbox_max": [
+   181.884,
+   12.0,
+   8.569
+  ],
+  "pegs": [
+   {
+    "x": 179.002,
+    "y": 6.0,
+    "d": 1.6,
+    "shank_top_z": 1.65,
+    "barb_d": 1.85,
+    "tip_z": 2.15
+   },
+   {
+    "x": 179.884,
+    "y": 9.5,
+    "d": 1.6,
+    "shank_top_z": 1.65,
+    "barb_d": 1.85,
+    "tip_z": 2.15
+   }
+  ],
+  "print": "profile flat, inboard X face on bed, X up; pegs horizontal with drop section (flat side down); no supports"
+ },
+ "collar_2": {
+  "mass_g": 0.273,
+  "mass_before_g": 0.285,
+  "volume_mm3": 210.16,
+  "watertight": true,
+  "bodies": 1,
+  "bbox_min": [
+   312.0,
+   -3.17,
+   -1.0
+  ],
+  "bbox_max": [
+   318.0,
+   12.0,
+   7.569
+  ],
+  "pegs": [
+   {
+    "x": 314.002,
+    "y": 6.0,
+    "d": 1.6,
+    "shank_top_z": 1.65,
+    "barb_d": 1.85,
+    "tip_z": 2.15
+   },
+   {
+    "x": 314.884,
+    "y": 9.5,
+    "d": 1.6,
+    "shank_top_z": 1.65,
+    "barb_d": 1.85,
+    "tip_z": 2.15
+   }
+  ],
+  "print": "profile flat, inboard X face on bed, X up; pegs horizontal with drop section (flat side down); no supports"
+ },
+ "collar_3": {
+  "mass_g": 0.295,
+  "mass_before_g": 0.285,
+  "volume_mm3": 226.62,
+  "watertight": true,
+  "bodies": 1,
+  "bbox_min": [
+   444.5,
+   -3.17,
+   -1.0
+  ],
+  "bbox_max": [
+   451.884,
+   12.0,
+   7.569
+  ],
+  "pegs": [
+   {
+    "x": 449.002,
+    "y": 6.0,
+    "d": 1.6,
+    "shank_top_z": 1.65,
+    "barb_d": 1.85,
+    "tip_z": 2.15
+   },
+   {
+    "x": 449.884,
+    "y": 9.5,
+    "d": 1.6,
+    "shank_top_z": 1.65,
+    "barb_d": 1.85,
+    "tip_z": 2.15
+   }
+  ],
+  "print": "profile flat, inboard X face on bed, X up; pegs horizontal with drop section (flat side down); no supports"
+ },
+ "collars_all": {
+  "mass_g": 0.876,
+  "mass_before_g": 0.869,
+  "volume_mm3": 673.89,
+  "watertight": true,
+  "bodies": 3,
+  "bbox_min": [
+   174.5,
+   -4.17,
+   -1.0
+  ],
+  "bbox_max": [
+   451.884,
+   12.0,
+   8.569
+  ]
+ },
+ "spar_tip_plug": {
+  "mass_g": 0.064,
+  "mass_before_g": 0.059,
+  "volume_mm3": 49.61,
+  "watertight": true,
+  "bodies": 1,
+  "bbox_min": [
+   547.0,
+   -2.5,
+   1.901
+  ],
+  "bbox_max": [
+   553.923,
+   2.5,
+   6.899
+  ],
+  "print": "standing on the 3.0 flat, shank up (brim)"
+ },
+ "root_fitting": {
+  "mass_g": 6.194,
+  "mass_before_g": 6.95,
+  "volume_mm3": 4764.9,
+  "watertight": true,
+  "bodies": 1,
+  "bbox_min": [
+   -18.596,
+   -5.0,
+   -1.597
+  ],
+  "bbox_max": [
+   39.999,
+   5.0,
+   10.4
+  ],
+  "volfrac_target": 0.6,
+  "volfrac_final_design_region": 0.641,
+  "max_vm_MPa": {
+   "downstroke (+M, lift up)": 19.458,
+   "upstroke (-M, load down)": 19.458
+  },
+  "max_vm_excl_contact_ring_MPa": {
+   "downstroke (+M, lift up)": 19.458,
+   "upstroke (-M, load down)": 19.458
+  },
+  "p99_9_vm_MPa": {
+   "downstroke (+M, lift up)": 14.91,
+   "upstroke (-M, load down)": 14.909
+  },
+  "max_disp_mm": {
+   "downstroke (+M, lift up)": 0.7631,
+   "upstroke (-M, load down)": 0.7631
+  },
+  "thin_material_area_mm2": 0.072,
+  "allow_MPa": 20.0,
+  "volfrac_iterations": [
+   {
+    "vf_target": 0.4,
+    "vf_final": 0.428,
+    "max_vm_excl_contact_ring": 35.09
+   },
+   {
+    "vf_target": 0.45,
+    "vf_final": 0.478,
+    "max_vm_excl_contact_ring": 30.25
+   },
+   {
+    "vf_target": 0.5,
+    "vf_final": 0.543,
+    "max_vm_excl_contact_ring": 27.33
+   },
+   {
+    "vf_target": 0.55,
+    "vf_final": 0.584,
+    "max_vm_excl_contact_ring": 23.64
+   },
+   {
+    "vf_target": 0.6,
+    "vf_final": 0.641,
+    "max_vm_excl_contact_ring": 19.46
+   }
+  ],
+  "loads": {
+   "M_root_Nmm": 3100.0,
+   "V_aero_N": 10.0,
+   "F_centripetal_N": 3.0,
+   "pushrod_reaction_N": 193.8,
+   "pin_bearing_MPa": 6.37,
+   "eye_bearing_MPa": 9.69
+  },
+  "print": "lying on the Y=-5 face (profile X-Z on the bed); socket teardrop points +Y; no supports; 100% infill"
+ },
+ "root_rib": {
+  "mass_g": 4.414,
+  "mass_before_g": 5.829,
+  "volume_mm3": 3395.5,
+  "watertight": true,
+  "bodies": 1,
+  "bbox_min": [
+   40.0,
+   -4.794,
+   -1.25
+  ],
+  "bbox_max": [
+   43.6,
+   210.0,
+   9.239
+  ],
+  "volfrac_target": 0.3,
+  "volfrac_final_design_region": 0.316,
+  "max_vm_MPa": {
+   "downstroke (+Z)": 1.804,
+   "upstroke (-Z)": 1.804
+  },
+  "max_vm_excl_contact_ring_MPa": {
+   "downstroke (+Z)": 1.804,
+   "upstroke (-Z)": 1.804
+  },
+  "p99_9_vm_MPa": {
+   "downstroke (+Z)": 1.375,
+   "upstroke (-Z)": 1.375
+  },
+  "max_disp_mm": {
+   "downstroke (+Z)": 1.5453,
+   "upstroke (-Z)": 1.5453
+  },
+  "thin_material_area_mm2": 0.552,
+  "allow_MPa": 20.0,
+  "print": "standing on the inboard X=40 face (profile Y-Z on the bed); no supports",
+  "loads": {
+   "p_Pa": 148,
+   "tributary_mm": 11.0,
+   "inertia_m_s2": 21.5,
+   "pretension_out_of_plane_bound_MPa": 98.8,
+   "at_y": 7.0
+  }
+ }
+}

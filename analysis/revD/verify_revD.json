@@ -1,0 +1,243 @@
+{
+ "fails": [],
+ "results": {
+  "watertight_all_stl": {
+   "ok": true,
+   "n": 50,
+   "not_watertight": []
+  },
+  "mirrors_L_equals_mirror_R": {
+   "ok": true,
+   "detail": {
+    "P1": {
+     "bounds_mirror": true,
+     "sym_diff_mm2": 35.68
+    },
+    "P2": {
+     "bounds_mirror": true,
+     "sym_diff_mm2": 36.78
+    },
+    "P3": {
+     "bounds_mirror": true,
+     "sym_diff_mm2": 36.47
+    },
+    "P4": {
+     "bounds_mirror": true,
+     "sym_diff_mm2": 38.91
+    },
+    "collar_1": {
+     "bounds_mirror": true,
+     "sym_diff_mm2": 0.0
+    },
+    "collar_2": {
+     "bounds_mirror": true,
+     "sym_diff_mm2": 0.0
+    },
+    "collar_3": {
+     "bounds_mirror": true,
+     "sym_diff_mm2": 0.0
+    },
+    "root_fitting": {
+     "bounds_mirror": true,
+     "sym_diff_mm2": 0.0
+    },
+    "root_rib": {
+     "bounds_mirror": true,
+     "sym_diff_mm2": 0.01
+    },
+    "spar_tip_plug": {
+     "bounds_mirror": true,
+     "sym_diff_mm2": 0.0
+    }
+   },
+   "note": "panels differ only by the \"Pn R\" / \"Pn L\" tags (Z 0..0.8)"
+  },
+  "bed_fit": {
+   "ok": true,
+   "off_bed": [],
+   "fabric_sheet_y_mm": {
+    "P1": 246.0,
+    "P2": 239.2,
+    "P3": 210.9,
+    "P4": 172.3
+   }
+  },
+  "pauses_and_3mf": {
+   "ok": true,
+   "panels": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true
+   },
+   "n_3mf": 8
+  },
+  "channels_and_windows": {
+   "ok": true,
+   "detail": {
+    "P1": {
+     "void_err": 0.0,
+     "floor_err": 0.0,
+     "roof_err": 0.0,
+     "windows_closed_mm2": 0.0,
+     "n_windows": 6,
+     "rod_roots_in_bosses": true
+    },
+    "P2": {
+     "void_err": 0.0,
+     "floor_err": 0.0,
+     "roof_err": 0.0,
+     "windows_closed_mm2": 0.0,
+     "n_windows": 5,
+     "rod_roots_in_bosses": true
+    },
+    "P3": {
+     "void_err": 0.0,
+     "floor_err": 0.0,
+     "roof_err": 0.0,
+     "windows_closed_mm2": 0.0,
+     "n_windows": 3,
+     "rod_roots_in_bosses": true
+    },
+    "P4": {
+     "void_err": 0.0,
+     "floor_err": 0.0,
+     "roof_err": 0.0,
+     "windows_closed_mm2": 0.0,
+     "n_windows": 5,
+     "rod_roots_in_bosses": true
+    }
+   }
+  },
+  "interferences": {
+   "ok": true,
+   "pairs": {
+    "P1 x P2": 18.94,
+    "P1 x collar_1": 0.43,
+    "P2 x P3": 17.37,
+    "P2 x collar_1": 0.43,
+    "P2 x collar_2": 0.43,
+    "P3 x P4": 16.17,
+    "P3 x collar_2": 0.43,
+    "P3 x collar_3": 0.43,
+    "P4 x collar_3": 0.43
+   },
+   "note": "expected: shingle overlap pads (both modelled at Z 0..0.8) and collar pegs in the 1.5 holes (0.05 mm press)"
+  },
+  "masses": {
+   "ok": true,
+   "recomputed_half_wing_g": 46.98,
+   "interface": 46.98,
+   "validation": 46.99,
+   "parts": {
+    "P1": 7.54,
+    "P2": 4.29,
+    "P3": 2.41,
+    "P4": 2.65,
+    "root_fitting": 5.19,
+    "root_rib": 3.7,
+    "collar_1": 0.31,
+    "collar_2": 0.27,
+    "collar_3": 0.29,
+    "spar_tip_plug": 0.06
+   },
+   "rods": 4.34,
+   "spar64": 7.19,
+   "spar42": 3.35,
+   "fabric": 3.91
+  },
+  "thin_features_panels": {
+   "ok": true,
+   "max_island_below_one_line_mm2": {
+    "P1": 0.302,
+    "P2": 0.223,
+    "P3": 0.017,
+    "P4": 0.257
+   },
+   "note": "largest single island narrower than one 0.45 line; saddle lip tips and bore-tangent slivers are expected below ~0.6 mm2"
+  },
+  "emboss_tags_clear": {
+   "ok": true,
+   "detail": {
+    "P1": {
+     "spot": [
+      149.3,
+      120.0
+     ],
+     "overlap_veins_mm2": 0.0
+    },
+    "P2": {
+     "spot": [
+      285.2,
+      55.0
+     ],
+     "overlap_veins_mm2": 0.0
+    },
+    "P3": {
+     "spot": [
+      362.2,
+      55.0
+     ],
+     "overlap_veins_mm2": 0.0
+    },
+    "P4": {
+     "spot": [
+      486.6,
+      55.0
+     ],
+     "overlap_veins_mm2": 0.0
+    }
+   }
+  },
+  "gull_tip": {
+   "ok": true,
+   "envelope_violation_mm": 0.0,
+   "first_mode_Hz_with_air": 29.91,
+   "criterion_Hz": 12.0,
+   "tip_stop_gap": 0.22,
+   "rods": [
+    [
+     "P4-v458",
+     140.9
+    ],
+    [
+     "P4-g1",
+     126.5
+    ],
+    [
+     "P4-g2",
+     102.7
+    ],
+    [
+     "P4-g3",
+     76.6
+    ],
+    [
+     "P4-lead",
+     43.8
+    ]
+   ]
+  },
+  "rods_cut_plan": {
+   "ok": true,
+   "n_rods": 21,
+   "bars": 15
+  },
+  "spar_scarf_collars": {
+   "ok": true,
+   "last_P2_boss_end": 284.43,
+   "collar2_x": 315.0,
+   "bore_axis_dev": 0.157
+  },
+  "sim_validation": {
+   "ok": true,
+   "max_rel_js_py": 1.1102230246251565e-15,
+   "n_rows": 72
+  },
+  "coupons": {
+   "ok": true,
+   "n": 10,
+   "total_print_min": 86.0
+  }
+ }
+}

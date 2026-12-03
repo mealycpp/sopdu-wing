@@ -1,0 +1,103 @@
+{
+ "tile": {
+  "size_mm": 31.25,
+  "area_cm2": 9.765625,
+  "P_W": 0.20436885344681102,
+  "Imp_A": 0.35492460642981677,
+  "Vmp": 0.577,
+  "mass_g": 0.4455253734436865,
+  "W_per_g_bare": 0.4587142857142857
+ },
+ "cell_area_cm2": 153.435424949238,
+ "n_tiles": {
+  "wing_each": 12,
+  "body": 4,
+  "tail": 8,
+  "total": 36
+ },
+ "strings": {
+  "n": 3,
+  "tiles_each": 12,
+  "Vmp": 6.9239999999999995,
+  "Voc": 8.208,
+  "Imp": 0.35492460642981677
+ },
+ "P_stc_W": 7.357278724085197,
+ "loss_chain": {
+  "encaps": 0.96,
+  "mismatch": 0.96,
+  "diode": 0.9566724436741768,
+  "mppt": 0.97,
+  "conv": 0.92,
+  "batt": 0.95
+ },
+ "chain_product": 0.7474616195771231,
+ "sun": {
+  "Jun 21": {
+   "G_peak": 1019.7111804838911,
+   "P_spread_peak": 5.035859354915822,
+   "P_fold_peak": 1.678619784971941,
+   "P_fly_peak": 5.352419207981613,
+   "E_spread_Wh": 41.73386192521326,
+   "E_fold_Wh": 13.911287308404424,
+   "recharge_h_spread_at_peak": 0.764119831155277,
+   "recharge_h_fold_at_peak": 2.2923594934658307,
+   "packs_per_day_spread": 10.845598213413007,
+   "packs_per_day_fold": 3.6151994044710034
+  },
+  "Mar 20": {
+   "G_peak": 812.1143723197699,
+   "P_spread_peak": 4.103353036768156,
+   "P_fold_peak": 1.3677843455893852,
+   "P_fly_peak": 4.262752678086318,
+   "E_spread_Wh": 28.736780104466728,
+   "E_fold_Wh": 9.578926701488907,
+   "recharge_h_spread_at_peak": 0.9377696643500911,
+   "recharge_h_fold_at_peak": 2.8133089930502737,
+   "packs_per_day_spread": 7.467978197626487,
+   "packs_per_day_fold": 2.489326065875495
+  },
+  "Dec 21": {
+   "G_peak": 464.2117271641308,
+   "P_spread_peak": 2.434326428607253,
+   "P_fold_peak": 0.8114421428690843,
+   "P_fly_peak": 2.4366269710454205,
+   "E_spread_Wh": 13.682463709677279,
+   "E_fold_Wh": 4.560821236559093,
+   "recharge_h_spread_at_peak": 1.580724735507863,
+   "recharge_h_fold_at_peak": 4.742174206523589,
+   "packs_per_day_spread": 3.5557338122861943,
+   "packs_per_day_fold": 1.1852446040953981
+  }
+ },
+ "flight": {
+  "P_aero": 14.0,
+  "eta_drivetrain": 0.557175,
+  "P_elec": 27.12675550769507,
+  "range": [
+   21.5,
+   33.611111111111114
+  ],
+  "pack": {
+   "name": "Tattu 2S 650 mAh 75C",
+   "Wh": 4.8100000000000005,
+   "mass_g": 43.0
+  },
+  "E_usable_Wh": 3.8480000000000008,
+  "t_flight_min": 8.511154234221124,
+  "t_flight_range_min": [
+   6.869157024793389,
+   10.738604651162794
+  ]
+ },
+ "mass": {
+  "C60 tiles (bare, 7 g/cell pro rata)": 16.038913443972714,
+  "top film 50 um PET/ETFE + adhesive (~0.10 kg/m2)": 3.515625,
+  "interconnect ribbon + solder (36 x 2 x 10 mm Cu 0.1x2)": 1.7902399999999998,
+  "string wiring AWG30 (3 x 2 x 0.4 m, ~0.5 g/m) + 3 Schottky": 1.5000000000000002,
+  "BQ25798 charger PCB ~20x25 mm w/ 2.2 uH inductor": 3.0
+ },
+ "m_add_g": 25.844778443972714,
+ "mass_penalty_W_elec": 2.8338858489928884,
+ "net_solar_in_flight_noon_Jun_W": 2.518533358988724
+}

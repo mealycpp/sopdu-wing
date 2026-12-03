@@ -1,0 +1,870 @@
+{
+ "baseline_vs_shared": {
+  "P1": {
+   "vol_copy": 7375.47,
+   "vol_shared": 7375.47,
+   "symdiff_mm3": 0.0
+  },
+  "P2": {
+   "vol_copy": 4359.28,
+   "vol_shared": 4359.28,
+   "symdiff_mm3": 0.0
+  },
+  "P3": {
+   "vol_copy": 2499.16,
+   "vol_shared": 2499.16,
+   "symdiff_mm3": 0.0
+  },
+  "P4": {
+   "vol_copy": 3461.0,
+   "vol_shared": 3461.0,
+   "symdiff_mm3": 0.0
+  }
+ },
+ "baseline": {
+  "panels": {
+   "P1": {
+    "mass_g": 8.924,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.0,
+    "removed_vs_baseline_mm3": 0.0,
+    "hw_interference_mm3": {
+     "collar_1": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 8,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     1.277,
+     1.28
+    ],
+    "fits_240": true
+   },
+   "P2": {
+    "mass_g": 5.275,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.0,
+    "removed_vs_baseline_mm3": 0.0,
+    "hw_interference_mm3": {
+     "collar_1": 0.426,
+     "collar_2": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 5,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     1.277,
+     1.28
+    ],
+    "fits_240": true
+   },
+   "P3": {
+    "mass_g": 3.024,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.0,
+    "removed_vs_baseline_mm3": 0.0,
+    "hw_interference_mm3": {
+     "collar_2": 0.426,
+     "collar_3": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 3,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     2.277,
+     2.278
+    ],
+    "fits_240": true
+   },
+   "P4": {
+    "mass_g": 4.188,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.0,
+    "removed_vs_baseline_mm3": 0.0,
+    "hw_interference_mm3": {
+     "collar_3": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 1,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     2.277,
+     2.278
+    ],
+    "fits_240": true
+   }
+  },
+  "total_g": 21.411,
+  "neighbour_overlap": {
+   "P1xP2": {
+    "vol_mm3": 21.5,
+    "zmax": 0.8
+   },
+   "P2xP3": {
+    "vol_mm3": 18.6,
+    "zmax": 0.8
+   },
+   "P3xP4": {
+    "vol_mm3": 18.9,
+    "zmax": 0.8
+   }
+  },
+  "saved_g": 0.0
+ },
+ "m_rim_joint": {
+  "panels": {
+   "P1": {
+    "mass_g": 8.837,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.0075,
+    "removed_vs_baseline_mm3": 72.0,
+    "hw_interference_mm3": {
+     "collar_1": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 8,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     1.277,
+     1.28
+    ],
+    "fits_240": true
+   },
+   "P2": {
+    "mass_g": 5.108,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.009,
+    "removed_vs_baseline_mm3": 137.4,
+    "hw_interference_mm3": {
+     "collar_1": 0.426,
+     "collar_2": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 5,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     1.277,
+     1.28
+    ],
+    "fits_240": true
+   },
+   "P3": {
+    "mass_g": 2.886,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.0142,
+    "removed_vs_baseline_mm3": 114.2,
+    "hw_interference_mm3": {
+     "collar_2": 0.426,
+     "collar_3": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 3,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     2.277,
+     2.278
+    ],
+    "fits_240": true
+   },
+   "P4": {
+    "mass_g": 4.126,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.005,
+    "removed_vs_baseline_mm3": 51.2,
+    "hw_interference_mm3": {
+     "collar_3": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 1,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     2.277,
+     2.278
+    ],
+    "fits_240": true
+   }
+  },
+  "total_g": 20.957,
+  "neighbour_overlap": {
+   "P1xP2": {
+    "vol_mm3": 19.5,
+    "zmax": 0.8
+   },
+   "P2xP3": {
+    "vol_mm3": 17.9,
+    "zmax": 0.8
+   },
+   "P3xP4": {
+    "vol_mm3": 16.6,
+    "zmax": 0.8
+   }
+  },
+  "saved_g": 0.454
+ },
+ "m_rim_free": {
+  "panels": {
+   "P1": {
+    "mass_g": 8.872,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.0,
+    "removed_vs_baseline_mm3": 43.0,
+    "hw_interference_mm3": {
+     "collar_1": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 8,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     1.277,
+     1.28
+    ],
+    "fits_240": true
+   },
+   "P2": {
+    "mass_g": 5.238,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.0002,
+    "removed_vs_baseline_mm3": 30.1,
+    "hw_interference_mm3": {
+     "collar_1": 0.426,
+     "collar_2": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 5,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     1.277,
+     1.28
+    ],
+    "fits_240": true
+   },
+   "P3": {
+    "mass_g": 2.987,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.0,
+    "removed_vs_baseline_mm3": 30.7,
+    "hw_interference_mm3": {
+     "collar_2": 0.426,
+     "collar_3": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 3,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     2.277,
+     2.278
+    ],
+    "fits_240": true
+   },
+   "P4": {
+    "mass_g": 3.807,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.0395,
+    "removed_vs_baseline_mm3": 314.9,
+    "hw_interference_mm3": {
+     "collar_3": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 1,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     2.277,
+     2.278
+    ],
+    "fits_240": true
+   }
+  },
+  "total_g": 20.904,
+  "neighbour_overlap": {
+   "P1xP2": {
+    "vol_mm3": 20.3,
+    "zmax": 0.8
+   },
+   "P2xP3": {
+    "vol_mm3": 17.4,
+    "zmax": 0.8
+   },
+   "P3xP4": {
+    "vol_mm3": 18.6,
+    "zmax": 0.8
+   }
+  },
+  "saved_g": 0.507
+ },
+ "m_le": {
+  "panels": {
+   "P1": {
+    "mass_g": 8.796,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.0025,
+    "removed_vs_baseline_mm3": 105.9,
+    "hw_interference_mm3": {
+     "collar_1": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 8,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     1.277,
+     1.28
+    ],
+    "fits_240": true
+   },
+   "P2": {
+    "mass_g": 5.146,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.002,
+    "removed_vs_baseline_mm3": 106.2,
+    "hw_interference_mm3": {
+     "collar_1": 0.426,
+     "collar_2": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 5,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     1.277,
+     1.28
+    ],
+    "fits_240": true
+   },
+   "P3": {
+    "mass_g": 2.889,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.0025,
+    "removed_vs_baseline_mm3": 112.0,
+    "hw_interference_mm3": {
+     "collar_2": 0.426,
+     "collar_3": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 3,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     2.277,
+     2.278
+    ],
+    "fits_240": true
+   },
+   "P4": {
+    "mass_g": 4.188,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.0,
+    "removed_vs_baseline_mm3": 0.0,
+    "hw_interference_mm3": {
+     "collar_3": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 1,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     2.277,
+     2.278
+    ],
+    "fits_240": true
+   }
+  },
+  "total_g": 21.019,
+  "neighbour_overlap": {
+   "P1xP2": {
+    "vol_mm3": 20.5,
+    "zmax": 0.8
+   },
+   "P2xP3": {
+    "vol_mm3": 17.7,
+    "zmax": 0.8
+   },
+   "P3xP4": {
+    "vol_mm3": 18.1,
+    "zmax": 0.8
+   }
+  },
+  "saved_g": 0.392
+ },
+ "m_solar": {
+  "panels": {
+   "P1": {
+    "mass_g": 8.554,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.3284,
+    "removed_vs_baseline_mm3": 306.1,
+    "hw_interference_mm3": {
+     "collar_1": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 8,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     1.277,
+     1.28
+    ],
+    "fits_240": true
+   },
+   "P2": {
+    "mass_g": 5.275,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.0,
+    "removed_vs_baseline_mm3": 0.0,
+    "hw_interference_mm3": {
+     "collar_1": 0.426,
+     "collar_2": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 5,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     1.277,
+     1.28
+    ],
+    "fits_240": true
+   },
+   "P3": {
+    "mass_g": 3.024,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.0,
+    "removed_vs_baseline_mm3": 0.0,
+    "hw_interference_mm3": {
+     "collar_2": 0.426,
+     "collar_3": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 3,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     2.277,
+     2.278
+    ],
+    "fits_240": true
+   },
+   "P4": {
+    "mass_g": 4.188,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.0,
+    "removed_vs_baseline_mm3": 0.0,
+    "hw_interference_mm3": {
+     "collar_3": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 1,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     2.277,
+     2.278
+    ],
+    "fits_240": true
+   }
+  },
+  "total_g": 21.041,
+  "neighbour_overlap": {
+   "P1xP2": {
+    "vol_mm3": 21.5,
+    "zmax": 0.8
+   },
+   "P2xP3": {
+    "vol_mm3": 18.6,
+    "zmax": 0.8
+   },
+   "P3xP4": {
+    "vol_mm3": 18.9,
+    "zmax": 0.8
+   }
+  },
+  "saved_g": 0.37
+ },
+ "m_barbs": {
+  "panels": {
+   "P1": {
+    "mass_g": 8.924,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.0,
+    "removed_vs_baseline_mm3": 0.0,
+    "hw_interference_mm3": {
+     "collar_1": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 8,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     1.277,
+     1.28
+    ],
+    "fits_240": true
+   },
+   "P2": {
+    "mass_g": 5.275,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.0,
+    "removed_vs_baseline_mm3": 0.0,
+    "hw_interference_mm3": {
+     "collar_1": 0.426,
+     "collar_2": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 5,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     1.277,
+     1.28
+    ],
+    "fits_240": true
+   },
+   "P3": {
+    "mass_g": 3.024,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.0,
+    "removed_vs_baseline_mm3": 0.0,
+    "hw_interference_mm3": {
+     "collar_2": 0.426,
+     "collar_3": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 3,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     2.277,
+     2.278
+    ],
+    "fits_240": true
+   },
+   "P4": {
+    "mass_g": 4.0,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.0924,
+    "removed_vs_baseline_mm3": 155.1,
+    "hw_interference_mm3": {
+     "collar_3": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 1,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     2.277,
+     2.278
+    ],
+    "fits_240": true
+   }
+  },
+  "total_g": 21.223,
+  "neighbour_overlap": {
+   "P1xP2": {
+    "vol_mm3": 21.5,
+    "zmax": 0.8
+   },
+   "P2xP3": {
+    "vol_mm3": 18.6,
+    "zmax": 0.8
+   },
+   "P3xP4": {
+    "vol_mm3": 18.9,
+    "zmax": 0.8
+   }
+  },
+  "saved_g": 0.188
+ },
+ "m_stub": {
+  "panels": {
+   "P1": {
+    "mass_g": 8.838,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 1.5773,
+    "removed_vs_baseline_mm3": 73.3,
+    "hw_interference_mm3": {
+     "collar_1": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 8,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     1.277,
+     1.28
+    ],
+    "fits_240": true
+   },
+   "P2": {
+    "mass_g": 5.227,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 2.1099,
+    "removed_vs_baseline_mm3": 41.8,
+    "hw_interference_mm3": {
+     "collar_1": 0.426,
+     "collar_2": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 5,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     1.277,
+     1.28
+    ],
+    "fits_240": true
+   },
+   "P3": {
+    "mass_g": 2.996,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 1.1907,
+    "removed_vs_baseline_mm3": 24.5,
+    "hw_interference_mm3": {
+     "collar_2": 0.426,
+     "collar_3": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 3,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     2.277,
+     2.278
+    ],
+    "fits_240": true
+   },
+   "P4": {
+    "mass_g": 4.178,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.1371,
+    "removed_vs_baseline_mm3": 8.0,
+    "hw_interference_mm3": {
+     "collar_3": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 1,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     2.277,
+     2.278
+    ],
+    "fits_240": true
+   }
+  },
+  "total_g": 21.238,
+  "neighbour_overlap": {
+   "P1xP2": {
+    "vol_mm3": 21.5,
+    "zmax": 0.8
+   },
+   "P2xP3": {
+    "vol_mm3": 18.6,
+    "zmax": 0.8
+   },
+   "P3xP4": {
+    "vol_mm3": 18.9,
+    "zmax": 0.8
+   }
+  },
+  "saved_g": 0.173
+ },
+ "rec": {
+  "panels": {
+   "P1": {
+    "mass_g": 8.252,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 1.817,
+    "removed_vs_baseline_mm3": 557.4,
+    "hw_interference_mm3": {
+     "collar_1": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 8,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     1.277,
+     1.28
+    ],
+    "fits_240": true
+   },
+   "P2": {
+    "mass_g": 4.932,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 2.1049,
+    "removed_vs_baseline_mm3": 285.6,
+    "hw_interference_mm3": {
+     "collar_1": 0.426,
+     "collar_2": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 5,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     1.277,
+     1.28
+    ],
+    "fits_240": true
+   },
+   "P3": {
+    "mass_g": 2.722,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 1.2004,
+    "removed_vs_baseline_mm3": 251.0,
+    "hw_interference_mm3": {
+     "collar_2": 0.426,
+     "collar_3": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 3,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     2.277,
+     2.278
+    ],
+    "fits_240": true
+   },
+   "P4": {
+    "mass_g": 4.116,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.1421,
+    "removed_vs_baseline_mm3": 59.2,
+    "hw_interference_mm3": {
+     "collar_3": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 1,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     2.277,
+     2.278
+    ],
+    "fits_240": true
+   }
+  },
+  "total_g": 20.022,
+  "neighbour_overlap": {
+   "P1xP2": {
+    "vol_mm3": 18.9,
+    "zmax": 0.8
+   },
+   "P2xP3": {
+    "vol_mm3": 17.3,
+    "zmax": 0.8
+   },
+   "P3xP4": {
+    "vol_mm3": 16.2,
+    "zmax": 0.8
+   }
+  },
+  "saved_g": 1.389
+ },
+ "max": {
+  "panels": {
+   "P1": {
+    "mass_g": 8.174,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 1.7604,
+    "removed_vs_baseline_mm3": 621.9,
+    "hw_interference_mm3": {
+     "collar_1": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 8,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     1.277,
+     1.28
+    ],
+    "fits_240": true
+   },
+   "P2": {
+    "mass_g": 4.877,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 2.0489,
+    "removed_vs_baseline_mm3": 331.0,
+    "hw_interference_mm3": {
+     "collar_1": 0.426,
+     "collar_2": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 5,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     1.277,
+     1.28
+    ],
+    "fits_240": true
+   },
+   "P3": {
+    "mass_g": 2.666,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 1.1439,
+    "removed_vs_baseline_mm3": 297.2,
+    "hw_interference_mm3": {
+     "collar_2": 0.426,
+     "collar_3": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 3,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     2.277,
+     2.278
+    ],
+    "fits_240": true
+   },
+   "P4": {
+    "mass_g": 3.536,
+    "rods_bosses_holes_fabric_wrap_identical": true,
+    "added_vs_baseline_mm3": 0.1438,
+    "removed_vs_baseline_mm3": 539.1,
+    "hw_interference_mm3": {
+     "collar_3": 0.426
+    },
+    "watertight": true,
+    "solid_bodies": 1,
+    "channel_cavities": 1,
+    "slice_checks_pass": true,
+    "off_layer_z": [
+     2.277,
+     2.278
+    ],
+    "fits_240": true
+   }
+  },
+  "total_g": 19.252,
+  "neighbour_overlap": {
+   "P1xP2": {
+    "vol_mm3": 17.2,
+    "zmax": 0.8
+   },
+   "P2xP3": {
+    "vol_mm3": 15.6,
+    "zmax": 0.8
+   },
+   "P3xP4": {
+    "vol_mm3": 15.7,
+    "zmax": 0.8
+   }
+  },
+  "saved_g": 2.159
+ }
+}

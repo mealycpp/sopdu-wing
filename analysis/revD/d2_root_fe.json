@@ -1,0 +1,67 @@
+{
+ "note": "Rev D / D2: rod-root stiffness options, 2D plane-stress FE in the Y-Z section through a vein root\n(solver adapted from improve/01_bosses/root_fe.py: Q4 pixel mesh 0.05 mm, spar rigid, TPU/epoxy nodes on the\nbonded bore arc fixed, pure moment M at the rod end Y = 30). Out-of-plane thickness: boss length in the\nboss/strip region, 2.1 mm in the vein, rod = equivalent EI of a 1.0 round rod, epoxy = 1.2 mm wide bridge.\nReported: Le = extra equivalent rod length RELATIVE TO Y0 = 3.5 (the strip model's vein root, wingspec\nMEMBRANE_Y0), i.e. root spring k = EI_rod / Le in the twist model; and the G1 bench number:\ndeflection of a 10 g weight hung 100 mm aft of Y0 on the vein = P L^3 / 3EI + P L^2 / k.\nOptions:\n  REC  rev C.4 saddle L3.5 + gusset 2 (01 merge), axis Z 4.4, doubler rod root Y +2.5 (aft of the bore)\n  (b)  REC + longer aft gusset 4..10 mm (rod embedded in a full-height TPU block)\n  (a)  spar axis raised to Z 5.6 (channel passes under the 6.25 bore) -- also evaluates the tube roots there\n  (c)  Kevlar lash + epoxy bridge, rod root where it is (Y 2.5), channel unroofed 6 mm\n  (W)  BOND WINDOW: channel unroofed over the whole boss (tube: from -R+0.6 under the bore; doubler: from Y 1.13),\n       slot 1.2 wide up into the bore to R+g+0.1 (wick port aft); rod front end bears on the spar (doubler: contact, tube: 0.875 gap);\n       thin epoxy wicked in fills the slot between rod and spar.  Doubler and tube.\n",
+ "EI_rod_Nmm2": 5890.5,
+ "G1_pass_mm": 7.0,
+ "results": {
+  "REC/(b) axis 4.4, doubler, saddle L3.5, gusset 2": {
+   "Le_mm": 17.18,
+   "k_Nmm_rad": 343.0,
+   "G1_defl_mm": 8.41
+  },
+  "REC/(b) axis 4.4, doubler, saddle L3.5, gusset 4": {
+   "Le_mm": 12.43,
+   "k_Nmm_rad": 474.0,
+   "G1_defl_mm": 7.62
+  },
+  "REC/(b) axis 4.4, doubler, saddle L3.5, gusset 6": {
+   "Le_mm": 11.32,
+   "k_Nmm_rad": 520.0,
+   "G1_defl_mm": 7.44
+  },
+  "REC/(b) axis 4.4, doubler, saddle L3.5, gusset 10": {
+   "Le_mm": 10.36,
+   "k_Nmm_rad": 569.0,
+   "G1_defl_mm": 7.28
+  },
+  "tube root, axis 4.4 (P3/P4 as rev C.4)": {
+   "Le_mm": 7.54,
+   "k_Nmm_rad": 782.0,
+   "G1_defl_mm": 6.81
+  },
+  "(a) axis 5.6, doubler, channel under bore": {
+   "Le_mm": 4.62,
+   "k_Nmm_rad": 1276.0,
+   "G1_defl_mm": 6.32
+  },
+  "(a) axis 5.6, tube root (P3/P4 consequence)": {
+   "Le_mm": 18.98,
+   "k_Nmm_rad": 310.0,
+   "G1_defl_mm": 8.71
+  },
+  "(c) axis 4.4, doubler, lash + epoxy bridge (rod root Y 2.35)": {
+   "Le_mm": 0.73,
+   "k_Nmm_rad": 8055.0,
+   "G1_defl_mm": 5.67
+  },
+  "(W) BOND WINDOW, doubler (rod front end Y 1.13, epoxy wedge to 6/4)": {
+   "Le_mm": 0.18,
+   "k_Nmm_rad": 32414.0,
+   "G1_defl_mm": 5.58
+  },
+  "(W) BOND WINDOW, tube (0.875 epoxy gap)": {
+   "Le_mm": 1.23,
+   "k_Nmm_rad": 4801.0,
+   "G1_defl_mm": 5.76
+  },
+  "(W) doubler, window left DRY (no epoxy) - failure case": {
+   "Le_mm": 8.59,
+   "k_Nmm_rad": 685.0,
+   "G1_defl_mm": 6.98
+  },
+  "(W) tube, window left DRY (no epoxy) - failure case": {
+   "Le_mm": 773682151.45,
+   "k_Nmm_rad": 0.0,
+   "G1_defl_mm": 128848824.06
+  }
+ }
+}

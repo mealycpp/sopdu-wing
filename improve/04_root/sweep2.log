@@ -1,0 +1,14 @@
+[A16_z15] SIMP vf 0.35
+[A16_z15] vf 0.35 area  543.8  fat  18.4  static  32.6 MPa  U(PETG) 1.75  U(PA6) 0.87
+[A16_z15] SIMP vf 0.45
+[A16_z15] vf 0.45 area  601.4  fat  13.7  static  24.3 MPa  U(PETG) 1.31  U(PA6) 0.65
+[A16_z15] SIMP vf 0.55
+[A16_z15] vf 0.55 area  651.5  fat   9.0  static  15.9 MPa  U(PETG) 0.86  U(PA6) 0.43
+[A16_z18] SIMP vf 0.3
+[A16_z18] vf 0.30 area  567.0  fat  28.6  static  50.4 MPa  U(PETG) 2.72  U(PA6) 1.36
+[A16_z18] SIMP vf 0.4
+[A16_z18] vf 0.40 area  642.1  fat  12.4  static  22.2 MPa  U(PETG) 1.18  U(PA6) 0.59
+[A16_z18] SIMP vf 0.5
+[A16_z18] vf 0.50 area  719.0  fat   6.6  static  11.7 MPa  U(PETG) 0.63  U(PA6) 0.31
+[A22_z12] SIMP vf 0.5
+[A22_z12] vf 0.50 area  580.3  fat  22.1  static  39.4 MPa  U(PETG) 2.11  U(PA6) 1.05

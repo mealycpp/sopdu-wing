@@ -1,0 +1,59 @@
+# SOPDU stand test matrix. amp_deg 0 = wing locked at phi=0 (crank lock pin). pair_id = locked reference for delta-X.
+# config: wing | no_wing (tare) | bare_drive (pushrods off) | dummy (inertia-matched dummies, no wing)
+id,series,config,V_ms,f_hz,amp_deg,incidence_deg,pair_id,dwell_s,notes
+Z0,zero,wing,0,0,0,6,,30,motor off; tare all channels
+D1,drive_bare,bare_drive,0,2.5,20,6,,30,pushrods off; drive friction power P0(f)
+D2,drive_bare,bare_drive,0,3.0,20,6,,30,pushrods off; drive friction power P0(f)
+D3,drive_bare,bare_drive,0,3.5,20,6,,30,pushrods off; drive friction power P0(f)
+D4,drive_bare,bare_drive,0,4.0,20,6,,30,pushrods off; drive friction power P0(f)
+D5,drive_bare,bare_drive,0,4.5,20,6,,30,pushrods off; drive friction power P0(f)
+M1,dummy_mass,dummy,0,2.5,20,6,,45,inertia-matched dummies; inertial loads + power
+M2,dummy_mass,dummy,0,3.0,20,6,,45,inertia-matched dummies; inertial loads + power
+M3,dummy_mass,dummy,0,3.5,20,6,,45,inertia-matched dummies; inertial loads + power
+M4,dummy_mass,dummy,0,4.0,20,6,,45,inertia-matched dummies; inertial loads + power
+M5,dummy_mass,dummy,0,4.5,20,6,,45,inertia-matched dummies; inertial loads + power
+B1,bench_still,wing,0,2.5,20,6,,60,still air; model not valid at J=0 (reported only)
+B2,bench_still,wing,0,3.0,20,6,,60,still air; model not valid at J=0 (reported only)
+B3,bench_still,wing,0,3.5,20,6,,60,still air; model not valid at J=0 (reported only)
+B4,bench_still,wing,0,4.0,20,6,,60,still air; model not valid at J=0 (reported only)
+K1,boxfan,wing,4,3.5,20,6,K0,60,box fan shakedown only (jet narrower than span)
+K0,boxfan,wing,4,0,0,6,,30,locked at phi=0
+T1,tare,no_wing,5,0,0,6,,20,wings off, root fittings on; stand+fixture drag
+T2,tare,no_wing,8,0,0,6,,20,wings off, root fittings on; stand+fixture drag
+T3,tare,no_wing,10,0,0,6,,20,wings off, root fittings on; stand+fixture drag
+T4,tare,no_wing,12,0,0,6,,20,wings off, root fittings on; stand+fixture drag
+S1,static_polar,wing,8,0,0,0,,20,locked at phi=0
+S2,static_polar,wing,8,0,0,3,,20,locked at phi=0
+S3,static_polar,wing,8,0,0,6,,20,locked at phi=0
+S4,static_polar,wing,8,0,0,9,,20,locked at phi=0
+S5,static_polar,wing,8,0,0,12,,20,locked at phi=0
+S6,static_polar,wing,10,0,0,0,,20,locked at phi=0
+S7,static_polar,wing,10,0,0,3,,20,locked at phi=0
+S8,static_polar,wing,10,0,0,6,,20,locked at phi=0
+S9,static_polar,wing,10,0,0,9,,20,locked at phi=0
+S10,static_polar,wing,10,0,0,12,,20,locked at phi=0
+S11,static_polar,wing,12,0,0,0,,20,locked at phi=0
+S12,static_polar,wing,12,0,0,3,,20,locked at phi=0
+S13,static_polar,wing,12,0,0,6,,20,locked at phi=0
+S14,static_polar,wing,12,0,0,9,,20,locked at phi=0
+S15,static_polar,wing,12,0,0,12,,20,locked at phi=0
+C1,LES_core,wing,5,3.5,20,6,C1L,45,cruise kinematics; ABA with the locked run
+C1L,LES_core_locked,wing,5,0,0,6,,20,same V; locked at phi=0
+C2,LES_core,wing,6.5,3.5,20,6,C2L,45,cruise kinematics; ABA with the locked run
+C2L,LES_core_locked,wing,6.5,0,0,6,,20,same V; locked at phi=0
+C3,LES_core,wing,8,3.5,20,6,C3L,45,cruise kinematics; ABA with the locked run
+C3L,LES_core_locked,wing,8,0,0,6,,20,same V; locked at phi=0
+C4,LES_core,wing,10,3.5,20,6,C4L,45,cruise kinematics; ABA with the locked run
+C4L,LES_core_locked,wing,10,0,0,6,,20,same V; locked at phi=0
+C5,LES_core,wing,12,3.5,20,6,C5L,45,cruise kinematics; ABA with the locked run
+C5L,LES_core_locked,wing,12,0,0,6,,20,same V; locked at phi=0
+F1,freq_sweep,wing,12,2.5,20,6,C5L,45,
+F2,freq_sweep,wing,12,3.0,20,6,C5L,45,
+F3,freq_sweep,wing,12,4.0,20,6,C5L,45,
+F4,freq_sweep,wing,12,4.5,20,6,C5L,45,
+A1,amp_sweep,wing,12,3.5,15,6,C5L,45,move ball stud to the r 4.14 / 6.76 hole
+A2,amp_sweep,wing,12,3.5,25,6,C5L,45,move ball stud to the r 4.14 / 6.76 hole
+I1,inc_sweep,wing,12,3.5,20,3,I1L,45,
+I2,inc_sweep,wing,12,3.5,20,9,I2L,45,
+I1L,inc_sweep_locked,wing,12,0,0,3,,20,
+I2L,inc_sweep_locked,wing,12,0,0,9,,20,

@@ -1,0 +1,145 @@
+{
+ "motor": "goBILDA 5203-2402-0019 19.2:1 @24 V, MD10C, 1 kHz phase-locked PID (bw 15 or 25 Hz) on encoder angle, 10 A limit",
+ "results": {
+  "J0.0005_bw15_B3": {
+   "ripple_pct": 10.7,
+   "I_peak": 2.4,
+   "I_mean": 0.4,
+   "V_peak": 10.9,
+   "P_el_mean": 4.4
+  },
+  "J0.0005_bw15_C5": {
+   "ripple_pct": 25.0,
+   "I_peak": 7.2,
+   "I_mean": 2.31,
+   "V_peak": 16.8,
+   "P_el_mean": 30.8
+  },
+  "J0.0005_bw15_F3": {
+   "ripple_pct": 24.3,
+   "I_peak": 8.0,
+   "I_mean": 2.66,
+   "V_peak": 19.1,
+   "P_el_mean": 39.7
+  },
+  "J0.0005_bw15_F4": {
+   "ripple_pct": 25.9,
+   "I_peak": 8.9,
+   "I_mean": 3.02,
+   "V_peak": 20.3,
+   "P_el_mean": 49.9
+  },
+  "J0.0005_bw15_A2": {
+   "ripple_pct": 35.7,
+   "I_peak": 10.0,
+   "I_mean": 3.73,
+   "V_peak": 20.6,
+   "P_el_mean": 58.7
+  },
+  "J0.001_bw15_B3": {
+   "ripple_pct": 8.3,
+   "I_peak": 3.9,
+   "I_mean": 0.38,
+   "V_peak": 12.4,
+   "P_el_mean": 5.3
+  },
+  "J0.001_bw15_C5": {
+   "ripple_pct": 16.2,
+   "I_peak": 8.2,
+   "I_mean": 2.22,
+   "V_peak": 18.5,
+   "P_el_mean": 31.2
+  },
+  "J0.001_bw15_F3": {
+   "ripple_pct": 16.6,
+   "I_peak": 9.9,
+   "I_mean": 2.56,
+   "V_peak": 21.6,
+   "P_el_mean": 40.1
+  },
+  "J0.001_bw15_F4": {
+   "ripple_pct": 15.0,
+   "I_peak": 9.2,
+   "I_mean": 2.9,
+   "V_peak": 21.9,
+   "P_el_mean": 50.2
+  },
+  "J0.001_bw15_A2": {
+   "ripple_pct": 21.9,
+   "I_peak": 10.0,
+   "I_mean": 3.55,
+   "V_peak": 22.7,
+   "P_el_mean": 58.7
+  },
+  "J0.002_bw15_B3": {
+   "ripple_pct": 5.6,
+   "I_peak": 5.4,
+   "I_mean": 0.37,
+   "V_peak": 15.1,
+   "P_el_mean": 8.4
+  },
+  "J0.002_bw15_C5": {
+   "ripple_pct": 9.6,
+   "I_peak": 10.0,
+   "I_mean": 2.18,
+   "V_peak": 21.3,
+   "P_el_mean": 34.9
+  },
+  "J0.002_bw15_F3": {
+   "ripple_pct": 10.3,
+   "I_peak": 10.0,
+   "I_mean": 2.51,
+   "V_peak": 24.0,
+   "P_el_mean": 43.8
+  },
+  "J0.002_bw15_F4": {
+   "ripple_pct": 9.1,
+   "I_peak": 10.0,
+   "I_mean": 2.83,
+   "V_peak": 24.0,
+   "P_el_mean": 53.9
+  },
+  "J0.002_bw15_A2": {
+   "ripple_pct": 14.7,
+   "I_peak": 10.0,
+   "I_mean": 3.46,
+   "V_peak": 24.0,
+   "P_el_mean": 62.6
+  },
+  "J0.001_bw25_B3": {
+   "ripple_pct": 9.4,
+   "I_peak": 5.8,
+   "I_mean": 0.36,
+   "V_peak": 14.9,
+   "P_el_mean": 7.6
+  },
+  "J0.001_bw25_C5": {
+   "ripple_pct": 12.2,
+   "I_peak": 10.0,
+   "I_mean": 2.14,
+   "V_peak": 21.3,
+   "P_el_mean": 33.1
+  },
+  "J0.001_bw25_F3": {
+   "ripple_pct": 11.2,
+   "I_peak": 10.0,
+   "I_mean": 2.46,
+   "V_peak": 24.0,
+   "P_el_mean": 41.5
+  },
+  "J0.001_bw25_F4": {
+   "ripple_pct": 10.2,
+   "I_peak": 10.0,
+   "I_mean": 2.79,
+   "V_peak": 24.0,
+   "P_el_mean": 51.7
+  },
+  "J0.001_bw25_A2": {
+   "ripple_pct": 15.9,
+   "I_peak": 10.0,
+   "I_mean": 3.38,
+   "V_peak": 24.0,
+   "P_el_mean": 59.5
+  }
+ }
+}

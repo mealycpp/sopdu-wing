@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pkl
+*.npy
+_topopt_cache/
+# raw sweep dumps (35-55 MB each); regenerate with sim/sweep.py and vehicle/sim/vsweep.js
+*raw*.json
+*raw*.json.gz
+sim/shots/
+.DS_Store

@@ -1,0 +1,123 @@
+{
+ "arm16_knuckle10_cruise": {
+  "pushrod_N": 145.0,
+  "pin_N": 151.6,
+  "Tq_Nmm": 485,
+  "pin_bearing_MPa": 13.8,
+  "eye_bearing_MPa": 7.3,
+  "pin_bending_MPa_3mm_steel": 192
+ },
+ "arm16_knuckle10_gust+3": {
+  "pushrod_N": 258.2,
+  "pin_N": 270.7,
+  "Tq_Nmm": 892,
+  "pin_bearing_MPa": 25.2,
+  "eye_bearing_MPa": 12.9,
+  "pin_bending_MPa_3mm_steel": 347
+ },
+ "arm16_knuckle10_old 3.1 N m design": {
+  "pushrod_N": 208.8,
+  "pin_N": 218.8,
+  "Tq_Nmm": 0,
+  "pin_bearing_MPa": 6.8,
+  "eye_bearing_MPa": 10.4,
+  "pin_bending_MPa_3mm_steel": 144
+ },
+ "arm16_knuckle14_cruise": {
+  "pushrod_N": 145.0,
+  "pin_N": 151.6,
+  "Tq_Nmm": 485,
+  "pin_bearing_MPa": 8.0,
+  "eye_bearing_MPa": 7.3,
+  "pin_bending_MPa_3mm_steel": 220
+ },
+ "arm16_knuckle14_gust+3": {
+  "pushrod_N": 258.2,
+  "pin_N": 270.7,
+  "Tq_Nmm": 892,
+  "pin_bearing_MPa": 14.6,
+  "eye_bearing_MPa": 12.9,
+  "pin_bending_MPa_3mm_steel": 398
+ },
+ "arm16_knuckle14_old 3.1 N m design": {
+  "pushrod_N": 208.8,
+  "pin_N": 218.8,
+  "Tq_Nmm": 0,
+  "pin_bearing_MPa": 4.9,
+  "eye_bearing_MPa": 10.4,
+  "pin_bending_MPa_3mm_steel": 186
+ },
+ "arm22_knuckle10_cruise": {
+  "pushrod_N": 105.5,
+  "pin_N": 112.1,
+  "Tq_Nmm": 485,
+  "pin_bearing_MPa": 12.6,
+  "eye_bearing_MPa": 5.3,
+  "pin_bending_MPa_3mm_steel": 165
+ },
+ "arm22_knuckle10_gust+3": {
+  "pushrod_N": 187.7,
+  "pin_N": 200.3,
+  "Tq_Nmm": 892,
+  "pin_bearing_MPa": 23.0,
+  "eye_bearing_MPa": 9.4,
+  "pin_bending_MPa_3mm_steel": 300
+ },
+ "arm22_knuckle10_old 3.1 N m design": {
+  "pushrod_N": 151.8,
+  "pin_N": 161.8,
+  "Tq_Nmm": 0,
+  "pin_bearing_MPa": 5.1,
+  "eye_bearing_MPa": 7.6,
+  "pin_bending_MPa_3mm_steel": 107
+ },
+ "arm22_knuckle14_cruise": {
+  "pushrod_N": 105.5,
+  "pin_N": 112.1,
+  "Tq_Nmm": 485,
+  "pin_bearing_MPa": 7.1,
+  "eye_bearing_MPa": 5.3,
+  "pin_bending_MPa_3mm_steel": 187
+ },
+ "arm22_knuckle14_gust+3": {
+  "pushrod_N": 187.7,
+  "pin_N": 200.3,
+  "Tq_Nmm": 892,
+  "pin_bearing_MPa": 13.0,
+  "eye_bearing_MPa": 9.4,
+  "pin_bending_MPa_3mm_steel": 338
+ },
+ "arm22_knuckle14_old 3.1 N m design": {
+  "pushrod_N": 151.8,
+  "pin_N": 161.8,
+  "Tq_Nmm": 0,
+  "pin_bearing_MPa": 3.6,
+  "eye_bearing_MPa": 7.6,
+  "pin_bending_MPa_3mm_steel": 137
+ },
+ "stroke_arm16.0": {
+  "pushrod_travel_pm20_mm": 10.94,
+  "crank_radius_mm": 5.47
+ },
+ "stroke_arm22.0": {
+  "pushrod_travel_pm20_mm": 15.05,
+  "crank_radius_mm": 7.52
+ },
+ "stroke_arm23.4": {
+  "pushrod_travel_pm20_mm": 16.01,
+  "crank_radius_mm": 8.0
+ },
+ "crank_for_old_pm30_at_16": {
+  "travel": 16.0,
+  "arm_for_pm20_with_that_crank": 23.4
+ },
+ "gust_alleviation": {
+  "W_S_Npm2": 16.0,
+  "cbar_m": 0.181,
+  "CLa": 4.84,
+  "mu": 3.04,
+  "Kg": 0.321,
+  "Ude_mps": 10.0,
+  "Ug_effective_mps": 3.0
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "wing_vs_hinge_frame+motor_mm3_max(+-28deg)": 0,
+ "wing_L_vs_R_mm3_max": 0,
+ "pushrod_balllinks_vs_hinge_frame_mm3_max": 0,
+ "crank_disk+hub_envelope_vs_hinge_frame_mm3": 0.0,
+ "hinge_frame+fittings_vs_cradle_mm3_by_incidence": {
+  "-4": 0.0,
+  "0": 0.0,
+  "6": 0.0,
+  "12": 0.0,
+  "16": 0.0
+ },
+ "cradle_vs_bracket_mm3": 0.0,
+ "bracket_vs_mastcap_mm3": 0.0,
+ "thrust_cell_vs_cradle_mm3": 0.0,
+ "thrust_cell_vs_bracket_mm3": 0.0,
+ "lift_cell_vs_bracket_mm3": 0.0,
+ "lift_cell_vs_mastcap_mm3": 0.0,
+ "kinematics": {
+  "15": {
+   "r": 4.14,
+   "phi_max": 15.0,
+   "phi_min": -14.99,
+   "harmonic2_rel": 0.0119
+  },
+  "20": {
+   "r": 5.47,
+   "phi_max": 20.01,
+   "phi_min": -19.97,
+   "harmonic2_rel": 0.0153
+  },
+  "25": {
+   "r": 6.76,
+   "phi_max": 25.05,
+   "phi_min": -24.94,
+   "harmonic2_rel": 0.0184
+  }
+ },
+ "wing_to_motor_top_clearance_mm": {
+  "-20": 24.2,
+  "-25": 15.4,
+  "-28": 10.2
+ }
+}

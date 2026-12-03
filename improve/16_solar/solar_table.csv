@@ -1,0 +1,6 @@
+area,size_mm,tiles,STC_W,string
+"P1 frame (each wing), enlarged",130x70,8,1.63,S1/S2
+P2 inner (each wing),70x75,4,0.82,S1/S2
+fuselage back deck,>=35 wide x 130,4,0.82,S3
+tail (60->150 x 120 trapezoid),150x120,8,1.63,S3
+TOTAL,,36,7.36,3 x 12s
